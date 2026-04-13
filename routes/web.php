@@ -2,16 +2,85 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::group(['prefix' => 'administrator'], function () {
+    Route::group(['middleware' => ['auth:sanctum',config('jetstream.auth_session'),'verified','role:super-admin|admin']], function () {
+        Route::get('/', [App\Http\Controllers\Administrator\IndexController::class, 'dashboard'])->name('admin-dashboard');
+
+        //Products
+        Route::get('/products', [App\Http\Controllers\Administrator\ProductController::class, 'index'])->name('admin-products');
+        Route::get('/products/trash', [App\Http\Controllers\Administrator\ProductController::class, 'trash'])->name('admin-trash-products');
+        Route::get('/add-product', [App\Http\Controllers\Administrator\ProductController::class, 'add'])->name('admin-add-product');
+        Route::post('/create-product', [App\Http\Controllers\Administrator\ProductController::class, 'create'])->name('admin-create-product');
+        Route::get('/product/{uuid}', [App\Http\Controllers\Administrator\ProductController::class, 'show'])->name('admin-show-product');
+        Route::put('/update-product', [App\Http\Controllers\Administrator\ProductController::class, 'update'])->name('admin-update-product');
+        Route::delete('/delete-product', [App\Http\Controllers\Administrator\ProductController::class, 'delete'])->name('admin-delete-product');
+        Route::put('/restore-product', [App\Http\Controllers\Administrator\ProductController::class, 'restore'])->name('admin-restore-product');
+        Route::put('/restore-all-product', [App\Http\Controllers\Administrator\ProductController::class, 'restoreAll'])->name('admin-restore-all-product');
+        
+        //Categories
+        Route::get('/categories', [App\Http\Controllers\Administrator\CategoryController::class, 'index'])->name('admin-categories');
+        Route::get('/trash-categories', [App\Http\Controllers\Administrator\CategoryController::class, 'trash'])->name('admin-trash-categories');
+        Route::get('/category/{uuid}', [App\Http\Controllers\Administrator\CategoryController::class, 'show'])->name('admin-category');
+        Route::post('/create-category', [App\Http\Controllers\Administrator\CategoryController::class, 'create'])->name('admin-create-category');
+        Route::put('/update-category', [App\Http\Controllers\Administrator\CategoryController::class, 'update'])->name('admin-update-category');
+        Route::delete('/delete-category', [App\Http\Controllers\Administrator\CategoryController::class, 'delete'])->name('admin-delete-category');
+        Route::put('/restore-category', [App\Http\Controllers\Administrator\CategoryController::class, 'restore'])->name('admin-restore-category');
+        Route::put('/restore-all-category', [App\Http\Controllers\Administrator\CategoryController::class, 'restoreAll'])->name('admin-restore-all-category');
+
+        //Brands
+        Route::get('/brands', [App\Http\Controllers\Administrator\BrandController::class, 'index'])->name('admin-brands');
+        Route::get('/trash-brands', [App\Http\Controllers\Administrator\BrandController::class, 'trash'])->name('admin-trash-brands');
+        Route::get('/add-brand', [App\Http\Controllers\Administrator\BrandController::class, 'add'])->name('admin-add-brand');  
+        Route::get('/brand/{uuid}', [App\Http\Controllers\Administrator\BrandController::class, 'show'])->name('admin-brand');
+        Route::post('/create-brand', [App\Http\Controllers\Administrator\BrandController::class, 'create'])->name('admin-create-brand');
+        Route::put('/update-brand', [App\Http\Controllers\Administrator\BrandController::class, 'update'])->name('admin-update-brand');
+        Route::delete('/delete-brand', [App\Http\Controllers\Administrator\BrandController::class, 'delete'])->name('admin-delete-brand');
+        Route::put('/restore-brand', [App\Http\Controllers\Administrator\BrandController::class, 'restore'])->name('admin-restore-brand');
+        Route::put('/restore-all-brand', [App\Http\Controllers\Administrator\BrandController::class, 'restoreAll'])->name('admin-restore-all-brand');
+
+        //Pages
+        Route::get('/pages', [App\Http\Controllers\Administrator\PageController::class, 'index'])->name('admin-pages');
+        Route::get('/trash-pages', [App\Http\Controllers\Administrator\PageController::class, 'trash'])->name('admin-trash-pages');
+        Route::get('/page/{uuid}', [App\Http\Controllers\Administrator\PageController::class, 'show'])->name('admin-page');
+        Route::post('/create-page', [App\Http\Controllers\Administrator\PageController::class, 'create'])->name('admin-create-page');
+        Route::put('/update-page', [App\Http\Controllers\Administrator\PageController::class, 'update'])->name('admin-update-page');
+        Route::delete('/delete-page', [App\Http\Controllers\Administrator\PageController::class, 'delete'])->name('admin-delete-page');
+        Route::put('/restore-page', [App\Http\Controllers\Administrator\PageController::class, 'restore'])->name('admin-restore-page');
+        Route::put('/restore-all-page', [App\Http\Controllers\Administrator\PageController::class, 'restoreAll'])->name('admin-restore-all-page');
+
+        //Adpages
+         Route::get('/adpages', [App\Http\Controllers\Administrator\AdpageController::class, 'index'])->name('admin-adpages');
+        Route::get('/trash-adpages', [App\Http\Controllers\Administrator\AdpageController::class, 'trash'])->name('admin-trash-adpages');
+        Route::get('/adpage/{uuid}', [App\Http\Controllers\Administrator\AdpageController::class, 'show'])->name('admin-adpage');
+        Route::post('/create-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'create'])->name('admin-create-adpage');
+        Route::put('/update-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'update'])->name('admin-update-adpage');
+        Route::delete('/delete-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'delete'])->name('admin-delete-adpage');
+        Route::put('/restore-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'restore'])->name('admin-restore-adpage');
+        Route::put('/restore-all-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'restoreAll'])->name('admin-restore-all-adpage');
+
+        //Media
+        Route::get('/media', [App\Http\Controllers\Administrator\MediaController::class, 'index'])->name('admin-media');
+        Route::get('/view-file/{id}', [App\Http\Controllers\Administrator\MediaController::class, 'view'])->name('admin-view-file');
+        Route::post('/upload', [App\Http\Controllers\Administrator\MediaController::class, 'save'])->name('admin-save-media');
+        Route::post('/save-file', [App\Http\Controllers\Administrator\MediaController::class, 'updateFile'])->name('admin-save-file');
+        Route::get('/delete-file/{id}', [App\Http\Controllers\Administrator\MediaController::class, 'delete'])->name('admin-delete-file');
+        Route::post('/search-media', [App\Http\Controllers\Administrator\MediaController::class, 'search'])->name('admin-search-media');
+        //Settings
+        Route::get('/settings', [App\Http\Controllers\Administrator\SettingController::class, 'show'])->name('admin-settings');
+        Route::post('/save-settings', [App\Http\Controllers\Administrator\SettingController::class, 'save'])->name('admin-save-settings');
+    });
 });
 
-Route::middleware([
-    'auth:sanctum',
-    config('jetstream.auth_session'),
-    'verified',
-])->group(function () {
+Route::get('/', function () {
+    return view('welcome');
+})->name('website');
+
+Route::middleware(['auth:sanctum',config('jetstream.auth_session'),'verified'])->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
 });
+
+Route::get('/brand/{slug}', [App\Http\Controllers\CategoryController::class, 'view'])->name('brand');
+Route::get('/sell-old-used-product', [App\Http\Controllers\CategoryController::class, 'sell'])->name('selling-category');
+Route::get('/buy-old-used-product', [App\Http\Controllers\CategoryController::class, 'buy'])->name('buying-category');

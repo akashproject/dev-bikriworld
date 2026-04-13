@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-admin-layout>
     <x-authentication-card>
         <x-slot name="logo">
             <x-authentication-card-logo />
@@ -17,6 +17,11 @@
             <div class="mt-4">
                 <x-label for="email" value="{{ __('Email') }}" />
                 <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
+            </div>
+
+            <div class="mt-4">
+                <x-label for="mobile" value="{{ __('Mobile') }}" />
+                <x-input id="mobile" class="block mt-1 w-full" type="text" name="mobile" :value="old('mobile')" required autocomplete="mobile" />
             </div>
 
             <div class="mt-4">
@@ -57,4 +62,4 @@
             </div>
         </form>
     </x-authentication-card>
-</x-guest-layout>
+</x-admin-layout>

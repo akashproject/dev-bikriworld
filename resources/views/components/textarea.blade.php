@@ -1,0 +1,2 @@
+@props(['disabled' => false])
+<textarea {{ $disabled ? 'disabled' : '' }} {!! $attributes->merge(['class' => 'form-control focus:border-indigo-500 focus:ring-indigo-500 rounded-md']) !!}>{{ $slot }}</textarea>
