@@ -19,6 +19,7 @@ class BrandController extends Controller
         }
     }
 
+
     public function add() {
         try {
             $categories = Category::all();
@@ -94,8 +95,8 @@ class BrandController extends Controller
     public function trash()
     {
         try {
-            $brand = Brand::onlyTrashed()->get();
-            return view('administrator.brands.trash',compact('brand'));
+            $brands = Brand::onlyTrashed()->get();
+            return view('administrator.brands.trash',compact('brands'));
         } catch(\Illuminate\Database\QueryException $e){
             return redirect()->back()->with('error', $e->getMessage());
         }        
@@ -107,7 +108,7 @@ class BrandController extends Controller
             $request->validate([
                 'uuid' => 'required|exists:brands,uuid',
             ]);
-            $brand = Brand::where('uuid',$request->input('uuid'))->first();
+            $brand = Brand::onlyTrashed()->where('uuid',$request->input('uuid'))->first();
             if(!$brand->restore()){
                 return redirect()->back()->with('error', 'Record not restored!');
             }
@@ -126,6 +127,47 @@ class BrandController extends Controller
             }
             return redirect()->back()->with('message', 'Record restored successfully!');
         } catch(\Illuminate\Database\QueryException $e){
+            return redirect()->back()->with('error', $e->getMessage());
+        }
+    }
+
+    public function import() {
+        try {
+            return view('administrator.brands.import');
+        } catch(\Illuminate\Database\QueryException $e){
+            return redirect()->back()->with('error', $e->getMessage());
+        }
+    }
+
+    public function importSave(Request $request) {
+        try {
+            $data = $request->all();
+            $request->validate([
+                'file' => 'required|mimes:csv,txt',
+            ]); 
+            
+            // Check is file exist        
+            if (!$request->hasFile('file')) {
+                return false;
+            }
+
+            $csv = $request->file('file');
+            $file = fopen($csv, "r");
+            while(($brandArray = fgetcsv($file, 10000, ",")) !==FALSE ) {
+                $data['id'] = $brandArray[0];
+                $data['name'] = $brandArray[1];
+                $data['featured_image'] = 'public/'.$brandArray[3];
+                $data['slug'] = strtolower(str_replace(' ', '-', $brandArray[1]));
+                $data['category_id'] = $brandArray[4];
+                $data['created_at'] = $brandArray[5];
+                $data['updated_at'] = $brandArray[6];
+                if(!Brand::create($data)){
+                   echo "<br> Brand not created!-".$brandArray[0];
+                }
+            }
+            fclose($file);  
+            
+        }catch(\Illuminate\Database\QueryException $e){
             return redirect()->back()->with('error', $e->getMessage());
         }
     }

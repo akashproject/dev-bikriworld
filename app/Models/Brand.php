@@ -14,7 +14,7 @@ class Brand extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'id','name','title','slug','excerpt','description','featured_image','banner_image','meta_title','meta_description','schema','robots','utm_campaign','utm_source','lead_type','status','enable_otp','created_at',
+        'id','category_id','name','title','slug','excerpt','description','featured_image','banner_image','meta_title','meta_description','schema','robots','utm_campaign','utm_source','lead_type','status','enable_otp','created_at',
     ];
 
     public function uniqueIds(): array

@@ -57,19 +57,24 @@
 							<td>{{ ($value->status == "1")?'Active':'Deactive' }}</td>									
 							<td>{{ $value->created_at->format("d M, Y") }}</td>									
 							<td>
-								<div class="d-inline-block text-nowrap">
+								<div class="d-inline-block text-nowrap d-flex">
 									<a href="{{ route('brand',$value->slug) }}" class="btn btn-sm btn-icon">
 										<i class="bx bx-show"></i>
 									</a>
 									@can('update')
-									<a href="{{ route('admin-view-brand',$value->id) }}" class="btn btn-sm btn-icon">
+									<a href="{{ route('admin-view-brand',$value->uuid) }}" class="btn btn-sm btn-icon">
 										<i class="bx bx-edit"></i>
 									</a>
 									@endcan
 									@can('delete')
-									<a href="{{ route('admin-delete-brand',$value->id) }}" onclick="return confirm('Are you sure to delete this brand?')"; class="btn btn-sm btn-icon delete-record">
-										<i class="bx bx-trash"></i>
-									</a>
+									<form action="{{ route('admin-delete-brand') }}" method="POST" onsubmit="return confirm('Are you sure to delete this brand?')">
+										@csrf
+										@method('DELETE')
+										<x-input type="hidden" name="uuid" :value="$value->uuid" />
+										<button type="submit" class="btn btn-sm btn-icon">
+											<i class="bx bx-trash"></i>
+                						</button>	
+									</form>
 									@endcan
 								</div>
 							</td>

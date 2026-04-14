@@ -29,14 +29,29 @@ Route::group(['prefix' => 'administrator'], function () {
 
         //Brands
         Route::get('/brands', [App\Http\Controllers\Administrator\BrandController::class, 'index'])->name('admin-brands');
+        Route::get('/import-brands', [App\Http\Controllers\Administrator\BrandController::class, 'import'])->name('admin-import-brands');
+        Route::post('/import-brands', [App\Http\Controllers\Administrator\BrandController::class, 'importSave'])->name('admin-save-import-brands');
         Route::get('/trash-brands', [App\Http\Controllers\Administrator\BrandController::class, 'trash'])->name('admin-trash-brands');
         Route::get('/add-brand', [App\Http\Controllers\Administrator\BrandController::class, 'add'])->name('admin-add-brand');  
-        Route::get('/brand/{uuid}', [App\Http\Controllers\Administrator\BrandController::class, 'show'])->name('admin-brand');
+        Route::get('/brand/{uuid}', [App\Http\Controllers\Administrator\BrandController::class, 'show'])->name('admin-view-brand');
         Route::post('/create-brand', [App\Http\Controllers\Administrator\BrandController::class, 'create'])->name('admin-create-brand');
         Route::put('/update-brand', [App\Http\Controllers\Administrator\BrandController::class, 'update'])->name('admin-update-brand');
         Route::delete('/delete-brand', [App\Http\Controllers\Administrator\BrandController::class, 'delete'])->name('admin-delete-brand');
         Route::put('/restore-brand', [App\Http\Controllers\Administrator\BrandController::class, 'restore'])->name('admin-restore-brand');
         Route::put('/restore-all-brand', [App\Http\Controllers\Administrator\BrandController::class, 'restoreAll'])->name('admin-restore-all-brand');
+
+        //Products
+        Route::get('/products', [App\Http\Controllers\Administrator\ProductController::class, 'index'])->name('admin-products');
+        Route::get('/import-products', [App\Http\Controllers\Administrator\ProductController::class, 'import'])->name('admin-import-products');
+        Route::post('/import-products', [App\Http\Controllers\Administrator\ProductController::class, 'importSave'])->name('admin-save-import-products');
+        Route::get('/trash-products', [App\Http\Controllers\Administrator\ProductController::class, 'trash'])->name('admin-trash-products');
+        Route::get('/add-product', [App\Http\Controllers\Administrator\ProductController::class, 'add'])->name('admin-add-product');  
+        Route::get('/product/{uuid}', [App\Http\Controllers\Administrator\ProductController::class, 'show'])->name('admin-view-product');
+        Route::post('/create-product', [App\Http\Controllers\Administrator\ProductController::class, 'create'])->name('admin-create-product');
+        Route::put('/update-product', [App\Http\Controllers\Administrator\ProductController::class, 'update'])->name('admin-update-product');
+        Route::delete('/delete-product', [App\Http\Controllers\Administrator\ProductController::class, 'delete'])->name('admin-delete-product');
+        Route::put('/restore-product', [App\Http\Controllers\Administrator\ProductController::class, 'restore'])->name('admin-restore-product');
+        Route::put('/restore-all-product', [App\Http\Controllers\Administrator\ProductController::class, 'restoreAll'])->name('admin-restore-all-product');
 
         //Pages
         Route::get('/pages', [App\Http\Controllers\Administrator\PageController::class, 'index'])->name('admin-pages');
