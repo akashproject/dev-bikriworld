@@ -129,7 +129,7 @@
 						<div class="card-body">
 							<div class="row">
 								<div class="mb-3 col-12">
-									<x-label for="web_title" value="{{ __('Website Title') }}" />
+									<x-label for="web_title" value="{{ __('Website Title') }}" class="text-left"/>
 									<x-input
 										type="text"
 										name="web_title"
@@ -139,7 +139,7 @@
 									/>
 								</div>
 								<div class="mb-3 col-12">
-									<x-label for="timezone" class="form-label" value="{{ __('Timezone') }}" />
+									<x-label for="timezone" class="form-label" value="{{ __('Timezone') }}" class="text-left"/>
 									<x-select name="timezone" id="timezone">
 										@foreach($timezones as $timezone)
 										<option value="{{$timezone->value}}" {{ (isset($settings["timezone"]) && $settings["timezone"] == $timezone->value)?"selected":"" }}> {{$timezone->name}}</option>
@@ -147,7 +147,7 @@
 									</x-select>
 								</div>
 								<div class="mb-3 col-12">
-									<x-label for="enable_otp" class="form-label" value="{{ __('Enable Otp') }}" />
+									<x-label for="enable_otp" class="form-label" value="{{ __('Enable Otp') }}" class="text-left"/>
 									<x-select id="enable_otp" name="enable_otp">
 										<option value="">Enable Otp</option>
 										<option value="1" {{ (isset($settings["enable_otp"]) && $settings["enable_otp"] == "1")?"selected":"" }}> Yes</option>
@@ -155,7 +155,7 @@
 									</x-select>
 								</div>
 								<div class="mb-3 col-12">
-									<x-label for="pagination" class="form-label" value="{{ __('Pegination Count') }}" />
+									<x-label for="pagination" class="form-label" value="{{ __('Pegination Count') }}" class="text-left" />
 									<x-input
 										type="number"
 										name="pagination" 
@@ -165,7 +165,7 @@
 									/>
 								</div>
 								<div class="mb-3 col-12">
-									<x-label for="razorpay_key" class="form-label" value="{{ __('Razorpay Key') }}" />
+									<x-label for="razorpay_key" class="form-label" value="{{ __('Razorpay Key') }}" class="text-left" />
 									<x-input
 										
 										type="text"
@@ -176,7 +176,7 @@
 									/>
 								</div>
 								<div class="mb-3 col-12">
-									<x-label for="razorpay_secret" class="form-label" value="{{ __('Razorpay Secret') }}" />
+									<x-label for="razorpay_secret" class="form-label" value="{{ __('Razorpay Secret') }}" class="text-left" />
 									<x-input
 										
 										type="text"
@@ -212,7 +212,7 @@
 						<div class="card-body">
 							<div class="row">
 								<div class="mb-3 col-md-6">
-									<x-label for="mobile" class="form-label" value="{{ __('Mobile Number') }}" />
+									<x-label for="mobile" class="form-label" value="{{ __('Mobile Number') }}" class="text-left" />
 									<x-input
 										type="text"
 										name="mobile" id="mobile" value="{{ (isset($settings['mobile']))?$settings['mobile']:'' }}" 
@@ -220,7 +220,7 @@
 									/>
 								</div>
 								<div class="mb-3 col-md-6">
-									<x-label for="alternative_mobile" class="form-label" value="{{ __('Alternative Mobile Number') }}" />
+									<x-label for="alternative_mobile" class="form-label" value="{{ __('Alternative Mobile Number') }}" class="text-left" />
 									<x-input
 										type="text"
 										name="alternative_mobile" id="alternative_mobile" value="{{ (isset($settings['alternative_mobile']))?$settings['alternative_mobile']:'' }}" 
@@ -228,11 +228,11 @@
 									/>
 								</div>		
 								<div class="mb-3 col-md-6">
-									<x-label for="email" class="form-label" value="{{ __('Email Address') }}" />
+									<x-label for="email" class="form-label" value="{{ __('Email Address') }}" class="text-left" />
 									<x-input id="email"  type="email" name="email" :value="(isset($settings['email']))?$settings['email']:''" />
 								</div>		
 								<div class="mb-3 col-md-6">
-									<x-label for="whatsapp" class="form-label" value="{{ __('Whatsapp Number') }}" />
+									<x-label for="whatsapp" class="form-label" value="{{ __('Whatsapp Number') }}" class="text-left" />
 									<x-input
 										
 										type="text"
@@ -241,7 +241,7 @@
 									/>
 								</div>	
 								<div class="mb-3 col-md-6">
-									<x-label for="address" class="form-label" value="{{ __('Office Address') }}" />
+									<x-label for="address" class="form-label" value="{{ __('Office Address') }}" class="text-left" />
 									<x-input
 										
 										type="text"
@@ -264,7 +264,7 @@
 						<div class="card-body">
 							<div class="row">
 								<div class="mb-3 col-md-6">
-									<x-label for="facebook" value="{{ __('Facebook') }}" />
+									<x-label for="facebook" value="{{ __('Facebook') }}" class="text-left" />
 									<x-input
 										type="text"
 										name="facebook" id="facebook" placeholder="Enter Facebook Link Here" value="{{ (isset($settings['facebook']))?$settings['facebook']:'' }}" 

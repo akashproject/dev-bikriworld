@@ -1,6 +1,7 @@
 .dropzone {
     border: 2px dashed rgba(0, 0, 0, 0.3);
 }
+
 .image-thumbnail {
     width: 110px;
     margin: 0.5rem;
@@ -8,7 +9,7 @@
     display: inline-flex;
     position: relative;
 }
-  
+
 .image-thumbnail span {
     position: absolute;
     bottom: 0;
@@ -19,7 +20,7 @@
     padding: 2px;
     width: 100%;
 }
-  
+
 .image-profile {
     margin: auto;
     border: 1px solid #cfcfcf;
@@ -27,6 +28,7 @@
     display: inline-block;
     width: auto;
 }
+
 .image-profile img {
     width: 100%;
 }
@@ -34,10 +36,11 @@
 .image-thumbnail.active {
     border: 2px solid #6e6de5;
 }
-  
+
 .filter-container {
     margin-bottom: 1rem;
 }
+
 .white-popup {
     position: relative;
     background: #FFF;
@@ -47,7 +50,12 @@
     margin: 20px auto;
     transition: 1s all;
 }
+
 .file-content {
     display: inline-block;
     border: 1px solid #cfcfcf;
+}
+
+.text-left {
+    text-align: left !important;
 }
