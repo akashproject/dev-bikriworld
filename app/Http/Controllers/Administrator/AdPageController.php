@@ -20,7 +20,7 @@ class AdPageController extends Controller
             return view('administrator.adPages.index',compact('adPages'));
 
         } catch(\Illuminate\Database\QueryException $e){
-            //throw $th;
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }        
     }
 
@@ -31,7 +31,7 @@ class AdPageController extends Controller
             $centers = Center::all();
             return view('administrator.adPages.add',compact('courseCategories','centers','courses'));
         } catch(\Illuminate\Database\QueryException $e){
-            //throw $th;
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -44,6 +44,7 @@ class AdPageController extends Controller
             $adPage = Adspage::findorFail($id);
             return view('administrator.adPages.show',compact('adPage','courseCategories','centers','courses'));
         } catch(\Illuminate\Database\QueryException $e){
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }        
     }
 
@@ -83,7 +84,7 @@ class AdPageController extends Controller
 
             return redirect()->back()->with('message', 'Ad Page updated successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            var_dump($e->getMessage()); 
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 

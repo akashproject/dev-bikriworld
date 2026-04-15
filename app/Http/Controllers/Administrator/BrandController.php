@@ -15,7 +15,7 @@ class BrandController extends Controller
             $brands = Brand::all();
             return view('administrator.brands.index',compact('brands'));
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -25,7 +25,7 @@ class BrandController extends Controller
             $categories = Category::all();
             return view('administrator.brands.add',compact('categories'));
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
         
     }
@@ -37,7 +37,7 @@ class BrandController extends Controller
             $brand = Brand::where('uuid',$uuid)->first();
             return view('administrator.brands.show',compact('brand','categories'));
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }        
     }
 
@@ -54,7 +54,7 @@ class BrandController extends Controller
             }
             return redirect()->back()->with('message', 'Brand created successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -73,7 +73,7 @@ class BrandController extends Controller
             }
             return redirect()->back()->with('message', 'Record updated successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -88,7 +88,7 @@ class BrandController extends Controller
             }
             return redirect()->back()->with('message', 'Record deleted successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -98,7 +98,7 @@ class BrandController extends Controller
             $brands = Brand::onlyTrashed()->get();
             return view('administrator.brands.trash',compact('brands'));
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }        
     }
 
@@ -114,7 +114,7 @@ class BrandController extends Controller
             }
             return redirect()->back()->with('message', 'Record restored successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -127,7 +127,7 @@ class BrandController extends Controller
             }
             return redirect()->back()->with('message', 'Record restored successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -135,7 +135,7 @@ class BrandController extends Controller
         try {
             return view('administrator.brands.import');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -168,7 +168,7 @@ class BrandController extends Controller
             fclose($file);  
             
         }catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 }

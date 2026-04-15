@@ -16,7 +16,7 @@ class ProductController extends Controller
             $products = Product::with('brand', 'category')->paginate(50);
             return view('administrator.products.index', compact('products'));
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -26,7 +26,7 @@ class ProductController extends Controller
             $brands = Brand::all();
             return view('administrator.products.add', compact('categories', 'brands'));
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -38,7 +38,7 @@ class ProductController extends Controller
             $product = Product::where('uuid', $uuid)->first();
             return view('administrator.products.show', compact('product', 'categories', 'brands'));
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -53,11 +53,11 @@ class ProductController extends Controller
                 'brand_id' => 'required|exists:brands,id',
             ]);
             if(!Product::create($data)){
-                return redirect()->back()->with('error', 'Product not created!');
+                return redirect()->back()->withErrors(['error' => 'Product not created!']);
             }
             return redirect()->back()->with('message', 'Product created successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -74,11 +74,11 @@ class ProductController extends Controller
             ]);
             $product = Product::where('uuid', $data['uuid'])->first();
             if(!$product->update($data)){
-                return redirect()->back()->with('error', 'Record not updated!');
+                return redirect()->back()->withErrors(['error' => 'Record not updated!']);
             }
             return redirect()->back()->with('message', 'Record updated successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -89,11 +89,11 @@ class ProductController extends Controller
             ]);
             $product = Product::where('uuid', $request->input('uuid'))->first();
             if(!$product->delete()){
-                return redirect()->back()->with('error', 'Record not deleted!');
+                return redirect()->back()->withErrors(['error' => 'Record not deleted!']);
             }
             return redirect()->back()->with('message', 'Record deleted successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -103,7 +103,7 @@ class ProductController extends Controller
             $products = Product::onlyTrashed()->get();
             return view('administrator.products.trash', compact('products'));
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -119,7 +119,7 @@ class ProductController extends Controller
             }
             return redirect()->back()->with('message', 'Record restored successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -132,7 +132,7 @@ class ProductController extends Controller
             }
             return redirect()->back()->with('message', 'Records restored successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -140,7 +140,7 @@ class ProductController extends Controller
         try {
             return view('administrator.products.import');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -174,7 +174,7 @@ class ProductController extends Controller
             fclose($file);
 
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 }

@@ -40,6 +40,19 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::put('/restore-brand', [App\Http\Controllers\Administrator\BrandController::class, 'restore'])->name('admin-restore-brand');
         Route::put('/restore-all-brand', [App\Http\Controllers\Administrator\BrandController::class, 'restoreAll'])->name('admin-restore-all-brand');
 
+        //Series
+        Route::get('/series', [App\Http\Controllers\Administrator\SeriesController::class, 'index'])->name('admin-series');
+        Route::get('/trash-series', [App\Http\Controllers\Administrator\SeriesController::class, 'trash'])->name('admin-trash-series');
+        Route::get('/import-series', [App\Http\Controllers\Administrator\SeriesController::class, 'import'])->name('admin-import-series');
+        Route::post('/import-series', [App\Http\Controllers\Administrator\SeriesController::class, 'importSave'])->name('admin-save-import-series');
+        Route::get('/add-series', [App\Http\Controllers\Administrator\SeriesController::class, 'add'])->name('admin-add-series');
+        Route::get('/series/{uuid}', [App\Http\Controllers\Administrator\SeriesController::class, 'show'])->name('admin-view-series');
+        Route::post('/create-series', [App\Http\Controllers\Administrator\SeriesController::class, 'create'])->name('admin-create-series');
+        Route::put('/update-series', [App\Http\Controllers\Administrator\SeriesController::class, 'update'])->name('admin-update-series');
+        Route::delete('/delete-series', [App\Http\Controllers\Administrator\SeriesController::class, 'delete'])->name('admin-delete-series');
+        Route::put('/restore-series', [App\Http\Controllers\Administrator\SeriesController::class, 'restore'])->name('admin-restore-series');
+        Route::put('/restore-all-series', [App\Http\Controllers\Administrator\SeriesController::class, 'restoreAll'])->name('admin-restore-all-series');
+
         //Products
         Route::get('/products', [App\Http\Controllers\Administrator\ProductController::class, 'index'])->name('admin-products');
         Route::get('/import-products', [App\Http\Controllers\Administrator\ProductController::class, 'import'])->name('admin-import-products');
@@ -83,6 +96,10 @@ Route::group(['prefix' => 'administrator'], function () {
         //Settings
         Route::get('/settings', [App\Http\Controllers\Administrator\SettingController::class, 'show'])->name('admin-settings');
         Route::post('/save-settings', [App\Http\Controllers\Administrator\SettingController::class, 'save'])->name('admin-save-settings');
+
+        //Cities
+        Route::get('/import-cities', [App\Http\Controllers\Administrator\CityController::class, 'import'])->name('admin-import-cities');
+        Route::post('/import-cities', [App\Http\Controllers\Administrator\CityController::class, 'importSave'])->name('admin-save-import-cities');
     });
 });
 

@@ -50,7 +50,12 @@
                      <div data-i18n="Brands">Brand</div>
                   </a>
                </li>
-               
+               <li class="menu-item">
+                  <a href="{{ route('admin-series') }}" class="menu-link">
+                     <div data-i18n="Series">Series</div>
+                  </a>
+               </li>
+                
             </ul>
          </li>
          <li class="menu-item">

@@ -93,25 +93,8 @@
 							<x-label for="featured_image" value="{{ __('Featured Image') }}" />
 							<div class="col-sm-8 text-page">
 								<a href="#imageBox" class="image-profile open-popup-link">
-									<img src="{{ isset($product->featured_image) ? getSizedImage('',$product->featured_image) : 'https://dummyimage.com/150x150?text=Add%20Image' }}" alt="" style="width:100%">
-									<x-input type="hidden" name="featured_image" id="featured_image" :value="$product->featured_image" />
+									<img src="{{ ($product->featured_image != null) ? url($product->featured_image) : 'https://dummyimage.com/150x150?text=Add%20Image' }}" alt="" style="width:100%">
 								</a>
-								@if(isset($product->featured_image))
-									<a href="javascript:void(0)" class="removeImage" style="color: #c90f0f;font-weight: 600;"> Remove Image </a>
-								@endif
-							</div>
-						</div>
-
-						<div class="form-group row mb-2">
-							<x-label for="banner_image" value="{{ __('Banner Image') }}" />
-							<div class="col-sm-8 text-page">
-								<a href="#imageBox" class="image-profile open-popup-link">
-									<img src="{{ isset($product->banner_image) ? getSizedImage('',$product->banner_image) : 'https://dummyimage.com/150x150?text=Add%20Image' }}" alt="" style="width:100%">
-									<x-input type="hidden" name="banner_image" id="banner_image" :value="$product->banner_image" />
-								</a>
-								@if(isset($product->banner_image))
-									<a href="javascript:void(0)" class="removeImage" style="color: #c90f0f;font-weight: 600;"> Remove Image </a>
-								@endif
 							</div>
 						</div>
 					</div>

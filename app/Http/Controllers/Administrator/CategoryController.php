@@ -47,7 +47,7 @@ class CategoryController extends Controller
             }
             return redirect()->back()->with('message', 'Category created successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -66,7 +66,7 @@ class CategoryController extends Controller
             }
             return redirect()->back()->with('message', 'Record updated successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -82,7 +82,7 @@ class CategoryController extends Controller
             }
             return redirect()->back()->with('message', 'Record deleted successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -93,7 +93,7 @@ class CategoryController extends Controller
             $category = Category::onlyTrashed()->get();
             return view('administrator.categories.trash',compact('category'));
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }        
     }
 
@@ -109,7 +109,7 @@ class CategoryController extends Controller
             }
             return redirect()->back()->with('message', 'Record restored successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 
@@ -122,7 +122,7 @@ class CategoryController extends Controller
             }
             return redirect()->back()->with('message', 'Record restored successfully!');
         } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
 }
