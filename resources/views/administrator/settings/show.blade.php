@@ -290,7 +290,7 @@
 									/>
 								</div>	
 								<div class="mb-3 col-md-6">
-									<label for="firstName" class="form-label">Youtube</label>
+									<x-label for="youtube" class="text-left" value="{{ __('Youtube') }}" />
 									<x-input
 										type="text"
 										name="youtube" id="youtube" placeholder="Enter YouTube Link Here" value="{{ (isset($settings['youtube']))?$settings['youtube']:'' }}"
@@ -304,7 +304,7 @@
 						<div class="card-body">
 							<div class="row">
 								<div class="mb-3 col-md-6">
-									<label for="firstName" class="form-label">UTM Campaign</label>
+									<x-label for="utm_campaign" class="text-left" value="{{ __('UTM Campaign') }}" />
 									<x-input
 										
 										type="text"
@@ -313,7 +313,7 @@
 									/>
 								</div>		
 								<div class="mb-3 col-md-6">
-									<label for="firstName" class="form-label">UTM Source</label>
+									<x-label for="utm_source" class="text-left" value="{{ __('UTM Source') }}" />
 									<x-input
 										type="text"
 										name="utm_source" id="utm_source" placeholder="Enter utm_source Link Here" value="{{ (isset($settings['utm_source']))?$settings['utm_source']:'' }}"
@@ -321,7 +321,7 @@
 									/>
 								</div>		
 								<div class="mb-3 col-md-6">
-									<label for="firstName" class="form-label"> Communication Medium</label>
+									<x-label for="communication_medium" class="text-left" value="{{ __('Communication Medium') }}" />
 									<x-input
 										
 										type="text"
@@ -330,10 +330,9 @@
 									/>
 								</div>	
 								<div class="mb-3 col-md-6">
-									<label for="firstName" class="form-label">Schema</label>
+									<x-label for="schema" class="text-left" value="{{ __('Schema') }}" />
 									<x-textarea
-										type="text"
-										name="schema" id="schema" value="{{ (isset($settings['schema']))?$settings['schema']:'' }}"
+										name="schema" id="schema" 
 										autofocus
 									>{{ (isset($settings['schema']))?$settings['schema']:'' }}</x-textarea>
 								</div>
