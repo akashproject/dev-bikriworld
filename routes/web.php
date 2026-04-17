@@ -100,6 +100,11 @@ Route::group(['prefix' => 'administrator'], function () {
         //Cities
         Route::get('/import-cities', [App\Http\Controllers\Administrator\CityController::class, 'import'])->name('admin-import-cities');
         Route::post('/import-cities', [App\Http\Controllers\Administrator\CityController::class, 'importSave'])->name('admin-save-import-cities');
+
+        //Import Variation
+        Route::get('/import/{action}', [App\Http\Controllers\Administrator\ImportController::class, 'import'])->name('admin-import-variation');
+        Route::post('/import-configuration', [App\Http\Controllers\Administrator\ImportController::class, 'importConfigurationSave'])->name('admin-save-import-configuration');
+        Route::post('/import-variation', [App\Http\Controllers\Administrator\ImportController::class, 'importVariationSave'])->name('admin-save-import-variation');
     });
 });
 
