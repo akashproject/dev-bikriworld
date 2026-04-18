@@ -55,8 +55,25 @@
                      <div data-i18n="Series">Series</div>
                   </a>
                </li>
+               <li class="menu-item">
+                  <a href="{{ route('admin-configurations') }}" class="menu-link">
+                     <div data-i18n="Configuration">Configuration</div>
+                  </a>
+               </li>
                 
             </ul>
+         </li>
+         <li class="menu-item">
+            <a href="{{ route('admin-configurations') }}" class="menu-link">
+               <i class="menu-icon tf-icons bx bx-mobile"></i>
+               <div data-i18n="Configuration">Configuration</div>
+            </a>
+         </li>
+         <li class="menu-item">
+            <a href="{{ route('admin-variations') }}" class="menu-link">
+               <i class="menu-icon tf-icons bx bx-list-ul"></i>
+               <div data-i18n="Variation">Variation</div>
+            </a>
          </li>
          <li class="menu-item">
             <a href="{{ route('admin-media') }}" class="menu-link">
