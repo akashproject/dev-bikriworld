@@ -43,17 +43,6 @@
 			<div class="border-top">
 				<div class="card-body d-flex align-items-center gap-3">
 					<button type="submit" class="btn btn-primary">Update</button>
-
-					@can('delete')
-					<form action="{{ route('admin-delete-configuration') }}" method="POST" onsubmit="return confirm('Are you sure to delete this configuration?')">
-						@csrf
-						@method('DELETE')
-						<x-input type="hidden" name="uuid" :value="$configuration->uuid" />
-						<button type="submit" class="btn btn-danger">Delete</button>
-					</form>
-					@endcan
-
-                    <a href="{{ route('admin-configurations') }}" class="btn btn-secondary ms-2">Back</a>
 				</div>
 			</div>
 		</form>
