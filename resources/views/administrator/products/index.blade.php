@@ -41,10 +41,10 @@
 				<table id="" class="table table-striped">
 					<thead>
 						<tr>
-							<th>Name</th>
-							<th>Brand</th>
-							<th>Category</th>
+							<th>Item</th>
 							<th>Slug</th>
+							<th>Sku</th>
+							<th>Mrp</th>
 							<th>Status</th>
 							<th>Created At</th>
 							<th>Actions</th>

@@ -6,6 +6,19 @@ Route::group(['prefix' => 'administrator'], function () {
     Route::group(['middleware' => ['auth:sanctum',config('jetstream.auth_session'),'verified','role:super-admin|admin']], function () {
         Route::get('/', [App\Http\Controllers\Administrator\IndexController::class, 'dashboard'])->name('admin-dashboard');
 
+        //Items
+        Route::get('/items', [App\Http\Controllers\Administrator\ItemController::class, 'index'])->name('admin-items');
+        Route::get('/import-items', [App\Http\Controllers\Administrator\ItemController::class, 'import'])->name('admin-import-items');
+        Route::post('/import-items', [App\Http\Controllers\Administrator\ItemController::class, 'importSave'])->name('admin-save-import-items');
+        Route::get('/items/trash', [App\Http\Controllers\Administrator\ItemController::class, 'trash'])->name('admin-trash-items');
+        Route::get('/add-item', [App\Http\Controllers\Administrator\ItemController::class, 'add'])->name('admin-add-item');
+        Route::post('/create-item', [App\Http\Controllers\Administrator\ItemController::class, 'create'])->name('admin-create-item');
+        Route::get('/item/{uuid}', [App\Http\Controllers\Administrator\ItemController::class, 'show'])->name('admin-show-item');
+        Route::put('/update-item', [App\Http\Controllers\Administrator\ItemController::class, 'update'])->name('admin-update-item');
+        Route::delete('/delete-item', [App\Http\Controllers\Administrator\ItemController::class, 'delete'])->name('admin-delete-item');
+        Route::put('/restore-item', [App\Http\Controllers\Administrator\ItemController::class, 'restore'])->name('admin-restore-item');
+        Route::put('/restore-all-item', [App\Http\Controllers\Administrator\ItemController::class, 'restoreAll'])->name('admin-restore-all-item');
+
         //Products
         Route::get('/products', [App\Http\Controllers\Administrator\ProductController::class, 'index'])->name('admin-products');
         Route::get('/products/trash', [App\Http\Controllers\Administrator\ProductController::class, 'trash'])->name('admin-trash-products');

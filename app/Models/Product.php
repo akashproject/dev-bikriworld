@@ -12,15 +12,19 @@ class Product extends Model
     use HasFactory, HasUuids, SoftDeletes;
     
     protected $fillable = [
-        'series_id',
-        'category_id',
-        'brand_id',
-        'name',
+       'item_id',
+        'sku',
+        'title',
         'slug',
         'excerpt',
         'description',
+        'specification',
+        'mrp',
         'featured_image',
-        'banner_image',
+        'review_count',
+        'rating',
+        'faqs',
+        'template',
         'meta_title',
         'meta_description',
         'schema',
@@ -37,18 +41,24 @@ class Product extends Model
         return ['uuid'];
     }
 
-    public function brand()
+    public function item()
     {
-        return $this->belongsTo(Brand::class);
+        return $this->belongsTo(Item::class);
     }
 
-    public function category()
+    protected static function boot()
     {
-        return $this->belongsTo(Category::class);
-    }
+        parent::boot();
 
-    public function series()
-    {
-        return $this->belongsTo(Series::class);
+        static::creating(function ($model) {
+
+            // Loop until unique SKU found
+            do {
+                $sku = 'sku-' . Str::upper(Str::random(8));
+            } while (self::where('sku', $sku)->exists());
+
+            // Assign SKU before saving
+            $model->sku = $sku;
+        });
     }
 }

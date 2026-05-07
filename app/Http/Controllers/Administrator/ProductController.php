@@ -136,45 +136,4 @@ class ProductController extends Controller
         }
     }
 
-    public function import() {
-        try {
-            return view('administrator.products.import');
-        } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
-        }
-    }
-
-    public function importSave(Request $request) {
-        try {
-            $data = $request->all();
-            $request->validate([
-                'file' => 'required|mimes:csv,txt',
-            ]);
-
-            // Check if file exists
-            if (!$request->hasFile('file')) {
-                return false;
-            }
-
-            $csv = $request->file('file');
-            $file = fopen($csv, "r");
-            while(($productArray = fgetcsv($file, 10000, ",")) !== FALSE) {
-                $data['id']             = $productArray[0];
-                $data['brand_id']       = $productArray[2];
-                $data['category_id']    = $productArray[3];
-                $data['name']           = $productArray[4];
-                $data['slug']           = strtolower(str_replace(' ', '-', $productArray[4]));
-                $data['featured_image'] = 'public/' . $productArray[6];
-                $data['created_at']     = $productArray[11];
-                $data['updated_at']     = $productArray[12];
-                if(!Product::create($data)){
-                    echo "<br> Product not created!-" . $productArray[0];
-                }
-            }
-            fclose($file);
-
-        } catch(\Illuminate\Database\QueryException $e){
-            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
-        }
-    }
 }
