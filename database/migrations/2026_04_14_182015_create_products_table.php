@@ -13,6 +13,7 @@ return new class extends Migration
             $table->uuid('uuid')->unique();
             $table->foreignId('item_id')->constrained('items')->cascadeOnDelete();
             $table->string('sku',100)->unique();
+            $table->json('tags')->nullable();
             $table->string('title')->nullable();
             $table->string('slug');
             $table->text('excerpt')->nullable();

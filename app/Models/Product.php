@@ -54,7 +54,7 @@ class Product extends Model
 
             // Loop until unique SKU found
             do {
-                $sku = 'sku-' . Str::upper(Str::random(8));
+                $sku = 'sku-'.strtoupper(randomString(8));
             } while (self::where('sku', $sku)->exists());
 
             // Assign SKU before saving

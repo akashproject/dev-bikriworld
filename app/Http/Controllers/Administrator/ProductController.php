@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\Brand;
+use App\Models\Item;
 use App\Models\Product;
 
 class ProductController extends Controller
@@ -13,7 +14,7 @@ class ProductController extends Controller
     public function index()
     {
         try {
-            $products = Product::with('brand', 'category')->paginate(50);
+            $products = Product::with('item')->paginate(50);
             return view('administrator.products.index', compact('products'));
         } catch(\Illuminate\Database\QueryException $e){
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
@@ -22,10 +23,9 @@ class ProductController extends Controller
 
     public function add() {
         try {
-            $categories = Category::all();
-            $brands = Brand::all();
-            return view('administrator.products.add', compact('categories', 'brands'));
-        } catch(\Illuminate\Database\QueryException $e){
+            $items = Item::select('id', 'name')->orderBy('name', 'asc')->get();
+            return view('administrator.products.add', compact('items'));
+        } catch(\Exception $e){
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
     }
@@ -33,10 +33,9 @@ class ProductController extends Controller
     public function show($uuid)
     {
         try {
-            $categories = Category::all();
-            $brands = Brand::all();
-            $product = Product::where('uuid', $uuid)->first();
-            return view('administrator.products.show', compact('product', 'categories', 'brands'));
+            $product = Product::with('item')->where('uuid', $uuid)->first();
+            $items = Item::select('id', 'name')->orderBy('name', 'asc')->get();
+            return view('administrator.products.show', compact('product', 'items'));
         } catch(\Illuminate\Database\QueryException $e){
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
@@ -46,11 +45,10 @@ class ProductController extends Controller
         try {
             $data = $request->all();
             $validatedData = $request->validate([
-                'name'   => 'required|string',
+                'item_id'   => 'required|exists:items,id',
+                'title'   => 'required|string',
                 'slug'   => 'required|string',
                 'status' => 'required|string',
-                'category_id' => 'required|exists:categories,id',
-                'brand_id' => 'required|exists:brands,id',
             ]);
             if(!Product::create($data)){
                 return redirect()->back()->withErrors(['error' => 'Product not created!']);
@@ -65,12 +63,11 @@ class ProductController extends Controller
         try {
             $data = $request->all();
             $validatedData = $request->validate([
-                'name'   => 'required',
-                'slug'   => 'required',
-                'status' => 'required',
+                'item_id'   => 'required|exists:items,id',
+                'title'   => 'required|string',
+                'slug'   => 'required|string',
+                'status' => 'required|string',
                 'uuid'   => 'required|exists:products,uuid',
-                'category_id' => 'required|exists:categories,id',
-                'brand_id' => 'required|exists:brands,id',
             ]);
             $product = Product::where('uuid', $data['uuid'])->first();
             if(!$product->update($data)){

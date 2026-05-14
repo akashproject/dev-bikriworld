@@ -210,3 +210,15 @@ if (! function_exists('getTestimonials')) {
         return $testimonials;
     }
 }
+
+if (! function_exists('randomString')) {
+    function randomString($length = 16) {
+        $characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        $charactersLength = strlen($characters);
+        $randomString = '';
+        for ($i = 0; $i < $length; $i++) {
+            $randomString .= $characters[rand(0, $charactersLength - 1)];
+        }
+        return $randomString;
+    }
+}

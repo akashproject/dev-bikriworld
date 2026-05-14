@@ -20,9 +20,20 @@
 				<div class="row">
 					<div class="col-md-7" >
 						<div class="form-group row mb-2">
-							<x-label for="name" value="{{ __('Name') }}" />
+							<x-label for="item_id" value="{{ __('Item') }}" />
 							<div class="col-sm-9">
-								<x-input type="text" name="name" id="name" placeholder="Enter Name Here" :value="old('name')" required autofocus autocomplete="name" />
+								<x-select name="item_id" id="item_id" class="select2 form-control custom-select" style="width: 100%; height:36px;">	
+									<option value="">Select Item</option>
+									@foreach($items as $item)
+										<option value="{{ $item->id }}" > {{ $item->name }} </option>
+									@endforeach
+								</x-select>
+							</div>
+						</div>
+						<div class="form-group row mb-2">
+							<x-label for="title" value="{{ __('Title') }}" />
+							<div class="col-sm-9">
+								<x-input type="text" name="title" id="title" placeholder="Enter Title Here" :value="old('title')" required autofocus autocomplete="title" />
 							</div>
 						</div>
 						<div class="form-group row mb-2">
@@ -45,33 +56,15 @@
 								<x-textarea class="form-control editor" name="description" id="description" placeholder="Enter description Here" :value="old('description')" autofocus autocomplete="description" ></x-textarea>
 							</div>
 						</div>
+						<div class="form-group row mb-2">
+							<x-label for="mrp" value="{{ __('mrp') }}" />
+							<div class="col-sm-9">
+								<x-input type="number" name="mrp" id="mrp" placeholder="Enter Mrp Here" :value="old('mrp')" required autofocus autocomplete="mrp" />
+							</div>
+						</div>
 					</div>
 
 					<div class="col-md-5">	
-						<div class="form-group row mb-2">
-							<x-label for="brand_id" value="{{ __('Brand') }}" />
-							<div class="col-sm-9">
-								<x-select name="brand_id" id="brand_id" class="select2 form-control custom-select" style="width: 100%; height:36px;">	
-									<option value="">Select Brand</option>
-									@foreach($brands as $brand)
-										<option value="{{ $brand->id }}" > {{ $brand->name }} </option>
-									@endforeach
-								</x-select>
-							</div>
-						</div>
-
-						<div class="form-group row mb-2">
-							<x-label for="category_id" value="{{ __('Category') }}" />
-							<div class="col-sm-9">
-								<x-select name="category_id" id="category_id" class="select2 form-control custom-select" style="width: 100%; height:36px;">	
-									<option value="">Select Category</option>
-									@foreach($categories as $category)
-										<option value="{{ $category->id }}" > {{ $category->name }} </option>
-									@endforeach
-								</x-select>
-							</div>
-						</div>
-
 						<div class="form-group row mb-2">
 							<x-label for="state" value="{{ __('Status') }}" />
 							<div class="col-sm-9">
@@ -88,15 +81,6 @@
 								<a href="#imageBox" class="image-profile open-popup-link">
 									<img src="https://dummyimage.com/150x150?text=Add%20Image" alt="" style="width:100%">
 									<x-input type="hidden" name="featured_image" id="featured_image" />	
-								</a>			
-							</div>
-						</div>
-						<div class="form-group row mb-2">
-							<x-label for="banner_image" value="{{ __('Banner Image') }}" />
-							<div class="col-sm-8 text-page">
-								<a href="#imageBox" class="image-profile open-popup-link">
-									<img src="https://dummyimage.com/150x150?text=Add%20Image" alt="" style="width:100%">
-									<x-input type="hidden" name="banner_image" id="banner_image" />	
 								</a>			
 							</div>
 						</div>

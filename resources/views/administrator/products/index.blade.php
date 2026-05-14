@@ -1,6 +1,20 @@
 <x-admin-layout>
 	@if($products)
 		<div class="card">
+			@if ($errors->any())
+				<div class="alert alert-danger">
+					<ul>
+						@foreach ($errors->all() as $error)
+							<li>{{ $error }}</li>
+						@endforeach
+					</ul>
+				</div>
+			@endif
+			@if(session()->has('message'))
+				<div class="alert alert-success">
+					{{ session()->get('message') }}
+				</div>
+			@endif
 			<div class="card-header d-flex flex-wrap justify-content-between gap-3">
 				<div class="card-title mb-0 me-1">
 					<h5 class="mb-1"> {{ $products->total() }} Records found</h5>
@@ -41,12 +55,11 @@
 				<table id="" class="table table-striped">
 					<thead>
 						<tr>
-							<th>Item</th>
+							<th>Title</th>
 							<th>Slug</th>
 							<th>Sku</th>
 							<th>Mrp</th>
 							<th>Status</th>
-							<th>Created At</th>
 							<th>Actions</th>
 						</tr>
 					</thead>
@@ -54,12 +67,11 @@
 					<tbody>
 						@foreach ($products as $value)
 						<tr>
-							<td>{{ $value->name }}</td>												
-							<td>{{ $value->brand->name ?? '-' }}</td>												
-							<td>{{ $value->category->name ?? '-' }}</td>												
+							<td>{{ $value->title }}</td>												
 							<td>{{ $value->slug }}</td>									
+							<td>{{ $value->sku }}</td>									
+							<td>{{ $value->mrp }}</td>									
 							<td>{{ ($value->status == "1")?'Active':'Deactive' }}</td>									
-							<td>{{ $value->created_at->format("d M, Y") }}</td>									
 							<td>
 								<div class="d-inline-block text-nowrap d-flex">
 									@can('update')
