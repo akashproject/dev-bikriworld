@@ -5,6 +5,8 @@ use Jenssegers\Agent\Facades\Agent;
 use Illuminate\Support\Facades\Cache;
 use Spatie\Permission\Models\Permission;
 use App\Models\Setting;
+use App\Models\Variation;
+
 if (! function_exists('check_device')) {
     function check_device($param = null){
         $device = "";
@@ -140,17 +142,10 @@ if (! function_exists('getServicesByVisibility')) {
     }
 }
 
-if (! function_exists('getProjects')) {
-    function getProjects($params = null){
-        $projects = DB::table('projects')->get();
-        return $projects;
-    }
-}
-
-if (! function_exists('getBusinesses')) {
-    function getBusinesses($params = null){
-        $businesses = DB::table('businesses')->orderBy('name','asc')->get();
-        return $businesses;
+if (! function_exists('getVariationsByConfigId')) {
+    function getVariationsByConfigId($config_id = null){
+        $variations = Variation::where('configuration_id',$config_id)->get();
+        return $variations;
     }
 }
 
@@ -165,37 +160,6 @@ if (! function_exists('getFaqsById')) {
     function getFaqsById($faqs){
         $faqs = DB::table('faqs')->whereIn('id',json_decode($faqs))->where('status',"1")->get();
         return $faqs;
-    }
-}
-
-if (! function_exists('getTechTypes')) {
-    function getTechTypes($params = null){
-        $tech_types = DB::table('tech_types')->orderBy('name','asc')->get();
-        return $tech_types;
-    }
-}
-
-if (! function_exists('getTechnologies')) {
-    function getTechnologies($type_id = null,$ids=null){
-        $technologies = DB::table('technologies');
-        if($type_id){
-            $technologies = $technologies->where('type_id',$type_id);
-        }
-        if($ids){
-            $technologies = $technologies->whereIn('id',json_decode($ids));
-        }
-        $technologies = $technologies->orderBy('name','asc')->get();
-        
-        return $technologies;
-    }
-}
-
-
-
-if (! function_exists('getClients')) {
-    function getClients($params = null){
-        $clients = DB::table('clients')->get();
-        return $clients;
     }
 }
 

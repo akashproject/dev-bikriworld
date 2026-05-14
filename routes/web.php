@@ -29,6 +29,7 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::delete('/delete-product', [App\Http\Controllers\Administrator\ProductController::class, 'delete'])->name('admin-delete-product');
         Route::put('/restore-product', [App\Http\Controllers\Administrator\ProductController::class, 'restore'])->name('admin-restore-product');
         Route::put('/restore-all-product', [App\Http\Controllers\Administrator\ProductController::class, 'restoreAll'])->name('admin-restore-all-product');
+        Route::post('/get-variations-by-config-id', [App\Http\Controllers\Administrator\ProductController::class, 'getVariationsByConfigId'])->name('admin-get-variations-by-config-id');
         
         //Categories
         Route::get('/categories', [App\Http\Controllers\Administrator\CategoryController::class, 'index'])->name('admin-categories');

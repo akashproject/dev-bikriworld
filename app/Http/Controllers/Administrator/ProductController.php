@@ -8,6 +8,8 @@ use App\Models\Category;
 use App\Models\Brand;
 use App\Models\Item;
 use App\Models\Product;
+use App\Models\Configuration;
+use App\Models\Variation;
 
 class ProductController extends Controller
 {
@@ -35,7 +37,8 @@ class ProductController extends Controller
         try {
             $product = Product::with('item')->where('uuid', $uuid)->first();
             $items = Item::select('id', 'name')->orderBy('name', 'asc')->get();
-            return view('administrator.products.show', compact('product', 'items'));
+            $configuration = Configuration::all();
+            return view('administrator.products.show', compact('product', 'items', 'configuration'));
         } catch(\Illuminate\Database\QueryException $e){
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
@@ -130,6 +133,15 @@ class ProductController extends Controller
             return redirect()->back()->with('message', 'Records restored successfully!');
         } catch(\Illuminate\Database\QueryException $e){
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+    public function getVariationsByConfigId(Request $request){
+        try {
+            $variations = getVariationsByConfigId($request->config_id);
+            return response()->json(['success' => true, 'variations' => $variations]);
+        } catch(\Illuminate\Database\QueryException $e){
+            return response()->json(['success' => false, 'message' => $e->getMessage()]);
         }
     }
 
