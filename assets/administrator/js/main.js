@@ -198,6 +198,5 @@ const getVariationsByConfigId = (config_id) => {
 }
 
 addMoreVariation = (event) => {
-  console.log(event.value);
-  
+  console.log("hi", event.value);
 }
