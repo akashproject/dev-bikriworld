@@ -168,7 +168,7 @@ function getCitiesByStateId(event) {
       $.each(result, function (key, data) {
         htmlContent += '<option value="' + data.id + '"> ' + data.name + ' </option>';
       });
-      $("#city_id").html(htmlContent);
+      jQuery("#city_id").html(htmlContent);
     }
   });
 }
@@ -192,12 +192,12 @@ const getVariationsByConfigId = (config_id) => {
       $.each(result.variations, function (key, data) {
         htmlContent += '<option value="' + data.id + '"> ' + data.name + ' </option>';
       });
-      $("#variation_id").html(htmlContent);
+      jQuery("#variation_id").html(htmlContent);
     }
   });
 }
 
-addMore = () => {
-
-
+addMoreVariation = (event) => {
+  console.log(event.value);
+  
 }

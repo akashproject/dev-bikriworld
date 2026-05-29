@@ -186,29 +186,31 @@
 				</div>
 				<div class="tab-pane fade" id="navs-pills-justified-profile" role="tabpanel">
 					<div id="product-variation-form">
-						<div class="row">
-							<div class="col-md-4">
-								<div class="form-floating">
-									<select name="configuration_id" id="configuration_id" class="form-control get-variations" onchange="getVariationsByConfigId(this.value)" required>
-										<option value=""> Select Configuration </option>
-										@foreach($configuration as $config)
-										<option value="{{ $config->id }}">{{ $config->name }}</option>
-										@endforeach
-									</select>
-									<x-label for="configuration_id" value="{{ __('Configuration') }}" />
+						<div class="product-variation-row mb-3">
+							<div class="row">
+								<div class="col-md-5">
+									<div class="form-floating">
+										<select name="configuration_id[]" id="configuration_id" class="form-control get-variations" onchange="getVariationsByConfigId(this)" required>
+											<option value=""> Select Configuration </option>
+											@foreach($configuration as $config)
+											<option value="{{ $config->id }}">{{ $config->name }}</option>
+											@endforeach
+										</select>
+										<x-label for="configuration_id" value="{{ __('Configuration') }}" />
+									</div>
 								</div>
-							</div>
-							<div class="col-md-4">
-								<div class="form-floating">
-									<x-select name="variation_id" id="variation_id" class="form-control" required>
-										<option value=""> Select Variation </option>
-									</x-select>
-									<x-label for="variation_id" value="{{ __('Variation') }}" />
+								<div class="col-md-5">
+									<div class="form-floating">
+										<x-select name="variation_id[]" id="variation_id" class="form-control variation-select" required>
+											<option value=""> Select Variation </option>
+										</x-select>
+										<x-label for="variation_id" value="{{ __('Variation') }}" />
+									</div>
 								</div>
-							</div>
-							<div class="col-md-4">
-								<div class="row mb-2">
-									<button type="button" class="btn btn-primary" onclick="addMore()">Add More</button>
+								<div class="col-md-2">
+									<div class="row mb-2">
+										<button type="button" class="btn btn-primary" onclick="addMoreVariation()">Add More</button>
+									</div>
 								</div>
 							</div>
 						</div>
