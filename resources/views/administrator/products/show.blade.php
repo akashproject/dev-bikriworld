@@ -190,7 +190,7 @@
 							<div class="row">
 								<div class="col-md-5">
 									<div class="form-floating">
-										<select name="configuration_id[]" id="configuration_id" class="form-control get-variations" onchange="getVariationsByConfigId(this)" required>
+										<select name="configuration_id[]" id="configuration_id" class="form-control get-variations" onchange="getVariationsByConfigId(this.value)" required>
 											<option value=""> Select Configuration </option>
 											@foreach($configuration as $config)
 											<option value="{{ $config->id }}">{{ $config->name }}</option>
@@ -209,7 +209,7 @@
 								</div>
 								<div class="col-md-2">
 									<div class="row mb-2">
-										<button type="button" class="btn btn-primary" onclick="addMoreVariation()">Add More</button>
+										<button type="button" class="btn btn-primary addMoreVariation" onclick="addMoreVariation(this)">Add More</button>
 									</div>
 								</div>
 							</div>

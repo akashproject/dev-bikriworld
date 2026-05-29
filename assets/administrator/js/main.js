@@ -175,7 +175,6 @@ function getCitiesByStateId(event) {
 
 const getVariationsByConfigId = (config_id) => {
   console.log(config_id);
-
   $.ajaxSetup({
     headers: {
       'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -197,6 +196,6 @@ const getVariationsByConfigId = (config_id) => {
   });
 }
 
-addMoreVariation = (event) => {
-  console.log("hi", event.value);
+const addMoreVariation = (event) => {
+  console.log("hi", event.parent('product-variation-row'));
 }
