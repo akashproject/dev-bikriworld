@@ -74,6 +74,9 @@
 							<td>{{ ($value->status == "1")?'Active':'Deactive' }}</td>									
 							<td>
 								<div class="d-inline-block text-nowrap d-flex">
+									<a href="#" target="_blank" class="btn btn-sm btn-icon">
+										<i class="bx bx-show"></i>
+									</a>
 									@can('update')
 									<a href="{{ route('admin-view-product',$value->uuid) }}" class="btn btn-sm btn-icon">
 										<i class="bx bx-edit"></i>

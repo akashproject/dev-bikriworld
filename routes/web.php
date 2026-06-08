@@ -19,18 +19,6 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::put('/restore-item', [App\Http\Controllers\Administrator\ItemController::class, 'restore'])->name('admin-restore-item');
         Route::put('/restore-all-item', [App\Http\Controllers\Administrator\ItemController::class, 'restoreAll'])->name('admin-restore-all-item');
 
-        //Products
-        Route::get('/products', [App\Http\Controllers\Administrator\ProductController::class, 'index'])->name('admin-products');
-        Route::get('/products/trash', [App\Http\Controllers\Administrator\ProductController::class, 'trash'])->name('admin-trash-products');
-        Route::get('/add-product', [App\Http\Controllers\Administrator\ProductController::class, 'add'])->name('admin-add-product');
-        Route::post('/create-product', [App\Http\Controllers\Administrator\ProductController::class, 'create'])->name('admin-create-product');
-        Route::get('/product/{uuid}', [App\Http\Controllers\Administrator\ProductController::class, 'show'])->name('admin-show-product');
-        Route::put('/update-product', [App\Http\Controllers\Administrator\ProductController::class, 'update'])->name('admin-update-product');
-        Route::delete('/delete-product', [App\Http\Controllers\Administrator\ProductController::class, 'delete'])->name('admin-delete-product');
-        Route::put('/restore-product', [App\Http\Controllers\Administrator\ProductController::class, 'restore'])->name('admin-restore-product');
-        Route::put('/restore-all-product', [App\Http\Controllers\Administrator\ProductController::class, 'restoreAll'])->name('admin-restore-all-product');
-        Route::post('/get-variations-by-config-id', [App\Http\Controllers\Administrator\ProductController::class, 'getVariationsByConfigId'])->name('admin-get-variations-by-config-id');
-        
         //Categories
         Route::get('/categories', [App\Http\Controllers\Administrator\CategoryController::class, 'index'])->name('admin-categories');
         Route::get('/trash-categories', [App\Http\Controllers\Administrator\CategoryController::class, 'trash'])->name('admin-trash-categories');
@@ -41,7 +29,7 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::put('/restore-category', [App\Http\Controllers\Administrator\CategoryController::class, 'restore'])->name('admin-restore-category');
         Route::put('/restore-all-category', [App\Http\Controllers\Administrator\CategoryController::class, 'restoreAll'])->name('admin-restore-all-category');
 
-        //Brands
+       //Brands
         Route::get('/brands', [App\Http\Controllers\Administrator\BrandController::class, 'index'])->name('admin-brands');
         Route::get('/import-brands', [App\Http\Controllers\Administrator\BrandController::class, 'import'])->name('admin-import-brands');
         Route::post('/import-brands', [App\Http\Controllers\Administrator\BrandController::class, 'importSave'])->name('admin-save-import-brands');
@@ -77,7 +65,7 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::delete('/delete-configuration', [App\Http\Controllers\Administrator\ConfigurationController::class, 'delete'])->name('admin-delete-configuration');
         Route::put('/restore-configuration', [App\Http\Controllers\Administrator\ConfigurationController::class, 'restore'])->name('admin-restore-configuration');
         Route::put('/restore-all-configuration', [App\Http\Controllers\Administrator\ConfigurationController::class, 'restoreAll'])->name('admin-restore-all-configuration');
-
+        
         //Variation
         Route::get('/variations', [App\Http\Controllers\Administrator\VariationController::class, 'index'])->name('admin-variations');
         Route::get('/trash-variations', [App\Http\Controllers\Administrator\VariationController::class, 'trash'])->name('admin-trash-variations');
@@ -91,8 +79,6 @@ Route::group(['prefix' => 'administrator'], function () {
 
         //Products
         Route::get('/products', [App\Http\Controllers\Administrator\ProductController::class, 'index'])->name('admin-products');
-        Route::get('/import-products', [App\Http\Controllers\Administrator\ProductController::class, 'import'])->name('admin-import-products');
-        Route::post('/import-products', [App\Http\Controllers\Administrator\ProductController::class, 'importSave'])->name('admin-save-import-products');
         Route::get('/trash-products', [App\Http\Controllers\Administrator\ProductController::class, 'trash'])->name('admin-trash-products');
         Route::get('/add-product', [App\Http\Controllers\Administrator\ProductController::class, 'add'])->name('admin-add-product');  
         Route::get('/product/{uuid}', [App\Http\Controllers\Administrator\ProductController::class, 'show'])->name('admin-view-product');
@@ -101,17 +87,9 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::delete('/delete-product', [App\Http\Controllers\Administrator\ProductController::class, 'delete'])->name('admin-delete-product');
         Route::put('/restore-product', [App\Http\Controllers\Administrator\ProductController::class, 'restore'])->name('admin-restore-product');
         Route::put('/restore-all-product', [App\Http\Controllers\Administrator\ProductController::class, 'restoreAll'])->name('admin-restore-all-product');
+        Route::post('/get-variations-by-config-id', [App\Http\Controllers\Administrator\ProductController::class, 'getVariationsByConfigId'])->name('admin-get-variations-by-config-id');
 
-        //Configuration
-        Route::get('/configurations', [App\Http\Controllers\Administrator\ConfigurationController::class, 'index'])->name('admin-configurations');
-        Route::get('/trash-configurations', [App\Http\Controllers\Administrator\ConfigurationController::class, 'trash'])->name('admin-trash-configurations');
-        Route::get('/add-configurations', [App\Http\Controllers\Administrator\ConfigurationController::class, 'add'])->name('admin-add-configurations');
-        Route::get('/configurations/{uuid}', [App\Http\Controllers\Administrator\ConfigurationController::class, 'show'])->name('admin-view-configurations');
-        Route::post('/create-configurations', [App\Http\Controllers\Administrator\ConfigurationController::class, 'create'])->name('admin-create-configurations');
-        Route::put('/update-configurations', [App\Http\Controllers\Administrator\ConfigurationController::class, 'update'])->name('admin-update-configurations');
-        Route::delete('/delete-configurations', [App\Http\Controllers\Administrator\ConfigurationController::class, 'delete'])->name('admin-delete-configurations');
-        Route::put('/restore-configurations', [App\Http\Controllers\Administrator\ConfigurationController::class, 'restore'])->name('admin-restore-configurations');
-        Route::put('/restore-all-configurations', [App\Http\Controllers\Administrator\ConfigurationController::class, 'restoreAll'])->name('admin-restore-all-configurations');
+        
 
         //Pages
         Route::get('/pages', [App\Http\Controllers\Administrator\PageController::class, 'index'])->name('admin-pages');

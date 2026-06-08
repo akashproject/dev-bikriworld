@@ -45,7 +45,7 @@
 			</ul>
 			<div class="tab-content">
 				<div class="tab-pane fade show active" id="navs-pills-justified-home" role="tabpanel">
-					<form class="form-horizontal" method="post" action="{{ route('admin-update-product') }}" enctype="multipart/form-data">
+					<form class="form-horizontal" method="post" action="{{ route('admin-update-product') }}">
 						@csrf
 						@method('PUT')
 						<div class="row">
@@ -174,10 +174,9 @@
 									</div>
 								</div>
 							</div>
-							
 						</div>
 						<div class="border-top">
-							<div class="card-body">
+							<div class="">
 								<x-input type="hidden" name="uuid" :value="$product->uuid" />
 								<button type="submit" class="btn btn-primary">Update</button>
 							</div>
@@ -185,9 +184,10 @@
 					</form>
 				</div>
 				<div class="tab-pane fade" id="navs-pills-justified-profile" role="tabpanel">
+				<form class="form-horizontal" method="post" action="{{ route('admin-add-product-veriation') }}">
 					<div id="product-variation-form">
 						<div class="product-variation-row mb-3">
-							<div class="row">
+							<div class="row  mb-2">
 								<div class="col-md-5">
 									<div class="form-floating">
 										<select name="configuration_id[]" id="configuration_id" class="form-control get-variations" onchange="getVariationsByConfigId(this.value)" required>
@@ -213,8 +213,34 @@
 									</div>
 								</div>
 							</div>
+							<div class="row">
+								<div class="col-md-4">
+									<div class="form-group row mb-2">
+										<x-label for="price" value="{{ __('price') }}" />
+										<div class="col-sm-9">
+											<x-input type="number" name="price" id="price" placeholder="Enter price Here" :value="old('price',$product->price)" required autofocus autocomplete="price" />
+										</div>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="form-group row mb-2">
+										<x-label for="quantity" value="{{ __('quantity') }}" />
+										<div class="col-sm-9">
+											<x-input type="number" name="quantity" id="quantity" placeholder="Enter quantity Here" :value="old('quantity',$product->quantity)" required autofocus autocomplete="quantity" />
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="border-top">
+								<div class="">
+									<x-input type="hidden" name="uuid" :value="$product->id" />
+									<button type="submit" class="btn btn-primary">Save</button>
+								</div>
+							</div>
+							
 						</div>
 					</div>
+				</form>
 				</div>
 			</div>
 		</div>
