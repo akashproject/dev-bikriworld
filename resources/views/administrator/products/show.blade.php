@@ -184,7 +184,8 @@
 					</form>
 				</div>
 				<div class="tab-pane fade" id="navs-pills-justified-profile" role="tabpanel">
-				<form class="form-horizontal" method="post" action="{{ route('admin-add-product-veriation') }}">
+				<form class="form-horizontal" method="post" action="{{ route('admin-save-product-veriation') }}">
+					@csrf
 					<div id="product-variation-form">
 						<div class="product-variation-row mb-3">
 							<div class="row  mb-2">
@@ -233,11 +234,10 @@
 							</div>
 							<div class="border-top">
 								<div class="">
-									<x-input type="hidden" name="uuid" :value="$product->id" />
+									<x-input type="hidden" name="id" :value="$product->id" />
 									<button type="submit" class="btn btn-primary">Save</button>
 								</div>
 							</div>
-							
 						</div>
 					</div>
 				</form>

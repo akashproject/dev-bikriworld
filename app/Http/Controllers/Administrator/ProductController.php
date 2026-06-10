@@ -145,4 +145,12 @@ class ProductController extends Controller
         }
     }
 
+    public function saveProductVeriation(Request $request) {
+        try {
+            dd($request->all());
+        } catch(\Illuminate\Database\QueryException $e){
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
 }
