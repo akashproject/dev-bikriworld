@@ -174,7 +174,6 @@ function getCitiesByStateId(event) {
 }
 
 const getVariationsByConfigId = (config_id) => {
-  console.log(config_id);
   $.ajaxSetup({
     headers: {
       'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -196,6 +195,65 @@ const getVariationsByConfigId = (config_id) => {
   });
 }
 
-const addMoreVariation = (event) => {
-  console.log("hi", event.parent('product-variation-row'));
+const loadVariations = (selectElement) => {
+  let configId = selectElement.value;
+  let row = selectElement.closest('.product-variation-row');
+  let variationSelect = row.querySelector('.variation-select');
+
+  if (!configId) {
+    variationSelect.innerHTML = '<option value=""> Select Variation </option>';
+    return;
+  }
+
+  $.ajaxSetup({
+    headers: {
+      'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+    }
+  });
+
+  $.ajax({
+    url: `${globalUrl}administrator/get-variations-by-config-id`,
+    type: "post",
+    data: {
+      config_id: configId,
+    },
+    success: function (result) {
+      let htmlContent = '<option value="">Select Variation</option>';
+      $.each(result.variations, function (key, data) {
+        htmlContent += '<option value="' + data.id + '"> ' + data.name + ' </option>';
+      });
+      variationSelect.innerHTML = htmlContent;
+    },
+    error: function (xhr, status, error) {
+      console.error("Failed to load variations:", error);
+    }
+  });
 }
+
+const addMoreVariation = () => {
+  let container = document.getElementById('product-variation-rows-container');
+  let rows = container.querySelectorAll('.product-variation-row');
+  if (rows.length === 0) return;
+
+  let newRow = rows[0].cloneNode(true);
+
+  // Reset values in cloned row
+  newRow.querySelector('.get-variations').value = '';
+  newRow.querySelector('.variation-select').innerHTML = '<option value=""> Select Variation </option>';
+
+  // Show the remove button in the cloned row
+  let removeBtn = newRow.querySelector('.remove-variation-btn');
+  if (removeBtn) {
+    removeBtn.style.display = 'inline-block';
+  }
+
+  container.appendChild(newRow);
+}
+
+function removeVariationRow(buttonElement) {
+  let row = buttonElement.closest('.product-variation-row');
+  row.remove();
+}
+// const addMoreVariation = (event) => {
+//   console.log("hi", event.parent('product-variation-row'));
+// }

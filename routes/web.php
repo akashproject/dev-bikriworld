@@ -89,6 +89,7 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::put('/restore-all-product', [App\Http\Controllers\Administrator\ProductController::class, 'restoreAll'])->name('admin-restore-all-product');
         Route::post('/get-variations-by-config-id', [App\Http\Controllers\Administrator\ProductController::class, 'getVariationsByConfigId'])->name('admin-get-variations-by-config-id');
         Route::post('/save-product-veriation', [App\Http\Controllers\Administrator\ProductController::class, 'saveProductVeriation'])->name('admin-save-product-veriation');
+        Route::delete('/delete-product-variant', [App\Http\Controllers\Administrator\ProductController::class, 'deleteProductVariant'])->name('admin-delete-product-variant');
 
         
 

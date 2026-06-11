@@ -46,6 +46,11 @@ class Product extends Model
         return $this->belongsTo(Item::class);
     }
 
+    public function variants()
+    {
+        return $this->hasMany(Variant::class);
+    }
+
     protected static function boot()
     {
         parent::boot();
