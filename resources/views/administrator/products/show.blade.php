@@ -196,7 +196,8 @@
 				<div class="tab-pane fade" id="navs-pills-justified-profile" role="tabpanel">
 					<div class="card">
 						@if($product->variants && $product->variants->count() > 0)
-							<form method="POST" action="{{ route('admin-bulk-update-variants') }}">
+							<form method="POST" action="{{ route('admin-bulk-update-variants') }}"
+								enctype="multipart/form-data">
 								@csrf
 								@method('PUT')
 								<div class="card-header d-flex flex-wrap justify-content-between gap-3">
@@ -229,6 +230,8 @@
 												<th>Offer Price</th>
 												<th>Sale Price</th>
 												<th>Stock</th>
+												<th>Image</th>
+												<th>Video</th>
 												<th style="width: 100px;">Actions</th>
 											</tr>
 										</thead>
@@ -264,6 +267,53 @@
 														<input type="number" name="variants[{{ $variant->id }}][stock]"
 															class="form-control form-control-sm" value="{{ $variant->stock }}"
 															min="0" required style="width: 100px;">
+													</td>
+													<td>
+														<div class="d-flex flex-column align-items-start gap-1">
+															@if(!empty($variant->featured_image))
+																<div class="d-flex align-items-center gap-2">
+																	<img src="{{ asset($variant->featured_image) }}" alt=""
+																		style="width: 45px; height: 45px; object-fit: cover;"
+																		class="rounded border">
+																	<div class="form-check form-check-inline m-0">
+																		<input class="form-check-input" type="checkbox"
+																			name="variants[{{ $variant->id }}][clear_image]"
+																			value="1" id="clear_img_{{ $variant->id }}">
+																		<label class="form-check-label text-danger"
+																			style="font-size: 11px;"
+																			for="clear_img_{{ $variant->id }}">Delete</label>
+																	</div>
+																</div>
+															@endif
+															<input type="file"
+																name="variants[{{ $variant->id }}][featured_image]"
+																class="form-control form-control-sm" accept="image/*"
+																style="width: 150px;">
+														</div>
+													</td>
+													<td>
+														<div class="d-flex flex-column align-items-start gap-1">
+															@if(!empty($variant->video))
+																<div class="d-flex align-items-center gap-2">
+																	<a href="{{ asset($variant->video) }}" target="_blank"
+																		class="btn btn-sm btn-outline-secondary p-1"
+																		style="font-size: 10px;" title="View Current Video">
+																		<i class="bx bx-play-circle"></i> View
+																	</a>
+																	<div class="form-check form-check-inline m-0">
+																		<input class="form-check-input" type="checkbox"
+																			name="variants[{{ $variant->id }}][clear_video]"
+																			value="1" id="clear_vid_{{ $variant->id }}">
+																		<label class="form-check-label text-danger"
+																			style="font-size: 11px;"
+																			for="clear_vid_{{ $variant->id }}">Delete</label>
+																	</div>
+																</div>
+															@endif
+															<input type="file" name="variants[{{ $variant->id }}][video]"
+																class="form-control form-control-sm" accept="video/*"
+																style="width: 150px;">
+														</div>
 													</td>
 													<td>
 														<div class="d-inline-block text-nowrap d-flex">

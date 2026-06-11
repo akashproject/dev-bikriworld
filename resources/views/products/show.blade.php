@@ -92,16 +92,24 @@
             <div class="flex flex-col gap-6">
                 <div
                     class="relative aspect-square w-full rounded-2xl bg-gray-50 border border-gray-100 overflow-hidden flex items-center justify-center group">
-                    <!-- Main Image -->
-                    <template x-if="activeVariant?.featured_image">
-                        <img :src="activeVariant?.featured_image" alt="{{ $product->title }}"
+                    <!-- Main Video if active variant has video -->
+                    <template x-if="activeVariant?.video_url">
+                        <div class="w-full h-full">
+                            <video :src="activeVariant.video_url" controls class="w-full h-full object-cover"></video>
+                        </div>
+                    </template>
+                    <!-- Main Image if active variant has no video but has image -->
+                    <template x-if="!activeVariant?.video_url && activeVariant?.featured_image_url">
+                        <img :src="activeVariant.featured_image_url" alt="{{ $product->title }}"
                             class="w-full h-full object-cover transition duration-300 group-hover:scale-105" />
                     </template>
-                    <template x-if="!activeVariant?.featured_image && {{ $product->featured_image ? 'true' : 'false' }}">
+                    <!-- Fallback to Product Featured Image if variant has no media -->
+                    <template x-if="!activeVariant?.video_url && !activeVariant?.featured_image_url && {{ $product->featured_image ? 'true' : 'false' }}">
                         <img src="{{ $product->featured_image }}" alt="{{ $product->title }}"
                             class="w-full h-full object-cover transition duration-300 group-hover:scale-105" />
                     </template>
-                    <template x-if="!activeVariant?.featured_image && {{ $product->featured_image ? 'false' : 'true' }}">
+                    <!-- Default fallback if absolutely no media is set -->
+                    <template x-if="!activeVariant?.video_url && !activeVariant?.featured_image_url && {{ $product->featured_image ? 'false' : 'true' }}">
                         <div class="flex flex-col items-center justify-center text-gray-300">
                             <svg class="w-20 h-20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
                                 <path stroke-linecap="round" stroke-linejoin="round"

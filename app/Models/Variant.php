@@ -29,6 +29,24 @@ class Variant extends Model
         'attributes' => 'array',
     ];
 
+    protected $appends = ['featured_image_url', 'video_url'];
+
+    public function getFeaturedImageUrlAttribute()
+    {
+        if ($this->featured_image) {
+            return asset($this->featured_image);
+        }
+        return null;
+    }
+
+    public function getVideoUrlAttribute()
+    {
+        if ($this->video) {
+            return asset($this->video);
+        }
+        return null;
+    }
+
     public function uniqueIds(): array
     {
         return ['uuid'];
@@ -46,7 +64,7 @@ class Variant extends Model
         static::creating(function ($model) {
             // Loop until unique SKU found
             do {
-                $sku = 'VAR-' . strtoupper(randomString(8));
+                $sku = 'SKU-' . strtoupper(randomString(8));
             } while (self::where('sku', $sku)->exists());
 
             $model->sku = $sku;

@@ -1,417 +1,177 @@
-@extends('administrator.layouts.admin')
-
-
-
-@section('content')
-
-<div class="col-12">
-
+<x-admin-layout>
 	<div class="card">
-
-		<form class="form-horizontal" method="post" action="{{ url('administrator/save-ad-page') }}" enctype="multipart/form-data">
-
+		<form class="form-horizontal" method="post" action="{{ route('admin-update-brand') }}">
 			@csrf
-
+			@method('put')
 			<div class="card-body">
-
-				<h4 class="card-title"> General Options </h4>
-
 				@if ($errors->any())
-
 					<div class="alert alert-danger">
-
 						<ul>
-
 							@foreach ($errors->all() as $error)
-
 								<li>{{ $error }}</li>
-
 							@endforeach
-
 						</ul>
-
 					</div>
-
 				@endif
-
 				@if(session()->has('message'))
-
 					<div class="alert alert-success">
-
 						{{ session()->get('message') }}
-
 					</div>
-
 				@endif
-
 				<div class="row">
-
-					<div class="col-md-7" >
-						<div class="form-group row">
-							<label for="name" class="col-sm-3 text-right control-label col-form-label">Name</label>
+					<div class="col-md-7">
+						<div class="form-group row mb-2">
+							<x-label for="name" value="{{ __('Name') }}" />
 							<div class="col-sm-9">
-								<input type="text" class="form-control" name="name" id="name" placeholder="Name Here"  value="{{ $adPage->name }}" >
-							</div>
-
-						</div>
-						<div class="form-group row">
-							<label for="slug" class="col-sm-3 text-right control-label col-form-label">Slug</label>
-							<div class="col-sm-9">
-								<input type="text" class="form-control" name="slug" id="slug" placeholder="Slug Here"  value="{{ $adPage->slug }}" >
+								<x-input type="text" name="name" id="name" placeholder="Enter Name Here"
+									:value="old('name', $brand->name)" required autofocus autocomplete="name" />
 							</div>
 						</div>
-
-						<div class="form-group row">
-							<label for="description" class="col-sm-3 text-right control-label col-form-label">Description</label>
+						<div class="form-group row mb-2">
+							<x-label for="slug" value="{{ __('Slug') }}" />
 							<div class="col-sm-9">
-								<textarea class="form-control editor" name="description" id="description" placeholder="Enter description Here" >{{ $adPage->description }}</textarea>
+								<x-input type="text" name="slug" id="slug" placeholder="Enter Slug Here"
+									:value="old('slug', $brand->slug)" required autofocus autocomplete="slug" />
 							</div>
-
 						</div>
 
-						<div class="form-group row">
-							<label for="email" class="col-sm-3 text-right control-label col-form-label">Email</label>
+						<div class="form-group row mb-2">
+							<x-label for="excerpt" value="{{ __('Excerpt') }}" />
 							<div class="col-sm-9">
-
-								<input type="text" class="form-control" name="email" id="email" placeholder="Enter Email Here"  value="{{ $adPage->email }}" >
-
+								<x-textarea class="form-control editor" name="excerpt" id="excerpt"
+									placeholder="Enter Excerpt Here" :value="old('excerpt', $brand->excerpt)" autofocus
+									autocomplete="excerpt"></x-textarea>
 							</div>
-
 						</div>
 
-						<div class="form-group row">
-							<label for="mobile" class="col-sm-3 text-right control-label col-form-label">Mobile</label>
+						<div class="form-group row mb-2">
+							<x-label for="description" value="{{ __('Description') }}" />
 							<div class="col-sm-9">
-								<input type="text" class="form-control" name="mobile" id="mobile" placeholder="Enter Mobile Here"  value="{{ $adPage->mobile }}" >
+								<x-textarea class="form-control editor" name="description" id="description"
+									placeholder="Enter description Here" :value="old('description', $brand->description)" autofocus autocomplete="description"></x-textarea>
 							</div>
 						</div>
 					</div>
 
 					<div class="col-md-5">
-
-						@if($adPage->course_type_id !== null)
-
-						<div class="form-group row">
-
-							<label for="course_type_id" class="col-sm-3 text-right control-label col-form-label">Course Category</label>
-
+						<div class="form-group row mb-2">
+							<x-label for="category_id" value="{{ __('Category') }}" />
 							<div class="col-sm-9">
-
-								<select name="course_type_id[]" id="course_type_id" class="select2 form-control custom-select" style="width: 100%; height:136px;" multiple>	
-
-									<option value="">Select Course Type</option>
-
-									@foreach($courseCategories as $category)
-
-									<option value="{{ $category->id }}" {{ (in_array($category->id,  json_decode($adPage->course_type_id)))?'selected' : '' }} >{{ $category->name }}</option>
-
+								<x-select name="category_id[]" id="category_id"
+									class="select2 form-control custom-select" style="width: 100%; height:100px;"
+									multiple>
+									<option value="">Select Category</option>
+									@foreach($categories as $category)
+										<option value="{{ $category->id }}" {{ (in_array($category->id, old('category_id', []))) ? 'selected' : '' }}> {{ $category->name }} </option>
 									@endforeach
-
-								<select>
-
+								</x-select>
 							</div>
-
 						</div>
 
-						@endif
-
-
-
-						@if($courses !== null)
-
-						<div class="form-group row">
-
-							<label for="course_id" class="col-sm-3 text-right control-label col-form-label">Course</label>
-
+						<div class="form-group row mb-2">
+							<x-label for="enable_otp" value="{{ __('Enable OTP') }}" />
 							<div class="col-sm-9">
-
-								<select name="course_id" id="course_id" class="select2 form-control custom-select">	
-
-									<option value="">Select Course</option>
-
-									@foreach($courses as $course)
-
-									<option value="{{ $course->id }}" {{ ($course->id == $adPage->course_id)?'selected':'' }} >{{ $course->name }}</option>
-
-									@endforeach
-
-								<select>
-
-							</div>
-
-						</div>
-
-						@endif
-
-						
-
-						<div class="form-group row">
-
-							<label for="template" class="col-sm-3 text-right control-label col-form-label">Template</label>
-
-							<div class="col-sm-9">
-
-								<input type="text" class="form-control" name="template" id="template" placeholder="Template Here" value="{{ $adPage->template }}">
-
-							</div>
-
-						</div>	
-
-						<div class="form-group row">
-
-							<label for="state" class="col-sm-3 text-right control-label col-form-label">Enable OTP</label>
-
-							<div class="col-sm-9">
-
-								<select name="enable_otp" id="enable_otp" class="select2 form-control custom-select" style="width: 100%; height:36px;">	
-
+								<x-select name="enable_otp" id="enable_otp" class="select2 form-control custom-select"
+									style="width: 100%; height:36px;">
 									<option value="">Enable Otp</option>
-
-									<option value="1" {{ ( $adPage->enable_otp ==  '1' )? 'selected' : '' }}> Yes</option>
-
-									<option value="0" {{ ( $adPage->enable_otp ==  '0' )? 'selected' : '' }}> No </option>
-
-								<select>
-
+									<option value="1" {{ (old('enable_otp', $brand->enable_otp) == '1') ? 'selected' : '' }}> Yes</option>
+									<option value="0" {{ (old('enable_otp', $brand->enable_otp) == '0') ? 'selected' : '' }}> No </option>
+								</x-select>
 							</div>
-
 						</div>
 
-						<div class="form-group row">
-
-							<label for="state" class="col-sm-3 text-right control-label col-form-label">Status</label>
-
+						<div class="form-group row mb-2">
+							<x-label for="state" value="{{ __('Status') }}" />
 							<div class="col-sm-9">
-
-								<select name="status" id="status" class="select2 form-control custom-select" style="width: 100%; height:36px;">	
-
-									<option value="">Update Status</option>
-
-									<option value="1" {{ ( $adPage->status ==  '1' )? 'selected' : '' }} > Publish</option>
-
-									<option value="0" {{ ( $adPage->status ==  '0' )? 'selected' : '' }}> Private </option>
-
-								<select>
-
+								<x-select name="status" id="status" class="select2 form-control custom-select"
+									style="width: 100%; height:36px;">
+									<option value="">Select Status</option>
+									<option value="1" {{ (old('status', $brand->status) == '1') ? 'selected' : '' }}>
+										Publish</option>
+									<option value="0" {{ (old('status', $brand->status) == '0') ? 'selected' : '' }}>
+										Private </option>
+								</x-select>
 							</div>
-
 						</div>
-
-						
-
-						<div class="form-group row">
-
-							<label for="tags" class="col-md-4 text-left control-label col-form-label">Banner Image</label>
-
+						<div class="form-group row mb-2">
+							<x-label for="featured_image" value="{{ __('Featured Image') }}" />
 							<div class="col-sm-8 text-page">
-
 								<a href="#imageBox" class="image-profile open-popup-link">
-
-									<img src="{{ (isset($adPage->banner_image))?getSizedImage('',$adPage->banner_image):'https://dummyimage.com/250x250?text=Add%20Image' }}" alt="" style="width:100%">
-
-									<input type="hidden" name="banner_image" id="banner_image" value="{{ $adPage->banner_image }}" >	
-
-								</a>	
-
-								@if(isset($adPage->banner_image))
-
-									<a href="javascript:void(0)" class="removeImage" style="color: #c90f0f;font-weight: 600;"> Remove Image </a>	
-
-								@endif					
-
+									<img src="{{ ($brand->featured_image != null) ? url($brand->featured_image) : 'https://dummyimage.com/150x150?text=Add%20Image' }}"
+										alt="" style="width:100%">
+								</a>
 							</div>
-
 						</div>
-
 					</div>
-
-
-
 				</div>
-
-				<h4 class="card-title"> FAQ Options </h4>
-
-				<div class="row">
-
-					<div class="col-md-7" >
-
-						<div class="form-group row">
-
-							<label for="title" class="col-sm-6 text-left control-label col-form-label">Select Questions</label>
-
-							<div class="col-sm-12">
-
-								<select name="faq[]" class="form-control" multiple style="height:300px" >
-
-									@foreach(getAllFaqs() as $key => $value)
-
-									<option value="{{ $value->id }}" >{{$key+1}}. {{ $value->question }} </option>
-
-									@endforeach
-
-								</select>
-
-							</div>
-
-						</div>
-
-					</div>
-
-				</div>
-
 				<h4 class="card-title"> Search Engine Options </h4>
-
 				<div class="row">
-
-					<div class="col-md-7" >
-
-						<div class="form-group row">
-
-							<label for="title" class="col-sm-3 text-right control-label col-form-label">Title</label>
-
+					<div class="col-md-7">
+						<div class="form-group row mb-2">
+							<x-label for="title" value="{{ __('Title') }}" />
 							<div class="col-sm-9">
-
-								<input type="text" class="form-control" name="title" id="title" placeholder="Title Here" value="{{ $adPage->title }}" >
-
+								<x-input type="text" name="title" id="title" placeholder="Enter Title Here"
+									:value="old('title', $brand->title)" autofocus autocomplete="title" />
+							</div>
+						</div>
+						<div class="form-group row mb-2">
+							<x-label for="meta_description" value="{{ __('Meta Description') }}" />
+							<div class="col-sm-9">
+								<x-textarea class="form-control" name="meta_description" id="meta_description"
+									placeholder="Enter Meta Description Here">{{ old('meta_description', $brand->meta_description) }}</x-textarea>
+							</div>
+						</div>
+						<div class="form-group row mb-2">
+							<x-label for="schema" value="{{ __('Schema Code') }}" />
+							<div class="col-sm-9">
+								<x-textarea class="form-control" name="schema" id="schema"
+									placeholder="Enter Schema Code">{{ old('schema') }}</x-textarea>
+							</div>
+						</div>
+						<div class="form-group row mb-2">
+							<x-label for="utm_campaign" value="{{ __('Campaign') }}" />
+							<div class="col-sm-9">
+								<x-input type="text" name="utm_campaign" id="utm_campaign"
+									placeholder="Enter Utm Campaign Here" :value="old('utm_campaign', 'google_organic')"
+									autofocus autocomplete="utm_campaign" />
+							</div>
+						</div>
+						<div class="form-group row mb-2">
+							<x-label for="utm_source" value="{{ __('Source') }}" />
+							<div class="col-sm-9">
+								<x-input type="text" name="utm_source" id="utm_source"
+									placeholder="Enter Utm Source Here" :value="old('utm_source', 'seo')" autofocus
+									autocomplete="utm_source" />
 							</div>
 
 						</div>
-
-						<div class="form-group row">
-
-							<label for="meta_description" class="col-sm-3 text-right control-label col-form-label">Meta Description</label>
-
+						<div class="form-group row mb-2">
+							<x-label for="lead_type" value="{{ __('Communication Medium') }}" />
 							<div class="col-sm-9">
-
-								<textarea class="form-control" name="meta_description" id="meta_description" placeholder="Enter Meta Description Here" >{{ $adPage->meta_description }}</textarea>
-
+								<x-input type="text" name="lead_type" id="lead_type"
+									placeholder="Enter Utm Campaign Here" :value="old('lead_type', 'dm')" autofocus
+									autocomplete="lead_type" />
 							</div>
-
 						</div>
-
-						<div class="form-group row">
-
-							<label for="schema" class="col-sm-3 text-right control-label col-form-label">Schema Code</label>
-
+						<div class="form-group row mb-2">
+							<x-label for="robots" value="{{ __('Robots Content') }}" />
 							<div class="col-sm-9">
-
-								<textarea class="form-control" name="schema" id="schema" placeholder="Enter Schema Code" >{{ $adPage->schema }}</textarea>
-
+								<x-input type="text" name="robots" id="robots" placeholder="Enter Ad Page Pincode Here"
+									:value="old('robots', 'index, follow')" autofocus autocomplete="robots" />
 							</div>
-
 						</div>
-
-						<div class="form-group row">
-
-							<label for="utm_campaign" class="col-sm-3 text-right control-label col-form-label">Campaign</label>
-
-							<div class="col-sm-9">
-
-								<input type="text" class="form-control" name="utm_campaign" id="utm_campaign" placeholder="Enter Utm Campaign Here" value="{{ $adPage->utm_campaign }}">
-
-							</div>
-
-						</div>
-
-						<div class="form-group row">
-
-							<label for="utm_source" class="col-sm-3 text-right control-label col-form-label">Source</label>
-
-							<div class="col-sm-9">
-
-								<input type="text" class="form-control" name="utm_source" id="utm_source" placeholder="Enter Utm Source Here"  value="{{ $adPage->utm_source }}">
-
-							</div>
-
-						</div>
-
-						<div class="form-group row">
-
-							<label for="lead_type" class="col-sm-3 text-right control-label col-form-label">Communication Medium</label>
-
-							<div class="col-sm-9">
-
-								<input type="text" class="form-control" name="lead_type" id="lead_type" placeholder="Enter Utm Campaign Here" value="{{ $adPage->lead_type }}">
-
-							</div>
-
-						</div>
-
-						<div class="form-group row">
-
-							<label for="robots" class="col-sm-3 text-right control-label col-form-label">Robots Content</label>
-
-							<div class="col-sm-9">
-
-							<input type="text" class="form-control" name="robots" id="robots" placeholder="Enter Center Pincode Here" value="{{ $adPage->robots }}" >
-
-							</div>
-
-						</div>
-
-						<div class="form-group row">
-
-							<label for="canonical" class="col-sm-3 text-right control-label col-form-label">Cronical Url</label>
-
-							<div class="col-sm-9">
-
-							<input type="text" class="form-control" name="canonical" id="canonical" placeholder="Enter Center Pincode Here" value="{{ $adPage->canonical }}">
-
-							</div>
-
-						</div>
+					</div>
+					<div class="col-md-5">
 
 					</div>
-
-					
-
 				</div>
-
 			</div>
-
-
-
 			<div class="border-top">
-
 				<div class="card-body">
-
+					<x-input type="hidden" name="uuid" value="{{ $brand->uuid }}" />
 					<button type="submit" class="btn btn-primary">Submit</button>
-
-					<input type="hidden" name="adPage_id" id="adPage_id" value="{{ $adPage->id }}" >
-
 				</div>
-
 			</div>
-
 		</form>
-
-
-
 	</div>
-
-
-
-</div>              
-
-
-
-@endsection
-
-
-
-@section('script')
-
-
-
-<!-- ============================================================== -->
-
-
-
-<!-- CHARTS -->
-
-
-
-@endsection
-
-
-
+</x-admin-layout>

@@ -216,8 +216,18 @@ class ProductController extends Controller
                 'uuid' => 'required|exists:variants,uuid',
             ]);
             $variant = Variant::where('uuid', $request->uuid)->first();
-            if ($variant && $variant->delete()) {
-                return redirect()->back()->with('message', 'Product variant deleted successfully.');
+            if ($variant) {
+                // Delete files from storage
+                if ($variant->featured_image && file_exists(public_path($variant->featured_image))) {
+                    @unlink(public_path($variant->featured_image));
+                }
+                if ($variant->video && file_exists(public_path($variant->video))) {
+                    @unlink(public_path($variant->video));
+                }
+
+                if ($variant->delete()) {
+                    return redirect()->back()->with('message', 'Product variant deleted successfully.');
+                }
             }
             return redirect()->back()->withErrors(['error' => 'Variant could not be deleted.']);
         } catch (\Exception $e) {
@@ -234,16 +244,82 @@ class ProductController extends Controller
                 'variants.*.price' => 'required|numeric|min:0',
                 'variants.*.sale_price' => 'required|numeric|min:0',
                 'variants.*.stock' => 'required|integer|min:0',
+                'variants.*.featured_image' => 'nullable|image',
+                'variants.*.video' => 'nullable|file',
+                'variants.*.clear_image' => 'nullable',
+                'variants.*.clear_video' => 'nullable',
             ]);
 
-            foreach ($request->variants as $variantData) {
-                $variant = Variant::find($variantData['id']);
+            foreach ($request->variants as $variantId => $variantData) {
+                $variant = Variant::with('product')->find($variantId);
                 if ($variant) {
-                    $variant->update([
+                    $updateData = [
                         'price' => $variantData['price'],
                         'sale_price' => $variantData['sale_price'],
                         'stock' => $variantData['stock'],
-                    ]);
+                    ];
+
+                    // Eagerly resolve paths
+                    $productId = $variant->product_id;
+                    $itemId = $variant->product->item_id ?? 'default';
+                    $folderName = "{$itemId}_{$productId}";
+                    $destinationPath = public_path("product/{$folderName}");
+
+                    // Handle clearing/deletion of existing files
+                    if (!empty($variantData['clear_image'])) {
+                        if ($variant->featured_image && file_exists(public_path($variant->featured_image))) {
+                            @unlink(public_path($variant->featured_image));
+                        }
+                        $updateData['featured_image'] = null;
+                    }
+
+                    if (!empty($variantData['clear_video'])) {
+                        if ($variant->video && file_exists(public_path($variant->video))) {
+                            @unlink(public_path($variant->video));
+                        }
+                        $updateData['video'] = null;
+                    }
+
+                    // Handle file uploads if present
+                    if ($request->hasFile("variants.{$variantId}.featured_image")) {
+                        // Create directory if it doesn't exist
+                        if (!file_exists($destinationPath)) {
+                            mkdir($destinationPath, 0755, true);
+                        }
+
+                        // Delete old file
+                        if ($variant->featured_image && file_exists(public_path($variant->featured_image))) {
+                            @unlink(public_path($variant->featured_image));
+                        }
+
+                        $file = $request->file("variants.{$variantId}.featured_image");
+                        $extension = $file->getClientOriginalExtension();
+                        $fileName = "{$variant->sku}_image_" . time() . ".{$extension}";
+                        $file->move($destinationPath, $fileName);
+
+                        $updateData['featured_image'] = "public/product/{$folderName}/{$fileName}";
+                    }
+
+                    if ($request->hasFile("variants.{$variantId}.video")) {
+                        // Create directory if it doesn't exist
+                        if (!file_exists($destinationPath)) {
+                            mkdir($destinationPath, 0755, true);
+                        }
+
+                        // Delete old file
+                        if ($variant->video && file_exists(public_path($variant->video))) {
+                            @unlink(public_path($variant->video));
+                        }
+
+                        $file = $request->file("variants.{$variantId}.video");
+                        $extension = $file->getClientOriginalExtension();
+                        $fileName = "{$variant->sku}_video_" . time() . ".{$extension}";
+                        $file->move($destinationPath, $fileName);
+
+                        $updateData['video'] = "public/product/{$folderName}/{$fileName}";
+                    }
+
+                    $variant->update($updateData);
                 }
             }
 
@@ -316,6 +392,7 @@ class ProductController extends Controller
                 $variant->product_id = $product->id;
                 $variant->attributes = $combo;
                 $variant->price = 0;
+                $variant->sale_price = 0;
                 $variant->stock = 0;
                 $variant->status = '1';
                 $variant->save();
@@ -342,7 +419,16 @@ class ProductController extends Controller
                 'product_id' => 'required|exists:products,id',
             ]);
 
-            Variant::where('product_id', $request->product_id)->delete();
+            $variants = Variant::where('product_id', $request->product_id)->get();
+            foreach ($variants as $variant) {
+                if ($variant->featured_image && file_exists(public_path($variant->featured_image))) {
+                    @unlink(public_path($variant->featured_image));
+                }
+                if ($variant->video && file_exists(public_path($variant->video))) {
+                    @unlink(public_path($variant->video));
+                }
+                $variant->delete();
+            }
 
             return redirect()->back()->with('message', 'All product variants deleted successfully.');
         } catch (\Exception $e) {

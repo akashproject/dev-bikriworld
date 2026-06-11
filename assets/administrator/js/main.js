@@ -291,6 +291,18 @@ const deleteAllVariants = () => {
     document.getElementById('delete-all-variants-form').submit();
   }
 }
+
+const clearVariantMedia = (type, variantId) => {
+  var inputId = type === 'image' ? 'variant_image_' + variantId : 'variant_video_' + variantId;
+  var inputEl = jQuery('#' + inputId);
+  if (inputEl.length) {
+    inputEl.val('');
+    var defaultText = type === 'image' ? 'No Img' : 'No Vid';
+    inputEl.parent().find('img').attr('src', 'https://dummyimage.com/45x45?text=' + encodeURIComponent(defaultText));
+    // Remove the clear button
+    inputEl.parent().parent().find('.btn-link').remove();
+  }
+}
 // const addMoreVariation = (event) => {
 //   console.log("hi", event.parent('product-variation-row'));
 // }
