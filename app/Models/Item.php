@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
 class Item extends Model
 {
+    use HasFactory, SoftDeletes, HasUuids;
     protected $fillable = [
         'series_id',
         'category_id',
