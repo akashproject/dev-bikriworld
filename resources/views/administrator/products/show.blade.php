@@ -202,7 +202,8 @@
 								<div class="card-header d-flex flex-wrap justify-content-between gap-3">
 									<div class="card-title mb-0 me-1">
 										<h5 class="mb-1"> Existing Variants </h5>
-										<small class="text-muted">Edit variant prices and stocks inline, then click Update All</small>
+										<small class="text-muted">Edit variant prices and stocks inline, then click Update
+											All</small>
 									</div>
 									<div class="d-flex justify-content-md-end align-items-center gap-2 flex-wrap mb-3">
 										<button type="submit" class="btn btn-primary">
@@ -225,7 +226,8 @@
 											<tr>
 												<th>SKU</th>
 												<th>Attributes</th>
-												<th>Price</th>
+												<th>Offer Price</th>
+												<th>Sale Price</th>
 												<th>Stock</th>
 												<th style="width: 100px;">Actions</th>
 											</tr>
@@ -235,7 +237,8 @@
 												<tr>
 													<td>
 														<code>{{ $variant->sku }}</code>
-														<input type="hidden" name="variants[{{ $variant->id }}][id]" value="{{ $variant->id }}">
+														<input type="hidden" name="variants[{{ $variant->id }}][id]"
+															value="{{ $variant->id }}">
 													</td>
 													<td>
 														@if(is_array($variant->attributes))
@@ -247,15 +250,28 @@
 														@endif
 													</td>
 													<td>
-														<input type="number" name="variants[{{ $variant->id }}][price]" class="form-control form-control-sm" value="{{ $variant->price }}" step="0.01" min="0" required style="width: 120px;">
+														<input type="number" name="variants[{{ $variant->id }}][price]"
+															class="form-control form-control-sm" value="{{ $variant->price }}"
+															step="0.01" min="0" required style="width: 120px;">
 													</td>
 													<td>
-														<input type="number" name="variants[{{ $variant->id }}][stock]" class="form-control form-control-sm" value="{{ $variant->stock }}" min="0" required style="width: 100px;">
+														<input type="number" name="variants[{{ $variant->id }}][sale_price]"
+															class="form-control form-control-sm"
+															value="{{ $variant->sale_price }}" step="0.01" min="0" required
+															style="width: 120px;">
+													</td>
+													<td>
+														<input type="number" name="variants[{{ $variant->id }}][stock]"
+															class="form-control form-control-sm" value="{{ $variant->stock }}"
+															min="0" required style="width: 100px;">
 													</td>
 													<td>
 														<div class="d-inline-block text-nowrap d-flex">
 															@can('delete')
-																<button type="button" class="btn btn-sm btn-icon text-danger border-0 p-0" onclick="deleteVariant('{{ $variant->uuid }}')" title="Delete Variant">
+																<button type="button"
+																	class="btn btn-sm btn-icon text-danger border-0 p-0"
+																	onclick="deleteVariant('{{ $variant->uuid }}')"
+																	title="Delete Variant">
 																	<i class="bx bx-trash"></i>
 																</button>
 															@endcan
@@ -278,35 +294,44 @@
 
 						<div class="card-body">
 							<h4 class="card-title mb-1">Generate Variants</h4>
-							<p class="text-muted mb-4">Select the configurations and choose the variation values you want to combine. A variant will be generated for every combination of the selected values (default stock = 0).</p>
-							
-							<form class="form-horizontal" method="POST" action="{{ route('admin-generate-product-variants') }}">
+							<p class="text-muted mb-4">Select the configurations and choose the variation values you
+								want to combine. A variant will be generated for every combination of the selected
+								values (default stock = 0).</p>
+
+							<form class="form-horizontal" method="POST"
+								action="{{ route('admin-generate-product-variants') }}">
 								@csrf
 								<input type="hidden" name="product_id" value="{{ $product->id }}" />
-								
+
 								<div class="row">
 									@foreach($configuration as $config)
 										<div class="col-md-6 mb-3">
 											<div class="card h-100 border p-3 shadow-none config-card">
 												<div class="form-check form-switch mb-3">
-													<input class="form-check-input config-toggle-btn" type="checkbox" name="configs[]" value="{{ $config->id }}" id="config_{{ $config->id }}">
-													<label class="form-check-label fw-bold text-primary" for="config_{{ $config->id }}">
+													<input class="form-check-input config-toggle-btn" type="checkbox"
+														name="configs[]" value="{{ $config->id }}"
+														id="config_{{ $config->id }}">
+													<label class="form-check-label fw-bold text-primary"
+														for="config_{{ $config->id }}">
 														{{ $config->name }}
 													</label>
 												</div>
 												<div class="variation-select-container" style="display: none;">
-													<select name="config_variations[{{ $config->id }}][]" class="form-control select2-multi-generate" multiple="multiple" style="width: 100%;" disabled>
+													<select name="config_variations[{{ $config->id }}][]"
+														class="form-control select2-multi-generate" multiple="multiple"
+														style="width: 100%;" disabled>
 														@foreach($config->variations as $val)
 															<option value="{{ $val->name }}">{{ $val->name }}</option>
 														@endforeach
 													</select>
-													<small class="text-muted mt-1 d-block">Search and select one or more values.</small>
+													<small class="text-muted mt-1 d-block">Search and select one or more
+														values.</small>
 												</div>
 											</div>
 										</div>
 									@endforeach
 								</div>
-								
+
 								<div class="pt-3">
 									<button type="submit" class="btn btn-success">
 										<i class="bx bx-cog me-1"></i> Generate Combinations
@@ -317,13 +342,15 @@
 					</div>
 
 					<!-- Hidden Delete Form to avoid nested forms -->
-					<form id="delete-variant-form" action="{{ route('admin-delete-product-variant') }}" method="POST" style="display: none;">
+					<form id="delete-variant-form" action="{{ route('admin-delete-product-variant') }}" method="POST"
+						style="display: none;">
 						@csrf
 						@method('DELETE')
 						<input type="hidden" name="uuid" id="delete-variant-uuid">
 					</form>
 					<!-- Hidden Delete All Form -->
-					<form id="delete-all-variants-form" action="{{ route('admin-delete-all-product-variants') }}" method="POST" style="display: none;">
+					<form id="delete-all-variants-form" action="{{ route('admin-delete-all-product-variants') }}"
+						method="POST" style="display: none;">
 						@csrf
 						@method('DELETE')
 						<input type="hidden" name="product_id" value="{{ $product->id }}">
@@ -332,90 +359,4 @@
 			</div>
 		</div>
 	</div>
-
-	@section('style')
-	<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-	<style>
-		/* Custom style for Select2 multi-select elements */
-		.select2-container--default .select2-selection--multiple {
-			border: 1px solid #d9dee3 !important;
-			border-radius: 0.375rem !important;
-			min-height: 38px !important;
-			padding: 2px 6px !important;
-		}
-		.select2-container--default.select2-container--focus .select2-selection--multiple {
-			border-color: #696cff !important;
-			box-shadow: 0 0 0.25rem 0.05rem rgba(105, 108, 255, 0.25) !important;
-		}
-		.select2-container--default .select2-selection--multiple .select2-selection__choice {
-			background-color: #696cff !important;
-			border: none !important;
-			color: #fff !important;
-			border-radius: 0.25rem !important;
-			padding: 2px 8px !important;
-			margin-top: 4px !important;
-		}
-		.select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
-			color: #fff !important;
-			margin-right: 5px !important;
-			border: none !important;
-			background: transparent !important;
-		}
-		.select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
-			color: #ff3e1d !important;
-			background-color: transparent !important;
-		}
-		.config-card {
-			transition: all 0.3s ease;
-		}
-		.config-card.active {
-			border-color: #696cff !important;
-			box-shadow: 0 2px 6px 0 rgba(105, 108, 255, 0.15) !important;
-		}
-	</style>
-	@endsection
-
-	@section('script')
-	<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-	<script>
-		$(document).ready(function() {
-			// Initialize select2 on the multi-select fields
-			$('.select2-multi-generate').select2({
-				placeholder: 'Search and select values',
-				allowClear: true
-			});
-
-			// Toggle configuration container and disabled state
-			$('.config-toggle-btn').on('change', function() {
-				var card = $(this).closest('.config-card');
-				var selectContainer = card.find('.variation-select-container');
-				var selectEl = card.find('.select2-multi-generate');
-				
-				if ($(this).is(':checked')) {
-					card.addClass('active');
-					selectContainer.slideDown(200);
-					selectEl.prop('disabled', false);
-				} else {
-					card.removeClass('active');
-					selectContainer.slideUp(200);
-					selectEl.prop('disabled', true);
-					selectEl.val(null).trigger('change'); // clear values
-				}
-			});
-		});
-
-		function deleteVariant(uuid) {
-			if (confirm('Are you sure you want to delete this variant?')) {
-				document.getElementById('delete-variant-uuid').value = uuid;
-				document.getElementById('delete-variant-form').submit();
-			}
-		}
-
-		function deleteAllVariants() {
-			if (confirm('WARNING: Are you sure you want to delete ALL variants for this product? This action cannot be undone.')) {
-				document.getElementById('delete-all-variants-form').submit();
-			}
-		}
-	</script>
-	@endsection
 </x-admin-layout>

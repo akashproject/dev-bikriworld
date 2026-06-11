@@ -112,9 +112,6 @@ let BulkSelect = false;
     return;
   }
 
-  // If current layout is vertical and current window screen is > small
-
-  // Auto update menu collapsed/expanded based on the themeConfig
   window.Helpers.setCollapsed(true, false);
 
   jQuery('.open-popup-link').magnificPopup({
@@ -122,6 +119,33 @@ let BulkSelect = false;
     midClick: true,
     mainClass: 'mfp-fade'
   });
+
+  jQuery(document).ready(function () {
+    // Initialize select2 on the multi-select fields
+    jQuery('.select2-multi-generate').select2({
+      placeholder: 'Search and select values',
+      allowClear: true
+    });
+
+    // Toggle configuration container and disabled state
+    jQuery('.config-toggle-btn').on('change', function () {
+      var card = jQuery(this).closest('.config-card');
+      var selectContainer = card.find('.variation-select-container');
+      var selectEl = card.find('.select2-multi-generate');
+
+      if (jQuery(this).is(':checked')) {
+        card.addClass('active');
+        selectContainer.slideDown(200);
+        selectEl.prop('disabled', false);
+      } else {
+        card.removeClass('active');
+        selectContainer.slideUp(200);
+        selectEl.prop('disabled', true);
+        selectEl.val(null).trigger('change'); // clear values
+      }
+    });
+  });
+
 
   jQuery(".image-thumbnail-container").on("click", '.image-thumbnail', function () {
     imageId = jQuery(this).attr("data-id");
@@ -250,9 +274,22 @@ const addMoreVariation = () => {
   container.appendChild(newRow);
 }
 
-function removeVariationRow(buttonElement) {
+const removeVariationRow = (buttonElement) => {
   let row = buttonElement.closest('.product-variation-row');
   row.remove();
+}
+
+const deleteVariant = (uuid) => {
+  if (confirm('Are you sure you want to delete this variant?')) {
+    document.getElementById('delete-variant-uuid').value = uuid;
+    document.getElementById('delete-variant-form').submit();
+  }
+}
+
+const deleteAllVariants = () => {
+  if (confirm('WARNING: Are you sure you want to delete ALL variants for this product? This action cannot be undone.')) {
+    document.getElementById('delete-all-variants-form').submit();
+  }
 }
 // const addMoreVariation = (event) => {
 //   console.log("hi", event.parent('product-variation-row'));

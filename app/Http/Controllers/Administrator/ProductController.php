@@ -232,6 +232,7 @@ class ProductController extends Controller
                 'variants' => 'required|array',
                 'variants.*.id' => 'required|exists:variants,id',
                 'variants.*.price' => 'required|numeric|min:0',
+                'variants.*.sale_price' => 'required|numeric|min:0',
                 'variants.*.stock' => 'required|integer|min:0',
             ]);
 
@@ -240,6 +241,7 @@ class ProductController extends Controller
                 if ($variant) {
                     $variant->update([
                         'price' => $variantData['price'],
+                        'sale_price' => $variantData['sale_price'],
                         'stock' => $variantData['stock'],
                     ]);
                 }
@@ -261,7 +263,7 @@ class ProductController extends Controller
             ]);
 
             $product = Product::findOrFail($request->product_id);
-            
+
             // Build the input for cartesian product: we need configuration names and variation names
             $input = [];
             foreach ($request->configs as $configId) {
@@ -317,7 +319,7 @@ class ProductController extends Controller
                 $variant->stock = 0;
                 $variant->status = '1';
                 $variant->save();
-                
+
                 $generatedCount++;
             }
 
@@ -339,9 +341,9 @@ class ProductController extends Controller
             $request->validate([
                 'product_id' => 'required|exists:products,id',
             ]);
-            
+
             Variant::where('product_id', $request->product_id)->delete();
-            
+
             return redirect()->back()->with('message', 'All product variants deleted successfully.');
         } catch (\Exception $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
