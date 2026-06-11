@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'administrator'], function () {
-    Route::group(['middleware' => ['auth:sanctum',config('jetstream.auth_session'),'verified','role:super-admin|admin']], function () {
+    Route::group(['middleware' => ['auth:sanctum', config('jetstream.auth_session'), 'verified', 'role:super-admin|admin']], function () {
         Route::get('/', [App\Http\Controllers\Administrator\IndexController::class, 'dashboard'])->name('admin-dashboard');
 
         //Items
@@ -29,12 +29,12 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::put('/restore-category', [App\Http\Controllers\Administrator\CategoryController::class, 'restore'])->name('admin-restore-category');
         Route::put('/restore-all-category', [App\Http\Controllers\Administrator\CategoryController::class, 'restoreAll'])->name('admin-restore-all-category');
 
-       //Brands
+        //Brands
         Route::get('/brands', [App\Http\Controllers\Administrator\BrandController::class, 'index'])->name('admin-brands');
         Route::get('/import-brands', [App\Http\Controllers\Administrator\BrandController::class, 'import'])->name('admin-import-brands');
         Route::post('/import-brands', [App\Http\Controllers\Administrator\BrandController::class, 'importSave'])->name('admin-save-import-brands');
         Route::get('/trash-brands', [App\Http\Controllers\Administrator\BrandController::class, 'trash'])->name('admin-trash-brands');
-        Route::get('/add-brand', [App\Http\Controllers\Administrator\BrandController::class, 'add'])->name('admin-add-brand');  
+        Route::get('/add-brand', [App\Http\Controllers\Administrator\BrandController::class, 'add'])->name('admin-add-brand');
         Route::get('/brand/{uuid}', [App\Http\Controllers\Administrator\BrandController::class, 'show'])->name('admin-view-brand');
         Route::post('/create-brand', [App\Http\Controllers\Administrator\BrandController::class, 'create'])->name('admin-create-brand');
         Route::put('/update-brand', [App\Http\Controllers\Administrator\BrandController::class, 'update'])->name('admin-update-brand');
@@ -65,7 +65,7 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::delete('/delete-configuration', [App\Http\Controllers\Administrator\ConfigurationController::class, 'delete'])->name('admin-delete-configuration');
         Route::put('/restore-configuration', [App\Http\Controllers\Administrator\ConfigurationController::class, 'restore'])->name('admin-restore-configuration');
         Route::put('/restore-all-configuration', [App\Http\Controllers\Administrator\ConfigurationController::class, 'restoreAll'])->name('admin-restore-all-configuration');
-        
+
         //Variation
         Route::get('/variations', [App\Http\Controllers\Administrator\VariationController::class, 'index'])->name('admin-variations');
         Route::get('/trash-variations', [App\Http\Controllers\Administrator\VariationController::class, 'trash'])->name('admin-trash-variations');
@@ -80,7 +80,7 @@ Route::group(['prefix' => 'administrator'], function () {
         //Products
         Route::get('/products', [App\Http\Controllers\Administrator\ProductController::class, 'index'])->name('admin-products');
         Route::get('/trash-products', [App\Http\Controllers\Administrator\ProductController::class, 'trash'])->name('admin-trash-products');
-        Route::get('/add-product', [App\Http\Controllers\Administrator\ProductController::class, 'add'])->name('admin-add-product');  
+        Route::get('/add-product', [App\Http\Controllers\Administrator\ProductController::class, 'add'])->name('admin-add-product');
         Route::get('/product/{uuid}', [App\Http\Controllers\Administrator\ProductController::class, 'show'])->name('admin-view-product');
         Route::post('/create-product', [App\Http\Controllers\Administrator\ProductController::class, 'create'])->name('admin-create-product');
         Route::put('/update-product', [App\Http\Controllers\Administrator\ProductController::class, 'update'])->name('admin-update-product');
@@ -90,8 +90,10 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::post('/get-variations-by-config-id', [App\Http\Controllers\Administrator\ProductController::class, 'getVariationsByConfigId'])->name('admin-get-variations-by-config-id');
         Route::post('/save-product-veriation', [App\Http\Controllers\Administrator\ProductController::class, 'saveProductVeriation'])->name('admin-save-product-veriation');
         Route::delete('/delete-product-variant', [App\Http\Controllers\Administrator\ProductController::class, 'deleteProductVariant'])->name('admin-delete-product-variant');
+        Route::put('/bulk-update-variants', [App\Http\Controllers\Administrator\ProductController::class, 'bulkUpdateVariants'])->name('admin-bulk-update-variants');
+        Route::post('/generate-product-variants', [App\Http\Controllers\Administrator\ProductController::class, 'generateProductVariants'])->name('admin-generate-product-variants');
+        Route::delete('/delete-all-product-variants', [App\Http\Controllers\Administrator\ProductController::class, 'deleteAllProductVariants'])->name('admin-delete-all-product-variants');
 
-        
 
         //Pages
         Route::get('/pages', [App\Http\Controllers\Administrator\PageController::class, 'index'])->name('admin-pages');
@@ -104,7 +106,7 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::put('/restore-all-page', [App\Http\Controllers\Administrator\PageController::class, 'restoreAll'])->name('admin-restore-all-page');
 
         //Adpages
-         Route::get('/adpages', [App\Http\Controllers\Administrator\AdpageController::class, 'index'])->name('admin-adpages');
+        Route::get('/adpages', [App\Http\Controllers\Administrator\AdpageController::class, 'index'])->name('admin-adpages');
         Route::get('/trash-adpages', [App\Http\Controllers\Administrator\AdpageController::class, 'trash'])->name('admin-trash-adpages');
         Route::get('/adpage/{uuid}', [App\Http\Controllers\Administrator\AdpageController::class, 'show'])->name('admin-adpage');
         Route::post('/create-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'create'])->name('admin-create-adpage');
@@ -149,7 +151,7 @@ Route::get('/', function () {
     return view('welcome');
 })->name('website');
 
-Route::middleware(['auth:sanctum',config('jetstream.auth_session'),'verified'])->group(function () {
+Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified'])->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
@@ -158,3 +160,10 @@ Route::middleware(['auth:sanctum',config('jetstream.auth_session'),'verified'])-
 Route::get('/brand/{slug}', [App\Http\Controllers\CategoryController::class, 'view'])->name('brand');
 Route::get('/sell-old-used-product', [App\Http\Controllers\CategoryController::class, 'sell'])->name('selling-category');
 Route::get('/buy-old-used-product', [App\Http\Controllers\CategoryController::class, 'buy'])->name('buying-category');
+
+
+Route::get('buy/old-used-product/{slug}', [App\Http\Controllers\ProductController::class, 'show'])->name('show-buying-product');
+Route::post('/cart/add', [App\Http\Controllers\ProductController::class, 'addToCart'])->name('cart.add');
+Route::get('/cart', [App\Http\Controllers\ProductController::class, 'viewCart'])->name('cart.view');
+Route::post('/cart/remove', [App\Http\Controllers\ProductController::class, 'removeFromCart'])->name('cart.remove');
+Route::post('/cart/update', [App\Http\Controllers\ProductController::class, 'updateCart'])->name('cart.update');

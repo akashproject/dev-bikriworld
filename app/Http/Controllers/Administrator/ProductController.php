@@ -39,7 +39,7 @@ class ProductController extends Controller
         try {
             $product = Product::with(['item', 'variants'])->where('uuid', $uuid)->first();
             $items = Item::select('id', 'name')->orderBy('name', 'asc')->get();
-            $configuration = Configuration::all();
+            $configuration = Configuration::with('variations')->get();
             return view('administrator.products.show', compact('product', 'items', 'configuration'));
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
@@ -223,6 +223,145 @@ class ProductController extends Controller
         } catch (\Exception $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
+    }
+
+    public function bulkUpdateVariants(Request $request)
+    {
+        try {
+            $request->validate([
+                'variants' => 'required|array',
+                'variants.*.id' => 'required|exists:variants,id',
+                'variants.*.price' => 'required|numeric|min:0',
+                'variants.*.stock' => 'required|integer|min:0',
+            ]);
+
+            foreach ($request->variants as $variantData) {
+                $variant = Variant::find($variantData['id']);
+                if ($variant) {
+                    $variant->update([
+                        'price' => $variantData['price'],
+                        'stock' => $variantData['stock'],
+                    ]);
+                }
+            }
+
+            return redirect()->back()->with('message', 'All variants updated successfully.');
+        } catch (\Exception $e) {
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+    public function generateProductVariants(Request $request)
+    {
+        try {
+            $request->validate([
+                'product_id' => 'required|exists:products,id',
+                'configs' => 'required|array',
+                'config_variations' => 'required|array',
+            ]);
+
+            $product = Product::findOrFail($request->product_id);
+            
+            // Build the input for cartesian product: we need configuration names and variation names
+            $input = [];
+            foreach ($request->configs as $configId) {
+                if (empty($request->config_variations[$configId])) {
+                    continue;
+                }
+                $config = Configuration::find($configId);
+                if ($config) {
+                    // Filter out any empty values
+                    $variations = array_filter($request->config_variations[$configId]);
+                    if (!empty($variations)) {
+                        $input[$config->name] = $variations;
+                    }
+                }
+            }
+
+            if (empty($input)) {
+                return redirect()->back()->withErrors(['error' => 'Please select at least one configuration and choose variation values.']);
+            }
+
+            // Generate Cartesian product
+            $combinations = $this->cartesianProduct($input);
+
+            $generatedCount = 0;
+            $skippedCount = 0;
+
+            // Get existing variants to check duplicates
+            $existingVariants = Variant::where('product_id', $product->id)->get();
+            $existingAttributesList = $existingVariants->map(function ($variant) {
+                $attrs = $variant->attributes;
+                if (is_array($attrs)) {
+                    ksort($attrs);
+                    return json_encode($attrs);
+                }
+                return null;
+            })->filter()->toArray();
+
+            foreach ($combinations as $combo) {
+                // Sort keys to ensure order consistency
+                ksort($combo);
+                $comboJson = json_encode($combo);
+
+                if (in_array($comboJson, $existingAttributesList)) {
+                    $skippedCount++;
+                    continue;
+                }
+
+                // Create new Variant
+                $variant = new Variant();
+                $variant->product_id = $product->id;
+                $variant->attributes = $combo;
+                $variant->price = 0;
+                $variant->stock = 0;
+                $variant->status = '1';
+                $variant->save();
+                
+                $generatedCount++;
+            }
+
+            $message = "{$generatedCount} variant(s) generated successfully.";
+            if ($skippedCount > 0) {
+                $message .= " ({$skippedCount} variant(s) already existed and were skipped)";
+            }
+
+            return redirect()->back()->with('message', $message);
+
+        } catch (\Exception $e) {
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+    public function deleteAllProductVariants(Request $request)
+    {
+        try {
+            $request->validate([
+                'product_id' => 'required|exists:products,id',
+            ]);
+            
+            Variant::where('product_id', $request->product_id)->delete();
+            
+            return redirect()->back()->with('message', 'All product variants deleted successfully.');
+        } catch (\Exception $e) {
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+    private function cartesianProduct($input)
+    {
+        $result = [[]];
+        foreach ($input as $key => $values) {
+            $append = [];
+            foreach ($result as $product) {
+                foreach ($values as $value) {
+                    $product[$key] = $value;
+                    $append[] = $product;
+                }
+            }
+            $result = $append;
+        }
+        return $result;
     }
 
 }
