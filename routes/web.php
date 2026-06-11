@@ -132,6 +132,16 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::get('/import/{action}', [App\Http\Controllers\Administrator\ImportController::class, 'import'])->name('admin-import-variation');
         Route::post('/import-configuration', [App\Http\Controllers\Administrator\ImportController::class, 'importConfigurationSave'])->name('admin-save-import-configuration');
         Route::post('/import-variation', [App\Http\Controllers\Administrator\ImportController::class, 'importVariationSave'])->name('admin-save-import-variation');
+
+        //Leads
+        Route::get('/leads', [App\Http\Controllers\Administrator\LeadController::class, 'index'])->name('admin-leads');
+        Route::get('/leads/trash', [App\Http\Controllers\Administrator\LeadController::class, 'trash'])->name('admin-trash-leads');
+        Route::get('/lead/{uuid}', [App\Http\Controllers\Administrator\LeadController::class, 'show'])->name('admin-view-lead');
+        Route::get('/lead/{uuid}/edit', [App\Http\Controllers\Administrator\LeadController::class, 'edit'])->name('admin-edit-lead');
+        Route::put('/update-lead', [App\Http\Controllers\Administrator\LeadController::class, 'update'])->name('admin-update-lead');
+        Route::delete('/delete-lead', [App\Http\Controllers\Administrator\LeadController::class, 'delete'])->name('admin-delete-lead');
+        Route::put('/restore-lead', [App\Http\Controllers\Administrator\LeadController::class, 'restore'])->name('admin-restore-lead');
+        Route::put('/restore-all-leads', [App\Http\Controllers\Administrator\LeadController::class, 'restoreAll'])->name('admin-restore-all-leads');
     });
 });
 

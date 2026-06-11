@@ -79,6 +79,11 @@
                      <div data-i18n="Product">Product</div>
                   </a>
                </li>
+               <li class="menu-item">
+                  <a href="{{ route('admin-leads') }}" class="menu-link">
+                     <div data-i18n="Leads">Leads</div>
+                  </a>
+               </li>
             </ul>
          </li>
          <li class="menu-item">
