@@ -37,7 +37,7 @@
       </li>
       <li class="menu-item">
          <a href="javascript:void(0)" class="menu-link menu-toggle">
-            <i class="menu-icon tf-icons bx bx-book"></i>
+            <i class="menu-icon tf-icons bx bx-mobile"></i>
             <div data-i18n="Items">Items</div>
          </a>
          <ul class="menu-sub">
@@ -75,7 +75,7 @@
       </li>
       <li class="menu-item">
          <a href="javascript:void(0)" class="menu-link menu-toggle">
-            <i class="menu-icon tf-icons bx bx-book"></i>
+            <i class="menu-icon tf-icons bx bx-box"></i>
             <div data-i18n="Store">Store</div>
          </a>
          <ul class="menu-sub">
@@ -85,6 +85,12 @@
                </a>
             </li>
          </ul>
+      </li>
+      <li class="menu-item">
+         <a href="javascript:void(0)" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-cart-add"></i>
+            <div data-i18n="Purchase">Purchase</div>
+         </a>
       </li>
       <li class="menu-item">
          <a href="{{ route('admin-media') }}" class="menu-link">
