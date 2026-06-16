@@ -5,14 +5,14 @@ namespace App\Http\Controllers\Administrator;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Variation;
-use App\Models\Configuration;
+use App\Models\Attribute;
 
 class VariationController extends Controller
 {
     public function index()
     {
         try {
-            $variations = Variation::with('configuration')->get();
+            $variations = Variation::with('attribute')->get();
             return view('administrator.variations.index', compact('variations'));
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
@@ -22,8 +22,8 @@ class VariationController extends Controller
     public function add()
     {
         try {
-            $configurations = Configuration::all();
-            return view('administrator.variations.add', compact('configurations'));
+            $attributes = Attribute::all();
+            return view('administrator.variations.add', compact('attributes'));
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
@@ -32,9 +32,9 @@ class VariationController extends Controller
     public function show($uuid)
     {
         try {
-            $configurations = Configuration::all();
+            $attributes = Attribute::all();
             $variation = Variation::where('uuid', $uuid)->first();
-            return view('administrator.variations.show', compact('variation', 'configurations'));
+            return view('administrator.variations.show', compact('variation', 'attributes'));
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
@@ -46,7 +46,7 @@ class VariationController extends Controller
             $data = $request->all();
             $request->validate([
                 'name' => 'required|string',
-                'configuration_id' => 'required|exists:configurations,id',
+                'attribute_id' => 'required|exists:attributes,id',
             ]);
             if (!Variation::create($data)) {
                 return redirect()->back()->withErrors(['error' => 'Variation not created!']);
@@ -63,7 +63,7 @@ class VariationController extends Controller
             $data = $request->all();
             $request->validate([
                 'name' => 'required|string',
-                'configuration_id' => 'required|exists:configurations,id',
+                'attribute_id' => 'required|exists:attributes,id',
                 'uuid' => 'required|exists:variations,uuid',
             ]);
             $variation = Variation::where('uuid', $data['uuid'])->first();
@@ -95,7 +95,7 @@ class VariationController extends Controller
     public function trash()
     {
         try {
-            $variations = Variation::onlyTrashed()->with('configuration')->get();
+            $variations = Variation::onlyTrashed()->with('attribute')->get();
             return view('administrator.variations.trash', compact('variations'));
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);

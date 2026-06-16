@@ -55,16 +55,16 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::put('/restore-series', [App\Http\Controllers\Administrator\SeriesController::class, 'restore'])->name('admin-restore-series');
         Route::put('/restore-all-series', [App\Http\Controllers\Administrator\SeriesController::class, 'restoreAll'])->name('admin-restore-all-series');
 
-        //Configuration
-        Route::get('/configurations', [App\Http\Controllers\Administrator\ConfigurationController::class, 'index'])->name('admin-configurations');
-        Route::get('/trash-configurations', [App\Http\Controllers\Administrator\ConfigurationController::class, 'trash'])->name('admin-trash-configurations');
-        Route::get('/add-configuration', [App\Http\Controllers\Administrator\ConfigurationController::class, 'add'])->name('admin-add-configuration');
-        Route::get('/configuration/{uuid}', [App\Http\Controllers\Administrator\ConfigurationController::class, 'show'])->name('admin-view-configuration');
-        Route::post('/create-configuration', [App\Http\Controllers\Administrator\ConfigurationController::class, 'create'])->name('admin-create-configuration');
-        Route::put('/update-configuration', [App\Http\Controllers\Administrator\ConfigurationController::class, 'update'])->name('admin-update-configuration');
-        Route::delete('/delete-configuration', [App\Http\Controllers\Administrator\ConfigurationController::class, 'delete'])->name('admin-delete-configuration');
-        Route::put('/restore-configuration', [App\Http\Controllers\Administrator\ConfigurationController::class, 'restore'])->name('admin-restore-configuration');
-        Route::put('/restore-all-configuration', [App\Http\Controllers\Administrator\ConfigurationController::class, 'restoreAll'])->name('admin-restore-all-configuration');
+        //Attribute
+        Route::get('/attributes', [App\Http\Controllers\Administrator\AttributeController::class, 'index'])->name('admin-attributes');
+        Route::get('/trash-attributes', [App\Http\Controllers\Administrator\AttributeController::class, 'trash'])->name('admin-trash-attributes');
+        Route::get('/add-attribute', [App\Http\Controllers\Administrator\AttributeController::class, 'add'])->name('admin-add-attribute');
+        Route::get('/attribute/{uuid}', [App\Http\Controllers\Administrator\AttributeController::class, 'show'])->name('admin-view-attribute');
+        Route::post('/create-attribute', [App\Http\Controllers\Administrator\AttributeController::class, 'create'])->name('admin-create-attribute');
+        Route::put('/update-attribute', [App\Http\Controllers\Administrator\AttributeController::class, 'update'])->name('admin-update-attribute');
+        Route::delete('/delete-attribute', [App\Http\Controllers\Administrator\AttributeController::class, 'delete'])->name('admin-delete-attribute');
+        Route::put('/restore-attribute', [App\Http\Controllers\Administrator\AttributeController::class, 'restore'])->name('admin-restore-attribute');
+        Route::put('/restore-all-attribute', [App\Http\Controllers\Administrator\AttributeController::class, 'restoreAll'])->name('admin-restore-all-attribute');
 
         //Variation
         Route::get('/variations', [App\Http\Controllers\Administrator\VariationController::class, 'index'])->name('admin-variations');
@@ -94,6 +94,16 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::post('/generate-product-variants', [App\Http\Controllers\Administrator\ProductController::class, 'generateProductVariants'])->name('admin-generate-product-variants');
         Route::delete('/delete-all-product-variants', [App\Http\Controllers\Administrator\ProductController::class, 'deleteAllProductVariants'])->name('admin-delete-all-product-variants');
 
+        //Devices
+        Route::get('/devices', [App\Http\Controllers\Administrator\DeviceController::class, 'index'])->name('admin-devices');
+        Route::get('/trash-devices', [App\Http\Controllers\Administrator\DeviceController::class, 'trash'])->name('admin-trash-devices');
+        Route::get('/add-device', [App\Http\Controllers\Administrator\DeviceController::class, 'add'])->name('admin-add-device');
+        Route::get('/device/{uuid}', [App\Http\Controllers\Administrator\DeviceController::class, 'show'])->name('admin-view-device');
+        Route::post('/create-device', [App\Http\Controllers\Administrator\DeviceController::class, 'create'])->name('admin-create-device');
+        Route::put('/update-device', [App\Http\Controllers\Administrator\DeviceController::class, 'update'])->name('admin-update-device');
+        Route::delete('/delete-device', [App\Http\Controllers\Administrator\DeviceController::class, 'delete'])->name('admin-delete-device');
+        Route::put('/restore-device', [App\Http\Controllers\Administrator\DeviceController::class, 'restore'])->name('admin-restore-device');
+        Route::put('/restore-all-device', [App\Http\Controllers\Administrator\DeviceController::class, 'restoreAll'])->name('admin-restore-all-device');
 
         //Pages
         Route::get('/pages', [App\Http\Controllers\Administrator\PageController::class, 'index'])->name('admin-pages');
@@ -132,7 +142,7 @@ Route::group(['prefix' => 'administrator'], function () {
 
         //Import Variation
         Route::get('/import/{action}', [App\Http\Controllers\Administrator\ImportController::class, 'import'])->name('admin-import-variation');
-        Route::post('/import-configuration', [App\Http\Controllers\Administrator\ImportController::class, 'importConfigurationSave'])->name('admin-save-import-configuration');
+        Route::post('/import-attribute', [App\Http\Controllers\Administrator\ImportController::class, 'importAttributeSave'])->name('admin-save-import-attribute');
         Route::post('/import-variation', [App\Http\Controllers\Administrator\ImportController::class, 'importVariationSave'])->name('admin-save-import-variation');
 
         //Leads

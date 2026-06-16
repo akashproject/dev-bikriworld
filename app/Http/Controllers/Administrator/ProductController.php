@@ -8,7 +8,7 @@ use App\Models\Category;
 use App\Models\Brand;
 use App\Models\Item;
 use App\Models\Product;
-use App\Models\Configuration;
+use App\Models\Attribute;
 use App\Models\Variation;
 use App\Models\Variant;
 
@@ -39,8 +39,8 @@ class ProductController extends Controller
         try {
             $product = Product::with(['item', 'variants'])->where('uuid', $uuid)->first();
             $items = Item::select('id', 'name')->orderBy('name', 'asc')->get();
-            $configuration = Configuration::with('variations')->get();
-            return view('administrator.products.show', compact('product', 'items', 'configuration'));
+            $attribute = Attribute::with('variations')->get();
+            return view('administrator.products.show', compact('product', 'items', 'attribute'));
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
@@ -158,12 +158,12 @@ class ProductController extends Controller
                 'id' => 'required|exists:products,id',
                 'price' => 'required|numeric|min:0',
                 'quantity' => 'required|integer|min:0',
-                'configuration_id' => 'required|array',
+                'attribute_id' => 'required|array',
                 'variation_id' => 'required|array',
             ]);
 
             $attributes = [];
-            foreach ($request->configuration_id as $key => $configId) {
+            foreach ($request->attribute_id as $key => $configId) {
                 if (empty($configId) || empty($request->variation_id[$key])) {
                     continue;
                 }
@@ -175,7 +175,7 @@ class ProductController extends Controller
             }
 
             if (empty($attributes)) {
-                return redirect()->back()->withErrors(['error' => 'Please select at least one valid configuration and variation.']);
+                return redirect()->back()->withErrors(['error' => 'Please select at least one valid attribute and variation.']);
             }
 
             // Sort attributes by key to ensure order consistency
@@ -340,7 +340,7 @@ class ProductController extends Controller
 
             $product = Product::findOrFail($request->product_id);
 
-            // Build the input for cartesian product: we need configuration names and variation names
+            // Build the input for cartesian product: we need attribute names and variation names
             $input = [];
             foreach ($request->configs as $configId) {
                 if (empty($request->config_variations[$configId])) {
@@ -357,7 +357,7 @@ class ProductController extends Controller
             }
 
             if (empty($input)) {
-                return redirect()->back()->withErrors(['error' => 'Please select at least one configuration and choose variation values.']);
+                return redirect()->back()->withErrors(['error' => 'Please select at least one attribute and choose variation values.']);
             }
 
             // Generate Cartesian product

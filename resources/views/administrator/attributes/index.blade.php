@@ -1,22 +1,30 @@
 <x-admin-layout>
-	@if($configurations)
+	@if($attributes)
 		<div class="card">
 			<div class="card-header d-flex flex-wrap justify-content-between gap-3">
 				<div class="card-title mb-0 me-1">
-					<h5 class="mb-1"> {{ count($configurations) }} Records found</h5>
+					<h5 class="mb-1"> {{ count($attributes) }} Records found</h5>
 				</div>
 				<div class="d-flex justify-content-md-end align-items-center gap-3 flex-wrap mb-3" >
 					<div class="position-relative">
-						@can('update')
-						<form method="post" action="{{ route('admin-restore-all-configuration') }}" onsubmit="return confirm('Are you sure to restore all configurations?')">
-							@csrf
-							@method('put')
-							<button type="submit" class="btn create-new btn-primary">
-								<i class="bx bx-refresh"></i>
-								<span>Restore All</span>
-							</button>
-						</form>
+						@can('create')
+						<a class="btn create-new btn-primary" href="{{ route('admin-add-attribute') }}">
+							<span>
+								<span class="d-flex align-items-center gap-2">
+									<i class="icon-base bx bx-plus icon-sm"></i> 
+									<span class="d-none d-sm-inline-block">Add New Record</span>
+								</span>
+							</span>
+						</a> 
 						@endcan
+						<a class="btn create-new btn-danger" href="{{ route('admin-trash-attributes') }}">
+							<span>
+								<span class="d-flex align-items-center gap-2">
+									<i class="icon-base bx bx-trash icon-sm"></i> 
+									<span class="d-none d-sm-inline-block">Trash</span>
+								</span>
+							</span>
+						</a> 
 					</div>
 				</div>
 			</div>
@@ -39,19 +47,24 @@
 							</tr>
 						</thead>
 						<tbody>
-							@foreach($configurations as $value)
+							@foreach ($attributes as $value)
 							<tr>
 								<td>{{ $value->name }}</td>
 								<td>{{ $value->created_at ? $value->created_at->format("d M, Y") : 'N/A' }}</td>
 								<td>
-									<div class="d-inline-block text-nowrap">
+									<div class="d-inline-block text-nowrap d-flex">
 										@can('update')
-										<form method="post" action="{{ route('admin-restore-configuration') }}" onsubmit="return confirm('Are you sure to restore this configuration?')">
+										<a href="{{ route('admin-view-attribute', $value->uuid) }}" class="btn btn-sm btn-icon">
+											<i class="bx bx-edit"></i>
+										</a>
+										@endcan
+										@can('delete')
+										<form action="{{ route('admin-delete-attribute') }}" method="POST" onsubmit="return confirm('Are you sure to delete this attribute?')">
 											@csrf
-											@method('put')
-											<x-input type="hidden" name="uuid" value="{{ $value->uuid }}" />
-											<button type="submit" class="btn btn-sm btn-icon delete-record">
-												<i class="bx bx-refresh"></i>
+											@method('DELETE')
+											<x-input type="hidden" name="uuid" :value="$value->uuid" />
+											<button type="submit" class="btn btn-sm btn-icon">
+												<i class="bx bx-trash"></i>
 											</button>
 										</form>
 										@endcan

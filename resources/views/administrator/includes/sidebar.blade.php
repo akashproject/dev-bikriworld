@@ -62,8 +62,8 @@
                </a>
             </li>
             <li class="menu-item">
-               <a href="{{ route('admin-configurations') }}" class="menu-link">
-                  <div data-i18n="Configuration">Configuration</div>
+               <a href="{{ route('admin-attributes') }}" class="menu-link">
+                  <div data-i18n="Attribute">Attribute</div>
                </a>
             </li>
             <li class="menu-item">
@@ -88,9 +88,16 @@
       </li>
       <li class="menu-item">
          <a href="javascript:void(0)" class="menu-link menu-toggle">
-            <i class="menu-icon tf-icons bx bx-cart-add"></i>
+            <i class="menu-icon tf-icons bx bx-box"></i>
             <div data-i18n="Purchase">Purchase</div>
          </a>
+         <ul class="menu-sub">
+            <li class="menu-item">
+               <a href="{{ route('admin-devices') }}" class="menu-link">
+                  <div data-i18n="Device">Device</div>
+               </a>
+            </li>
+         </ul>
       </li>
       <li class="menu-item">
          <a href="{{ route('admin-media') }}" class="menu-link">

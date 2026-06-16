@@ -13,7 +13,7 @@ class Variation extends Model
     use HasFactory, HasUuids, SoftDeletes;
 
     protected $fillable = [
-        'configuration_id',
+        'attribute_id',
         'name',
     ];
 
@@ -22,8 +22,8 @@ class Variation extends Model
         return ['uuid'];
     }
 
-    public function configuration()
+    public function attribute()
     {
-        return $this->belongsTo(Configuration::class);
+        return $this->belongsTo(Attribute::class);
     }
 }

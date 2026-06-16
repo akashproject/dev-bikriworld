@@ -2,20 +2,26 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use App\Models\Variation;
 
 class Configuration extends Model
 {
-    //
-    use HasFactory, HasUuids, SoftDeletes;
+    use HasFactory, HasUuids;
+    protected $primaryKey = 'id';
 
     protected $fillable = [
-        'name',
+        'id',
+        'device_id',
+        'attributes',
+        'price',
+        'status',
         'created_at',
+    ];
+
+    protected $casts = [
+        'attributes' => 'array',
     ];
 
     public function uniqueIds(): array
@@ -23,9 +29,8 @@ class Configuration extends Model
         return ['uuid'];
     }
 
-    public function variations()
+    public function device()
     {
-        return $this->hasMany(Variation::class);
+        return $this->belongsTo(Device::class);
     }
-   
 }

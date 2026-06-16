@@ -1,7 +1,10 @@
 <x-admin-layout>
 	<div class="card">
-		<form class="form-horizontal" method="post" action="{{ route('admin-create-configuration') }}">
+		<form class="form-horizontal" method="post" action="{{ route('admin-update-attribute') }}">
 			@csrf
+			@method('PUT')
+			<x-input type="hidden" name="uuid" :value="$attribute->uuid" />
+
 			<div class="card-body">
 				@if ($errors->any())
 					<div class="alert alert-danger">
@@ -30,7 +33,7 @@
 						<div class="form-group row mb-2">
 							<x-label for="name" value="{{ __('Name') }}" />
 							<div class="col-sm-9">
-								<x-input type="text" name="name" id="name" placeholder="Enter Name Here" :value="old('name')" required autofocus autocomplete="name" />
+								<x-input type="text" name="name" id="name" placeholder="Enter Name Here" :value="$attribute->name" required autofocus autocomplete="name" />
 							</div>
 						</div>
 					</div>
@@ -38,9 +41,8 @@
 			</div>
 
 			<div class="border-top">
-				<div class="card-body">
-					<button type="submit" class="btn btn-primary">Submit</button>
-                    <a href="{{ route('admin-configurations') }}" class="btn btn-secondary ms-2">Back</a>
+				<div class="card-body d-flex align-items-center gap-3">
+					<button type="submit" class="btn btn-primary">Update</button>
 				</div>
 			</div>
 		</form>

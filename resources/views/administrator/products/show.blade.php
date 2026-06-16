@@ -344,7 +344,7 @@
 
 						<div class="card-body">
 							<h4 class="card-title mb-1">Generate Variants</h4>
-							<p class="text-muted mb-4">Select the configurations and choose the variation values you
+							<p class="text-muted mb-4">Select the attributes and choose the variation values you
 								want to combine. A variant will be generated for every combination of the selected
 								values (default stock = 0).</p>
 
@@ -354,7 +354,7 @@
 								<input type="hidden" name="product_id" value="{{ $product->id }}" />
 
 								<div class="row">
-									@foreach($configuration as $config)
+									@foreach($attribute as $config)
 										<div class="col-md-6 mb-3">
 											<div class="card h-100 border p-3 shadow-none config-card">
 												<div class="form-check form-switch mb-3">
