@@ -185,6 +185,7 @@ class DeviceController extends Controller
             }
 
             // Generate Cartesian product
+            
             $combinations = $this->cartesianProduct($input);
 
             $generatedCount = 0;
@@ -210,7 +211,6 @@ class DeviceController extends Controller
                     $skippedCount++;
                     continue;
                 }
-
                 // Create new Configuration
                 $configuration = new Configuration();
                 $configuration->device_id = $device->id;

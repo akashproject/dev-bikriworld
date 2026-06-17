@@ -1,6 +1,6 @@
 <x-admin-layout>
 	<div class="card">
-		<form class="form-horizontal" method="post" action="{{ url('administrator/'.$action) }}" enctype="multipart/form-data">
+		<form class="form-horizontal" method="post" action="{{ route('admin-save-import-'.$action) }}" enctype="multipart/form-data">
 			@csrf
 			<div class="card-body">
 				@if ($errors->any())

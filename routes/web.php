@@ -149,6 +149,7 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::get('/import/{action}', [App\Http\Controllers\Administrator\ImportController::class, 'import'])->name('admin-import-variation');
         Route::post('/import-attribute', [App\Http\Controllers\Administrator\ImportController::class, 'importAttributeSave'])->name('admin-save-import-attribute');
         Route::post('/import-variation', [App\Http\Controllers\Administrator\ImportController::class, 'importVariationSave'])->name('admin-save-import-variation');
+        Route::post('/import-device', [App\Http\Controllers\Administrator\ImportController::class, 'importDeviceSave'])->name('admin-save-import-device');
 
         //Leads
         Route::get('/leads', [App\Http\Controllers\Administrator\LeadController::class, 'index'])->name('admin-leads');
