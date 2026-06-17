@@ -349,10 +349,9 @@
 								values (default stock = 0).</p>
 
 							<form class="form-horizontal" method="POST"
-								action="{{ route('admin-generate-device-variants') }}">
+								action="#">
 								@csrf
 								<input type="hidden" name="device_id" value="{{ $device->id }}" />
-
 								<div class="row">
 									@foreach($configuration as $config)
 										<div class="col-md-6 mb-3">
@@ -381,7 +380,6 @@
 										</div>
 									@endforeach
 								</div>
-
 								<div class="pt-3">
 									<button type="submit" class="btn btn-success">
 										<i class="bx bx-cog me-1"></i> Generate Combinations
