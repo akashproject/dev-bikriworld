@@ -27,6 +27,8 @@ class IndexController extends Controller
      */
     public function dashboard()
     {
+        echo "hi";
+        exit;
         return view('administrator.dashboard');
     }
 
