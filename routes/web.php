@@ -104,7 +104,10 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::delete('/delete-device', [App\Http\Controllers\Administrator\DeviceController::class, 'delete'])->name('admin-delete-device');
         Route::put('/restore-device', [App\Http\Controllers\Administrator\DeviceController::class, 'restore'])->name('admin-restore-device');
         Route::put('/restore-all-device', [App\Http\Controllers\Administrator\DeviceController::class, 'restoreAll'])->name('admin-restore-all-device');
-
+        Route::post('/get-variations-by-arrtibute-id', [App\Http\Controllers\Administrator\DeviceController::class, 'getVariationsByAttributeId'])->name('admin-get-variations-by-attribute-id');
+        Route::post('/generate-device-configurations', [App\Http\Controllers\Administrator\DeviceController::class, 'generateDeviceConfigurations'])->name('admin-generate-device-configurations'); 
+        Route::delete('/delete-all-device-configurations', [App\Http\Controllers\Administrator\DeviceController::class, 'deleteAllDeviceConfigurations'])->name('admin-delete-all-device-configurations');
+        
         //Pages
         Route::get('/pages', [App\Http\Controllers\Administrator\PageController::class, 'index'])->name('admin-pages');
         Route::get('/trash-pages', [App\Http\Controllers\Administrator\PageController::class, 'trash'])->name('admin-trash-pages');

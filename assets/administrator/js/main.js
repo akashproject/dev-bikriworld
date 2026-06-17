@@ -303,6 +303,9 @@ const clearVariantMedia = (type, variantId) => {
     inputEl.parent().parent().find('.btn-link').remove();
   }
 }
-// const addMoreVariation = (event) => {
-//   console.log("hi", event.parent('product-variation-row'));
-// }
+
+const deleteAllConfigurations = () => {
+  if (confirm('WARNING: Are you sure you want to delete ALL variants for this product? This action cannot be undone.')) {
+    document.getElementById('delete-all-configurations-form').submit();
+  }
+}

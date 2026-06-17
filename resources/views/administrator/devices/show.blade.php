@@ -195,7 +195,7 @@
 				</div>
 				<div class="tab-pane fade" id="navs-pills-justified-profile" role="tabpanel">
 					<div class="card">
-						@if($device->variants && $device->variants->count() > 0)
+						@if($device->configurations && $device->configurations->count() > 0)
 							<form method="POST" action="{{ route('admin-bulk-update-variants') }}"
 								enctype="multipart/form-data">
 								@csrf
@@ -213,7 +213,7 @@
 												<span class="d-none d-sm-inline-block">Update All</span>
 											</span>
 										</button>
-										<button type="button" class="btn btn-danger" onclick="deleteAllVariants()">
+										<button type="button" class="btn btn-danger" onclick="deleteAllConfigurations()">
 											<span class="d-flex align-items-center gap-2">
 												<i class="bx bx-trash icon-sm"></i>
 												<span class="d-none d-sm-inline-block">Delete All</span>
@@ -392,14 +392,14 @@
 					</div>
 
 					<!-- Hidden Delete Form to avoid nested forms -->
-					<form id="delete-variant-form" action="{{ route('admin-delete-device-variant') }}" method="POST"
+					<form id="delete-configuration-form" action="{{ route('admin-delete-device-configuration') }}" method="POST"
 						style="display: none;">
 						@csrf
 						@method('DELETE')
-						<input type="hidden" name="uuid" id="delete-variant-uuid">
+						<input type="hidden" name="uuid" id="delete-configuration-uuid">
 					</form>
 					<!-- Hidden Delete All Form -->
-					<form id="delete-all-variants-form" action="{{ route('admin-delete-all-device-variants') }}"
+					<form id="delete-all-configurations-form" action="{{ route('admin-delete-all-device-configurations') }}"
 						method="POST" style="display: none;">
 						@csrf
 						@method('DELETE')

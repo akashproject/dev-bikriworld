@@ -41,8 +41,8 @@ class Device extends Model
         return $this->belongsTo(Item::class);
     }
 
-    public function variants()
+    public function configurations()
     {
-        return $this->hasMany(Variant::class);
+        return $this->hasMany(Configuration::class);
     }
 }

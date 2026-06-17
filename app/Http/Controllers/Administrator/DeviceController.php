@@ -8,7 +8,7 @@ use App\Models\Category;
 use App\Models\Brand;
 use App\Models\Item;
 use App\Models\Device;
-use App\Models\Configuration;
+use App\Models\Attribute;
 use App\Models\Variation;
 use App\Models\DeviceVariant;
 
@@ -38,10 +38,10 @@ class DeviceController extends Controller
     public function show($uuid)
     {
         try {
-            $device = Device::with(['item', 'variants'])->where('uuid', $uuid)->first();
+            $device = Device::with(['item', 'configurations'])->where('uuid', $uuid)->first();
             $items = Item::select('id', 'name')->orderBy('name', 'asc')->get();
-            $configuration = Configuration::with('variations')->get();
-            return view('administrator.devices.show', compact('device', 'items', 'configuration'));
+            $attributes = Attribute::with('variations')->get();
+            return view('administrator.devices.show', compact('device', 'items', 'attributes'));
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
@@ -140,6 +140,133 @@ class DeviceController extends Controller
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
+    }
+
+    public function getVariationsByAttributeId(Request $request)
+    {
+        try {
+            $variations = getVariationsByAttributeId($request->attribute_id);
+            return response()->json(['success' => true, 'variations' => $variations]);
+        } catch (\Illuminate\Database\QueryException $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()]);
+        }
+    }
+
+    public function generateDeviceConfigurations(Request $request)
+    {
+        try {
+            $request->validate([
+                'device_id' => 'required|exists:devices,id',
+                'configs' => 'required|array',
+                'config_variations' => 'required|array',
+            ]);
+
+            $device = Device::findOrFail($request->device_id);
+
+            // Build the input for cartesian product: we need attribute names and variation names
+            $input = [];
+            foreach ($request->configs as $configId) {
+                if (empty($request->config_variations[$configId])) {
+                    continue;
+                }
+                $config = Attribute::find($configId);
+                if ($config) {
+                    // Filter out any empty values
+                    $variations = array_filter($request->config_variations[$configId]);
+                    if (!empty($variations)) {
+                        $input[$config->name] = $variations;
+                    }
+                }
+            }
+
+            if (empty($input)) {
+                return redirect()->back()->withErrors(['error' => 'Please select at least one attribute and choose variation values.']);
+            }
+
+            // Generate Cartesian product
+            $combinations = $this->cartesianProduct($input);
+
+            $generatedCount = 0;
+            $skippedCount = 0;
+
+            // Get existing variants to check duplicates
+            $existingVariants = Variant::where('product_id', $product->id)->get();
+            $existingAttributesList = $existingVariants->map(function ($variant) {
+                $attrs = $variant->attributes;
+                if (is_array($attrs)) {
+                    ksort($attrs);
+                    return json_encode($attrs);
+                }
+                return null;
+            })->filter()->toArray();
+
+            foreach ($combinations as $combo) {
+                // Sort keys to ensure order consistency
+                ksort($combo);
+                $comboJson = json_encode($combo);
+
+                if (in_array($comboJson, $existingAttributesList)) {
+                    $skippedCount++;
+                    continue;
+                }
+
+                // Create new Variant
+                $variant = new Variant();
+                $variant->product_id = $product->id;
+                $variant->attributes = $combo;
+                $variant->price = 0;
+                $variant->sale_price = 0;
+                $variant->stock = 0;
+                $variant->status = '1';
+                $variant->save();
+
+                $generatedCount++;
+            }
+
+            $message = "{$generatedCount} variant(s) generated successfully.";
+            if ($skippedCount > 0) {
+                $message .= " ({$skippedCount} variant(s) already existed and were skipped)";
+            }
+
+            return redirect()->back()->with('message', $message);
+
+        } catch (\Exception $e) {
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+    public function deleteAllDeviceConfigurations(Request $request)
+    {
+        try {
+            $request->validate([
+                'device_id' => 'required|exists:devices,id',
+            ]);
+
+            $configurations = Configuration::where('device_id', $request->device_id)->get();
+            foreach ($configurations as $configuration) {
+                $configuration->delete();
+            }
+
+            return redirect()->back()->with('message', 'All device configurations deleted successfully.');
+        } catch (\Exception $e) {
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+    private function cartesianDevice($input)
+    {
+        $result = [[]];
+        foreach ($input as $key => $values) {
+            $append = [];
+            foreach ($result as $device) {
+                foreach ($values as $value) {
+                    $device[$key] = $value;
+                    $append[] = $device;
+                }
+            }
+            $result = $append;
+        }
+        return $result;
     }
 
 }
