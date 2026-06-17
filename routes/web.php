@@ -87,7 +87,7 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::delete('/delete-product', [App\Http\Controllers\Administrator\ProductController::class, 'delete'])->name('admin-delete-product');
         Route::put('/restore-product', [App\Http\Controllers\Administrator\ProductController::class, 'restore'])->name('admin-restore-product');
         Route::put('/restore-all-product', [App\Http\Controllers\Administrator\ProductController::class, 'restoreAll'])->name('admin-restore-all-product');
-        Route::post('/get-variations-by-config-id', [App\Http\Controllers\Administrator\ProductController::class, 'getVariationsByConfigId'])->name('admin-get-variations-by-config-id');
+        Route::post('/get-variations-by-attribute-id', [App\Http\Controllers\Administrator\ProductController::class, 'getVariationsByAttributeId'])->name('admin-get-variations-by-config-id');
         Route::post('/save-product-veriation', [App\Http\Controllers\Administrator\ProductController::class, 'saveProductVeriation'])->name('admin-save-product-veriation');
         Route::delete('/delete-product-variant', [App\Http\Controllers\Administrator\ProductController::class, 'deleteProductVariant'])->name('admin-delete-product-variant');
         Route::put('/bulk-update-variants', [App\Http\Controllers\Administrator\ProductController::class, 'bulkUpdateVariants'])->name('admin-bulk-update-variants');
@@ -107,6 +107,8 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::post('/get-variations-by-arrtibute-id', [App\Http\Controllers\Administrator\DeviceController::class, 'getVariationsByAttributeId'])->name('admin-get-variations-by-attribute-id');
         Route::post('/generate-device-configurations', [App\Http\Controllers\Administrator\DeviceController::class, 'generateDeviceConfigurations'])->name('admin-generate-device-configurations'); 
         Route::delete('/delete-all-device-configurations', [App\Http\Controllers\Administrator\DeviceController::class, 'deleteAllDeviceConfigurations'])->name('admin-delete-all-device-configurations');
+        Route::delete('/delete-device-configuration', [App\Http\Controllers\Administrator\DeviceController::class, 'deleteDeviceConfiguration'])->name('admin-delete-device-configuration');
+        Route::put('/bulk-update-configurations', [App\Http\Controllers\Administrator\DeviceController::class, 'bulkUpdateConfigurations'])->name('admin-bulk-update-configurations');
         
         //Pages
         Route::get('/pages', [App\Http\Controllers\Administrator\PageController::class, 'index'])->name('admin-pages');

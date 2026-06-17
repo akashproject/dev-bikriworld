@@ -11,6 +11,7 @@ use App\Models\Device;
 use App\Models\Attribute;
 use App\Models\Variation;
 use App\Models\DeviceVariant;
+use App\Models\Configuration;
 
 class DeviceController extends Controller
 {
@@ -157,24 +158,24 @@ class DeviceController extends Controller
         try {
             $request->validate([
                 'device_id' => 'required|exists:devices,id',
-                'configs' => 'required|array',
-                'config_variations' => 'required|array',
+                'attributes' => 'required|array',
+                'attribute_variations' => 'required|array',
             ]);
 
             $device = Device::findOrFail($request->device_id);
 
             // Build the input for cartesian product: we need attribute names and variation names
             $input = [];
-            foreach ($request->configs as $configId) {
-                if (empty($request->config_variations[$configId])) {
+            foreach ($request->input('attributes') as $attributeId) {
+                if (empty($request->attribute_variations[$attributeId])) {
                     continue;
                 }
-                $config = Attribute::find($configId);
-                if ($config) {
+                $attribute = Attribute::find($attributeId);
+                if ($attribute) {
                     // Filter out any empty values
-                    $variations = array_filter($request->config_variations[$configId]);
+                    $variations = array_filter($request->attribute_variations[$attributeId]);
                     if (!empty($variations)) {
-                        $input[$config->name] = $variations;
+                        $input[$attribute->name] = $variations;
                     }
                 }
             }
@@ -189,10 +190,10 @@ class DeviceController extends Controller
             $generatedCount = 0;
             $skippedCount = 0;
 
-            // Get existing variants to check duplicates
-            $existingVariants = Variant::where('product_id', $product->id)->get();
-            $existingAttributesList = $existingVariants->map(function ($variant) {
-                $attrs = $variant->attributes;
+            // Get existing configurations to check duplicates
+            $existingConfigurations = Configuration::where('device_id', $device->id)->get();
+            $existingAttributesList = $existingConfigurations->map(function ($config) {
+                $attrs = $config->attributes;
                 if (is_array($attrs)) {
                     ksort($attrs);
                     return json_encode($attrs);
@@ -210,22 +211,20 @@ class DeviceController extends Controller
                     continue;
                 }
 
-                // Create new Variant
-                $variant = new Variant();
-                $variant->product_id = $product->id;
-                $variant->attributes = $combo;
-                $variant->price = 0;
-                $variant->sale_price = 0;
-                $variant->stock = 0;
-                $variant->status = '1';
-                $variant->save();
+                // Create new Configuration
+                $configuration = new Configuration();
+                $configuration->device_id = $device->id;
+                $configuration->attributes = $combo;
+                $configuration->price = $device->max_price;
+                $configuration->status = '1';
+                $configuration->save();
 
                 $generatedCount++;
             }
 
-            $message = "{$generatedCount} variant(s) generated successfully.";
+            $message = "{$generatedCount} configuration(s) generated successfully.";
             if ($skippedCount > 0) {
-                $message .= " ({$skippedCount} variant(s) already existed and were skipped)";
+                $message .= " ({$skippedCount} configuration(s) already existed and were skipped)";
             }
 
             return redirect()->back()->with('message', $message);
@@ -253,7 +252,49 @@ class DeviceController extends Controller
         }
     }
 
-    private function cartesianDevice($input)
+    public function deleteDeviceConfiguration(Request $request)
+    {
+        try {
+            $request->validate([
+                'uuid' => 'required|exists:configurations,uuid',
+            ]);
+            $configuration = Configuration::where('uuid', $request->uuid)->first();
+            if ($configuration) {
+                if ($configuration->delete()) {
+                    return redirect()->back()->with('message', 'Device configuration deleted successfully.');
+                }
+            }
+            return redirect()->back()->withErrors(['error' => 'Configuration could not be deleted.']);
+        } catch (\Exception $e) {
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+    public function bulkUpdateConfigurations(Request $request)
+    {
+        try {
+            $request->validate([
+                'configurations' => 'required|array',
+                'configurations.*.id' => 'required|exists:configurations,id',
+                'configurations.*.price' => 'required|integer|min:0',
+            ]);
+
+            foreach ($request->configurations as $configId => $configData) {
+                $config = Configuration::find($configId);
+                if ($config) {
+                    $config->update([
+                        'price' => $configData['price']
+                    ]);
+                }
+            }
+
+            return redirect()->back()->with('message', 'All configurations updated successfully.');
+        } catch (\Exception $e) {
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+    private function cartesianProduct($input)
     {
         $result = [[]];
         foreach ($input as $key => $values) {

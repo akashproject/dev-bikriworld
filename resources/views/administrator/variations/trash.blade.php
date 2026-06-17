@@ -34,7 +34,7 @@
 						<thead>
 							<tr>
 								<th>Name</th>
-								<th>Configuration</th>
+								<th>Attribute</th>
 								<th>Created At</th>
 								<th>Actions</th>
 							</tr>
@@ -43,7 +43,7 @@
 							@foreach($variations as $value)
 							<tr>
 								<td>{{ $value->name }}</td>
-								<td>{{ $value->configuration ? $value->configuration->name : 'N/A' }}</td>
+								<td>{{ $value->attribute ? $value->attribute->name : 'N/A' }}</td>
 								<td>{{ $value->created_at ? $value->created_at->format("d M, Y") : 'N/A' }}</td>
 								<td>
 									<div class="d-inline-block text-nowrap">

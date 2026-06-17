@@ -352,25 +352,24 @@
 								action="{{ route('admin-generate-product-variants') }}">
 								@csrf
 								<input type="hidden" name="product_id" value="{{ $product->id }}" />
-
 								<div class="row">
-									@foreach($attribute as $config)
+									@foreach($attributes as $attribute)
 										<div class="col-md-6 mb-3">
 											<div class="card h-100 border p-3 shadow-none config-card">
 												<div class="form-check form-switch mb-3">
 													<input class="form-check-input config-toggle-btn" type="checkbox"
-														name="configs[]" value="{{ $config->id }}"
-														id="config_{{ $config->id }}">
+														name="attributes[]" value="{{ $attribute->id }}"
+														id="attribute_{{ $attribute->id }}">
 													<label class="form-check-label fw-bold text-primary"
-														for="config_{{ $config->id }}">
-														{{ $config->name }}
+														for="attribute_{{ $attribute->id }}">
+														{{ $attribute->name }}
 													</label>
 												</div>
 												<div class="variation-select-container" style="display: none;">
-													<select name="config_variations[{{ $config->id }}][]"
+													<select name="attribute_variations[{{ $attribute->id }}][]"
 														class="form-control select2-multi-generate" multiple="multiple"
 														style="width: 100%;" disabled>
-														@foreach($config->variations as $val)
+														@foreach($attribute->variations as $val)
 															<option value="{{ $val->name }}">{{ $val->name }}</option>
 														@endforeach
 													</select>

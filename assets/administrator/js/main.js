@@ -236,7 +236,7 @@ const loadVariations = (selectElement) => {
   });
 
   $.ajax({
-    url: `${globalUrl}administrator/get-variations-by-config-id`,
+    url: `${globalUrl}administrator/get-variations-by-attribute-id`,
     type: "post",
     data: {
       config_id: configId,
@@ -305,7 +305,7 @@ const clearVariantMedia = (type, variantId) => {
 }
 
 const deleteAllConfigurations = () => {
-  if (confirm('WARNING: Are you sure you want to delete ALL variants for this product? This action cannot be undone.')) {
+  if (confirm('WARNING: Are you sure you want to delete ALL configurations for this device? This action cannot be undone.')) {
     document.getElementById('delete-all-configurations-form').submit();
   }
 }

@@ -38,12 +38,12 @@
 						</div>
 
 						<div class="form-group row mb-2">
-							<x-label for="configuration_id" value="{{ __('Configuration') }}" />
+							<x-label for="attribute_id" value="{{ __('Attribute') }}" />
 							<div class="col-sm-9">
-								<x-select name="configuration_id" id="configuration_id" class="select2 form-control custom-select" style="width: 100%; height:36px;" required>
-									<option value="">Select Configuration</option>
-									@foreach($configurations as $configuration)
-										<option value="{{ $configuration->id }}" {{ ($variation->configuration_id == $configuration->id) ? 'selected' : '' }}>{{ $configuration->name }}</option>
+								<x-select name="attribute_id" id="attribute_id" class="select2 form-control custom-select" style="width: 100%; height:36px;" required>
+									<option value="">Select Attribute</option>
+									@foreach($attributes as $attribute)
+										<option value="{{ $attribute->id }}" {{ ($variation->attribute_id == $attribute->id) ? 'selected' : '' }}>{{ $attribute->name }}</option>
 									@endforeach
 								</x-select>
 							</div>

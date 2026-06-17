@@ -39,8 +39,8 @@ class ProductController extends Controller
         try {
             $product = Product::with(['item', 'variants'])->where('uuid', $uuid)->first();
             $items = Item::select('id', 'name')->orderBy('name', 'asc')->get();
-            $attribute = Attribute::with('variations')->get();
-            return view('administrator.products.show', compact('product', 'items', 'attribute'));
+            $attributes = Attribute::with('variations')->get();
+            return view('administrator.products.show', compact('product', 'items', 'attributes'));
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
@@ -141,10 +141,10 @@ class ProductController extends Controller
         }
     }
 
-    public function getVariationsByConfigId(Request $request)
+    public function getVariationsByAttributeId(Request $request)
     {
         try {
-            $variations = getVariationsByConfigId($request->config_id);
+            $variations = getVariationsByAttributeId($request->config_id);
             return response()->json(['success' => true, 'variations' => $variations]);
         } catch (\Illuminate\Database\QueryException $e) {
             return response()->json(['success' => false, 'message' => $e->getMessage()]);
@@ -167,7 +167,7 @@ class ProductController extends Controller
                 if (empty($configId) || empty($request->variation_id[$key])) {
                     continue;
                 }
-                $config = Configuration::find($configId);
+                $config = Attribute::find($configId);
                 $variation = Variation::find($request->variation_id[$key]);
                 if ($config && $variation) {
                     $attributes[$config->name] = $variation->name;
@@ -334,24 +334,25 @@ class ProductController extends Controller
         try {
             $request->validate([
                 'product_id' => 'required|exists:products,id',
-                'configs' => 'required|array',
-                'config_variations' => 'required|array',
+                'attributes' => 'required|array',
+                'attribute_variations' => 'required|array',
             ]);
+            $data = $request->all();
 
             $product = Product::findOrFail($request->product_id);
 
             // Build the input for cartesian product: we need attribute names and variation names
             $input = [];
-            foreach ($request->configs as $configId) {
-                if (empty($request->config_variations[$configId])) {
+            foreach ($request->input('attributes') as $attributeId) {
+                if (empty($request->attribute_variations[$attributeId])) {
                     continue;
                 }
-                $config = Configuration::find($configId);
-                if ($config) {
+                $attribute = Attribute::find($attributeId);
+                if ($attribute) {
                     // Filter out any empty values
-                    $variations = array_filter($request->config_variations[$configId]);
+                    $variations = array_filter($request->attribute_variations[$attributeId]);
                     if (!empty($variations)) {
-                        $input[$config->name] = $variations;
+                        $input[$attribute->name] = $variations;
                     }
                 }
             }
@@ -391,7 +392,8 @@ class ProductController extends Controller
                 $variant = new Variant();
                 $variant->product_id = $product->id;
                 $variant->attributes = $combo;
-                $variant->price = 0;
+                $variant->price = $product->mrp;
+                $variant->sale_price = 0;
                 $variant->sale_price = 0;
                 $variant->stock = 0;
                 $variant->status = '1';

@@ -144,7 +144,14 @@ if (! function_exists('getServicesByVisibility')) {
 
 if (! function_exists('getVariationsByConfigId')) {
     function getVariationsByConfigId($config_id = null){
-        $variations = Variation::where('configuration_id',$config_id)->get();
+        $variations = Variation::where('attribute_id',$config_id)->get();
+        return $variations;
+    }
+}
+
+if (! function_exists('getVariationsByAttributeId')) {
+    function getVariationsByAttributeId($attribute_id = null){
+        $variations = Variation::where('attribute_id',$attribute_id)->get();
         return $variations;
     }
 }

@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Administrator;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Configuration;
+use App\Models\Attribute;
 use App\Models\Variation;
 
 class ImportController extends Controller
@@ -19,7 +19,7 @@ class ImportController extends Controller
         }
     }
 
-    public function importConfigurationSave(Request $request)
+    public function importAttributeSave(Request $request)
     {
         try {
             $data = $request->all();
@@ -36,14 +36,14 @@ class ImportController extends Controller
             $file = fopen($csv, "r");
             while(($row = fgetcsv($file, 10000, ",")) !== FALSE) {
                 $data['name'] = ucwords(strtolower($row[2]));
-                if(!Configuration::create($data)){
-                    echo "<br> Configuration not created!-" . $row[2];
+                if(!Attribute::create($data)){
+                    echo "<br> Attribute not created!-" . $row[2];
                 }
             }
             fclose($file);
             return response()->json([
                 'status'  => 'success',
-                'message' => 'Configuration imported successfully!',
+                'message' => 'Attribute imported successfully!',
             ]);
         } catch (\Exception $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
@@ -67,8 +67,8 @@ class ImportController extends Controller
             $file = fopen($csv, "r");
             while(($row = fgetcsv($file, 10000, ",")) !== FALSE) {
                 
-                $config_id = Configuration::where('name', $row[2])->first()->id;
-                $variationData['configuration_id'] = $config_id;
+                $attribute_id = Attribute::where('name', $row[2])->first()->id;
+                $variationData['attribute_id'] = $attribute_id;
                 $variationData['name'] = ucwords(strtolower($row[3]));
                 if(!Variation::create($variationData)){
                     echo "<br> Variation not created!-" . $row[3];

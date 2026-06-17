@@ -196,14 +196,13 @@
 				<div class="tab-pane fade" id="navs-pills-justified-profile" role="tabpanel">
 					<div class="card">
 						@if($device->configurations && $device->configurations->count() > 0)
-							<form method="POST" action="{{ route('admin-bulk-update-variants') }}"
-								enctype="multipart/form-data">
+							<form method="POST" action="{{ route('admin-bulk-update-configurations') }}">
 								@csrf
 								@method('PUT')
 								<div class="card-header d-flex flex-wrap justify-content-between gap-3">
 									<div class="card-title mb-0 me-1">
-										<h5 class="mb-1"> Existing Variants </h5>
-										<small class="text-muted">Edit variant prices and stocks inline, then click Update
+										<h5 class="mb-1"> Existing Configurations </h5>
+										<small class="text-muted">Edit configuration prices inline, then click Update
 											All</small>
 									</div>
 									<div class="d-flex justify-content-md-end align-items-center gap-2 flex-wrap mb-3">
@@ -225,103 +224,41 @@
 									<table class="table table-striped table-bordered align-middle">
 										<thead>
 											<tr>
-												<th>SKU</th>
+												<th style="width: 50px;">#</th>
 												<th>Attributes</th>
-												<th>Offer Price</th>
-												<th>Sale Price</th>
-												<th>Stock</th>
-												<th>Image</th>
-												<th>Video</th>
+												<th>Price</th>
 												<th style="width: 100px;">Actions</th>
 											</tr>
 										</thead>
 										<tbody>
-											@foreach($device->variants as $variant)
+											@foreach($device->configurations as $configuration)
 												<tr>
 													<td>
-														<code>{{ $variant->sku }}</code>
-														<input type="hidden" name="variants[{{ $variant->id }}][id]"
-															value="{{ $variant->id }}">
+														<code>{{ $loop->iteration }}</code>
+														<input type="hidden" name="configurations[{{ $configuration->id }}][id]"
+															value="{{ $configuration->id }}">
 													</td>
 													<td>
-														@if(is_array($variant->attributes))
-															@foreach($variant->attributes as $key => $val)
+														@if(is_array($configuration->attributes))
+															@foreach($configuration->attributes as $key => $val)
 																<span class="badge bg-label-primary me-1">{{ $key }}: {{ $val }}</span>
 															@endforeach
 														@else
-															{{ $variant->attributes }}
+															{{ $configuration->attributes }}
 														@endif
 													</td>
 													<td>
-														<input type="number" name="variants[{{ $variant->id }}][price]"
-															class="form-control form-control-sm" value="{{ $variant->price }}"
-															step="0.01" min="0" required style="width: 120px;">
-													</td>
-													<td>
-														<input type="number" name="variants[{{ $variant->id }}][sale_price]"
-															class="form-control form-control-sm"
-															value="{{ $variant->sale_price }}" step="0.01" min="0" required
-															style="width: 120px;">
-													</td>
-													<td>
-														<input type="number" name="variants[{{ $variant->id }}][stock]"
-															class="form-control form-control-sm" value="{{ $variant->stock }}"
-															min="0" required style="width: 100px;">
-													</td>
-													<td>
-														<div class="d-flex flex-column align-items-start gap-1">
-															@if(!empty($variant->featured_image))
-																<div class="d-flex align-items-center gap-2">
-																	<img src="{{ asset($variant->featured_image) }}" alt=""
-																		style="width: 45px; height: 45px; object-fit: cover;"
-																		class="rounded border">
-																	<div class="form-check form-check-inline m-0">
-																		<input class="form-check-input" type="checkbox"
-																			name="variants[{{ $variant->id }}][clear_image]"
-																			value="1" id="clear_img_{{ $variant->id }}">
-																		<label class="form-check-label text-danger"
-																			style="font-size: 11px;"
-																			for="clear_img_{{ $variant->id }}">Delete</label>
-																	</div>
-																</div>
-															@endif
-															<input type="file"
-																name="variants[{{ $variant->id }}][featured_image]"
-																class="form-control form-control-sm" accept="image/*"
-																style="width: 150px;">
-														</div>
-													</td>
-													<td>
-														<div class="d-flex flex-column align-items-start gap-1">
-															@if(!empty($variant->video))
-																<div class="d-flex align-items-center gap-2">
-																	<a href="{{ asset($variant->video) }}" target="_blank"
-																		class="btn btn-sm btn-outline-secondary p-1"
-																		style="font-size: 10px;" title="View Current Video">
-																		<i class="bx bx-play-circle"></i> View
-																	</a>
-																	<div class="form-check form-check-inline m-0">
-																		<input class="form-check-input" type="checkbox"
-																			name="variants[{{ $variant->id }}][clear_video]"
-																			value="1" id="clear_vid_{{ $variant->id }}">
-																		<label class="form-check-label text-danger"
-																			style="font-size: 11px;"
-																			for="clear_vid_{{ $variant->id }}">Delete</label>
-																	</div>
-																</div>
-															@endif
-															<input type="file" name="variants[{{ $variant->id }}][video]"
-																class="form-control form-control-sm" accept="video/*"
-																style="width: 150px;">
-														</div>
+														<input type="number" name="configurations[{{ $configuration->id }}][price]"
+															class="form-control form-control-sm" value="{{ $configuration->price }}"
+															min="0" required style="width: 150px;">
 													</td>
 													<td>
 														<div class="d-inline-block text-nowrap d-flex">
 															@can('delete')
 																<button type="button"
 																	class="btn btn-sm btn-icon text-danger border-0 p-0"
-																	onclick="deleteVariant('{{ $variant->uuid }}')"
-																	title="Delete Variant">
+																	onclick="deleteConfiguration('{{ $configuration->uuid }}')"
+																	title="Delete Configuration">
 																	<i class="bx bx-trash"></i>
 																</button>
 															@endcan
@@ -335,41 +272,41 @@
 							</form>
 						@else
 							<div class="card-header">
-								<h5 class="mb-1"> Existing Variants </h5>
+								<h5 class="mb-1"> Existing Configurations </h5>
 							</div>
-							<div class="alert alert-info mx-4 mb-4">No variants created yet for this device.</div>
+							<div class="alert alert-info mx-4 mb-4">No configurations created yet for this device.</div>
 						@endif
 
 						<hr class="my-4">
 
 						<div class="card-body">
 							<h4 class="card-title mb-1">Generate Variants</h4>
-							<p class="text-muted mb-4">Select the configurations and choose the variation values you
+							<p class="text-muted mb-4">Select the attributes and choose the variation values you
 								want to combine. A variant will be generated for every combination of the selected
 								values (default stock = 0).</p>
 
 							<form class="form-horizontal" method="POST"
-								action="#">
+								action="{{ route('admin-generate-device-configurations') }}">
 								@csrf
 								<input type="hidden" name="device_id" value="{{ $device->id }}" />
 								<div class="row">
-									@foreach($configuration as $config)
+									@foreach($attributes as $attribute)
 										<div class="col-md-6 mb-3">
 											<div class="card h-100 border p-3 shadow-none config-card">
 												<div class="form-check form-switch mb-3">
 													<input class="form-check-input config-toggle-btn" type="checkbox"
-														name="configs[]" value="{{ $config->id }}"
-														id="config_{{ $config->id }}">
+														name="attributes[]" value="{{ $attribute->id }}"
+														id="attribute_{{ $attribute->id }}">
 													<label class="form-check-label fw-bold text-primary"
-														for="config_{{ $config->id }}">
-														{{ $config->name }}
+														for="attribute_{{ $attribute->id }}">
+														{{ $attribute->name }}
 													</label>
 												</div>
 												<div class="variation-select-container" style="display: none;">
-													<select name="config_variations[{{ $config->id }}][]"
+													<select name="attribute_variations[{{ $attribute->id }}][]"
 														class="form-control select2-multi-generate" multiple="multiple"
 														style="width: 100%;" disabled>
-														@foreach($config->variations as $val)
+														@foreach($attribute->variations as $val)
 															<option value="{{ $val->name }}">{{ $val->name }}</option>
 														@endforeach
 													</select>
@@ -403,6 +340,15 @@
 						@method('DELETE')
 						<input type="hidden" name="device_id" value="{{ $device->id }}">
 					</form>
+
+					<script>
+					const deleteConfiguration = (uuid) => {
+						if (confirm('Are you sure you want to delete this configuration?')) {
+							document.getElementById('delete-configuration-uuid').value = uuid;
+							document.getElementById('delete-configuration-form').submit();
+						}
+					}
+					</script>
 				</div>
 			</div>
 		</div>
