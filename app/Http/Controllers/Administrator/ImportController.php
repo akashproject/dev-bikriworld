@@ -126,12 +126,12 @@ class ImportController extends Controller
                                 'attribute_id' => 8,
                                 'name' => $value['ram'].' / '.$value['storage']
                             ];
-                            // $variation = Variation::select('id')->where('name',$variationData['name'])->first();
-                            // if (!$variation) {
-                            //     if(!Variation::create($variationData)){
-                            //         echo "<br> Variation not created!-" . $key;
-                            //     }
-                            // }
+                            $variation = Variation::select('id')->where('name',$variationData['name'])->first();
+                            if (!$variation) {
+                                if(!Variation::create($variationData)){
+                                    echo "<br> Variation not created!-" . $key;
+                                }
+                            }
                             $attributes = [
                                 'Specification' => $variationData['name']
                             ];
