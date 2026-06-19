@@ -16,11 +16,37 @@ use App\Models\Configuration;
 class DeviceController extends Controller
 {
     //
-    public function index()
+    public function index(Request $request)
     {
         try {
-            $devices = Device::with('item')->paginate(50);
-            return view('administrator.devices.index', compact('devices'));
+            $query = Device::with('item.category');
+
+            if ($request->filled('search')) {
+                $search = $request->input('search');
+                $query->where(function($q) use ($search) {
+                    $q->where('title', 'like', "%{$search}%")
+                      ->orWhere('slug', 'like', "%{$search}%")
+                      ->orWhereHas('item', function($iq) use ($search) {
+                          $iq->where('name', 'like', "%{$search}%");
+                      });
+                });
+            }
+
+            if ($request->filled('category_id')) {
+                $categoryId = $request->input('category_id');
+                $query->whereHas('item', function($iq) use ($categoryId) {
+                    $iq->where('category_id', $categoryId);
+                });
+            }
+
+            if ($request->filled('status')) {
+                $query->where('status', $request->input('status'));
+            }
+
+            $devices = $query->paginate(50)->withQueryString();
+            $categories = Category::orderBy('name', 'asc')->get();
+
+            return view('administrator.devices.index', compact('devices', 'categories'));
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }

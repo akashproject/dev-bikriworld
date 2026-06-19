@@ -43,20 +43,45 @@
 				</div>
 			</div>
 		<div class="card-body">
-			<div class="d-flex justify-content-md-end align-items-center gap-3 flex-wrap mb-3" >
-				<div class="position-relative">
+			<form method="GET" action="" class="row g-3 mb-4 align-items-end">
+				<div class="col-12 col-md-4">
+					<label class="form-label font-weight-bold" for="search">Search</label>
 					<div class="input-group input-group-merge">
-						<span class="input-group-text" id="basic-addon-search31"><i class="bx bx-search"></i></span>
-						<input type="text" class="form-control" placeholder="Search..." aria-label="Search...">
+						<span class="input-group-text"><i class="bx bx-search"></i></span>
+						<input type="text" id="search" name="search" class="form-control" placeholder="Search title, SKU, item..." value="{{ request('search') }}">
 					</div>
 				</div>
-			</div>
+				<div class="col-12 col-md-3">
+					<label class="form-label font-weight-bold" for="category_id">Category</label>
+					<select id="category_id" name="category_id" class="form-select">
+						<option value="">All Categories</option>
+						@foreach($categories as $category)
+							<option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>
+								{{ $category->name }}
+							</option>
+						@endforeach
+					</select>
+				</div>
+				<div class="col-12 col-md-3">
+					<label class="form-label font-weight-bold" for="status">Status</label>
+					<select id="status" name="status" class="form-select">
+						<option value="">All Status</option>
+						<option value="1" {{ request('status') === '1' ? 'selected' : '' }}>Active</option>
+						<option value="0" {{ request('status') === '0' ? 'selected' : '' }}>Deactive</option>
+					</select>
+				</div>
+				<div class="col-12 col-md-2 d-flex gap-2">
+					<button type="submit" class="btn btn-primary flex-grow-1">Filter</button>
+					<a href="{{ route('admin-products') }}" class="btn btn-outline-secondary">Reset</a>
+				</div>
+			</form>
 			<div class="table-responsive">
 				<table id="" class="table table-striped">
 					<thead>
 						<tr>
 							<th>Title</th>
 							<th>Slug</th>
+							<th>Category</th>
 							<th>Sku</th>
 							<th>Mrp</th>
 							<th>Status</th>
@@ -69,6 +94,7 @@
 						<tr>
 							<td>{{ $value->title }}</td>												
 							<td>{{ $value->slug }}</td>									
+							<td>{{ $value->item->category->name ?? 'N/A' }}</td>									
 							<td>{{ $value->sku }}</td>									
 							<td>{{ $value->mrp }}</td>									
 							<td>{{ ($value->status == "1")?'Active':'Deactive' }}</td>									

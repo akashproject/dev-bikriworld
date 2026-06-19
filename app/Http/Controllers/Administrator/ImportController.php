@@ -104,6 +104,17 @@ class ImportController extends Controller
             $file = fopen($csv, "r");
             while(($row = fgetcsv($file, 10000, ",")) !== FALSE) {
                 $item = Item::select('id')->where('slug',strtolower(str_replace(' ', '-', $row[4])))->first();
+                if($item == null) { 
+                    echo "*".strtolower(str_replace(' ', '-', $row[4]))."*";
+                    exit; 
+                }
+                $device = Device::select("id")->where("item_id", $item->id)->first();
+                if($device){
+                    echo "<br> Device already exists!-" . $device->id;
+                    continue;
+                }
+                
+                // exit;
                 // Create Device
                 $deviceData = [
                     'item_id' => $item->id,
@@ -111,44 +122,59 @@ class ImportController extends Controller
                     'slug'=> $row[5],
                     'excerpt' => '<p>'.$row[4].'</p>',
                     'description' => '<p>'.$row[4].'</p>',
-                    'max_price' => $row[9],
+                    'max_price' => ($row[9] != "NULL")?$row[9]:500,
                     'meta_title' => "Sell Old ".$row[4],
                     'meta_description' => "Sell Old ".$row[4],            
                 ];
+                echo "<pre>";
+                print_r($row);
+                print_r($deviceData);
+
                 if(!$device = Device::create($deviceData)){
                     echo "<br> Device not created!-" . $row[0];
                     exit;
                 }
+                /*
                 if($row['7'] != "NULL"){
                     foreach (json_decode($row[7],true) as $key => $value) {
                         if(count(array_filter($value)) > 0) {
-                            $variationData = [
-                                'attribute_id' => 8,
-                                'name' => $value['ram'].' / '.$value['storage']
-                            ];
-                            $variation = Variation::select('id')->where('name',$variationData['name'])->first();
-                            if (!$variation) {
-                                if(!Variation::create($variationData)){
-                                    echo "<br> Variation not created!-" . $key;
+                            $attributes = [];
+                            if(!empty($value['ram'])){
+                                //$attributes['Ram'] = $value['ram'];
+                                $variationData = [
+                                    'attribute_id' => 4,
+                                    'name' => $value['ram']
+                                ];
+                                // $variation = Variation::select('id')->where('name',$variationData['name'])->first();
+                                // if (!$variation) {
+                                //     if(!Variation::create($variationData)){
+                                //         echo "<br> Variation not created!-" . $key;
+                                //     }
+                                // }
+                            }
+                            if(!empty($value['storage'])){
+                                $attributes['Capacity'] = $value['storage'];
+                                $variationData = [
+                                    'attribute_id' => 10,
+                                    'name' => $value['storage']
+                                ];
+                                $variation = Variation::select('id')->where('name',$variationData['name'])->first();
+                                if (!$variation) {
+                                    if(!Variation::create($variationData)){
+                                        echo "<br> Variation not created!-" . $key;
+                                    }
                                 }
                             }
-                            $attributes = [
-                                'Specification' => $variationData['name']
-                            ];
-
                             $configuration = new Configuration();
                             $configuration->device_id = $device->id;
                             $configuration->attributes = $attributes;
-                            $configuration->price = $value['price'];
+                            $configuration->price = (!empty($value['price']))?$value['price']:$row[9];
                             $configuration->status = '1';
                             $configuration->save();
-                            
                         }
                     }
-                }
-                
+                } */
             }
-            exit;
             fclose($file);
             return response()->json([
                 'status'  => 'success',

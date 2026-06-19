@@ -222,14 +222,14 @@
 									</div>
 								</div>
 								<div class="table-responsive text-nowrap mb-4">
-									<table class="table table-striped table-bordered align-middle">
+									<table id="variants-table" class="table table-striped table-bordered align-middle">
 										<thead>
 											<tr>
-												<th>SKU</th>
-												<th>Attributes</th>
-												<th>Offer Price</th>
-												<th>Sale Price</th>
-												<th>Stock</th>
+												<th class="sortable" data-sort="sku" style="cursor: pointer;">SKU <i class="bx bx-sort text-muted ms-1"></i></th>
+												<th class="sortable" data-sort="attributes" style="cursor: pointer;">Attributes <i class="bx bx-sort text-muted ms-1"></i></th>
+												<th class="sortable" data-sort="price" style="cursor: pointer;">Offer Price <i class="bx bx-sort text-muted ms-1"></i></th>
+												<th class="sortable" data-sort="sale_price" style="cursor: pointer;">Sale Price <i class="bx bx-sort text-muted ms-1"></i></th>
+												<th class="sortable" data-sort="stock" style="cursor: pointer;">Stock <i class="bx bx-sort text-muted ms-1"></i></th>
 												<th>Image</th>
 												<th>Video</th>
 												<th style="width: 100px;">Actions</th>
@@ -408,4 +408,80 @@
 			</div>
 		</div>
 	</div>
+
+	@section('style')
+	<style>
+		th.sortable {
+			user-select: none;
+			transition: background-color 0.15s ease-in-out;
+		}
+		th.sortable:hover {
+			background-color: rgba(67, 89, 113, 0.05) !important;
+		}
+	</style>
+	@endsection
+
+	@section('script')
+	<script>
+		jQuery(document).ready(function() {
+			let currentSortCol = null;
+			let currentSortOrder = 'asc'; // 'asc' or 'desc'
+
+			jQuery('#variants-table th.sortable').click(function() {
+				const table = jQuery(this).closest('table');
+				const tbody = table.find('tbody');
+				const rows = tbody.find('tr').get();
+				const colType = jQuery(this).data('sort');
+				
+				// Toggle sort order
+				if (currentSortCol === colType) {
+					currentSortOrder = currentSortOrder === 'asc' ? 'desc' : 'asc';
+				} else {
+					currentSortCol = colType;
+					currentSortOrder = 'asc';
+				}
+
+				// Update indicators
+				table.find('thead th i').removeClass('bx-sort-up bx-sort-down').addClass('bx-sort text-muted');
+				const icon = jQuery(this).find('i');
+				icon.removeClass('bx-sort text-muted');
+				if (currentSortOrder === 'asc') {
+					icon.addClass('bx-sort-up text-primary');
+				} else {
+					icon.addClass('bx-sort-down text-primary');
+				}
+
+				rows.sort(function(a, b) {
+					let valA, valB;
+
+					if (colType === 'sku') {
+						valA = jQuery(a).find('td:eq(0) code').text().trim().toLowerCase();
+						valB = jQuery(b).find('td:eq(0) code').text().trim().toLowerCase();
+					} else if (colType === 'attributes') {
+						valA = jQuery(a).find('td:eq(1)').text().trim().toLowerCase();
+						valB = jQuery(b).find('td:eq(1)').text().trim().toLowerCase();
+					} else if (colType === 'price') {
+						valA = parseFloat(jQuery(a).find('td:eq(2) input').val()) || 0;
+						valB = parseFloat(jQuery(b).find('td:eq(2) input').val()) || 0;
+					} else if (colType === 'sale_price') {
+						valA = parseFloat(jQuery(a).find('td:eq(3) input').val()) || 0;
+						valB = parseFloat(jQuery(b).find('td:eq(3) input').val()) || 0;
+					} else if (colType === 'stock') {
+						valA = parseInt(jQuery(a).find('td:eq(4) input').val()) || 0;
+						valB = parseInt(jQuery(b).find('td:eq(4) input').val()) || 0;
+					}
+
+					if (valA < valB) return currentSortOrder === 'asc' ? -1 : 1;
+					if (valA > valB) return currentSortOrder === 'asc' ? 1 : -1;
+					return 0;
+				});
+
+				// Re-append sorted rows to tbody
+				jQuery.each(rows, function(index, row) {
+					tbody.append(row);
+				});
+			});
+		});
+	</script>
+	@endsection
 </x-admin-layout>

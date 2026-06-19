@@ -29,14 +29,56 @@
 				</div>
 			</div>
 		<div class="card-body">
-			<div class="d-flex justify-content-md-end align-items-center gap-3 flex-wrap mb-3" >
-				<div class="position-relative">
-					<div class="input-group input-group-merge">
-						<span class="input-group-text" id="basic-addon-search31"><i class="bx bx-search"></i></span>
-						<input type="text" class="form-control" placeholder="Search..." aria-label="Search...">
+			<form method="GET" action="{{ route('admin-items') }}" class="mb-4">
+				<div class="row g-3 align-items-end">
+					<div class="col-md-3">
+						<label for="search" class="form-label">Search</label>
+						<div class="input-group input-group-merge">
+							<span class="input-group-text" id="basic-addon-search31"><i class="bx bx-search"></i></span>
+							<input type="text" name="search" id="search" class="form-control" placeholder="Search Name or Slug..." value="{{ request('search') }}">
+						</div>
+					</div>
+					<div class="col-md-2">
+						<label for="category_id" class="form-label">Category</label>
+						<select name="category_id" id="category_id" class="form-select">
+							<option value="">All Categories</option>
+							@foreach($categories as $category)
+								<option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
+							@endforeach
+						</select>
+					</div>
+					<div class="col-md-2">
+						<label for="brand_id" class="form-label">Brand</label>
+						<select name="brand_id" id="brand_id" class="form-select">
+							<option value="">All Brands</option>
+							@foreach($brands as $brand)
+								<option value="{{ $brand->id }}" {{ request('brand_id') == $brand->id ? 'selected' : '' }}>{{ $brand->name }}</option>
+							@endforeach
+						</select>
+					</div>
+					<div class="col-md-2">
+						<label for="series_id" class="form-label">Series</label>
+						<select name="series_id" id="series_id" class="form-select">
+							<option value="">All Series</option>
+							@foreach($series as $s)
+								<option value="{{ $s->id }}" {{ request('series_id') == $s->id ? 'selected' : '' }}>{{ $s->name }}</option>
+							@endforeach
+						</select>
+					</div>
+					<div class="col-md-1">
+						<label for="status" class="form-label">Status</label>
+						<select name="status" id="status" class="form-select">
+							<option value="">All</option>
+							<option value="1" {{ request('status') === '1' ? 'selected' : '' }}>Active</option>
+							<option value="0" {{ request('status') === '0' ? 'selected' : '' }}>Deactive</option>
+						</select>
+					</div>
+					<div class="col-md-2 d-flex gap-2">
+						<button type="submit" class="btn btn-primary w-100">Filter</button>
+						<a href="{{ route('admin-items') }}" class="btn btn-outline-secondary w-100">Reset</a>
 					</div>
 				</div>
-			</div>
+			</form>
 			<div class="table-responsive">
 				<table id="" class="table table-striped">
 					<thead>

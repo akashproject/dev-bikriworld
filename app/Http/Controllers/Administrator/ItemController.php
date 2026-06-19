@@ -11,11 +11,42 @@ use App\Models\Item;
 
 class ItemController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         try {
-            $items = Item::with('brand', 'category', 'series')->paginate(50);
-            return view('administrator.items.index', compact('items'));
+            $query = Item::with('brand', 'category', 'series');
+
+            if ($request->filled('search')) {
+                $search = $request->input('search');
+                $query->where(function($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                      ->orWhere('slug', 'like', "%{$search}%");
+                });
+            }
+
+            if ($request->filled('category_id')) {
+                $query->where('category_id', $request->input('category_id'));
+            }
+
+            if ($request->filled('brand_id')) {
+                $query->where('brand_id', $request->input('brand_id'));
+            }
+
+            if ($request->filled('series_id')) {
+                $query->where('series_id', $request->input('series_id'));
+            }
+
+            if ($request->filled('status')) {
+                $query->where('status', $request->input('status'));
+            }
+
+            $items = $query->paginate(50)->withQueryString();
+
+            $categories = Category::orderBy('name', 'asc')->get();
+            $brands = Brand::orderBy('name', 'asc')->get();
+            $series = Series::orderBy('name', 'asc')->get();
+
+            return view('administrator.items.index', compact('items', 'categories', 'brands', 'series'));
         } catch(\Illuminate\Database\QueryException $e){
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
@@ -75,7 +106,6 @@ class ItemController extends Controller
                 'uuid'   => 'required|exists:items,uuid',
                 'category_id' => 'required|exists:categories,id',
                 'brand_id' => 'required|exists:brands,id',
-                'series_id' => 'required|exists:series,id',
             ]);
             $item = Item::where('uuid', $data['uuid'])->first();
             if(!$item->update($data)){

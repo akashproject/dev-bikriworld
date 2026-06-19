@@ -221,12 +221,12 @@
 									</div>
 								</div>
 								<div class="table-responsive text-nowrap mb-4">
-									<table class="table table-striped table-bordered align-middle">
+									<table id="configurations-table" class="table table-striped table-bordered align-middle">
 										<thead>
 											<tr>
-												<th style="width: 50px;">#</th>
-												<th>Attributes</th>
-												<th>Price</th>
+												<th class="sortable" data-sort="index" style="width: 50px; cursor: pointer;"># <i class="bx bx-sort text-muted ms-1"></i></th>
+												<th class="sortable" data-sort="attributes" style="cursor: pointer;">Attributes <i class="bx bx-sort text-muted ms-1"></i></th>
+												<th class="sortable" data-sort="price" style="cursor: pointer;">Price <i class="bx bx-sort text-muted ms-1"></i></th>
 												<th style="width: 100px;">Actions</th>
 											</tr>
 										</thead>
@@ -341,16 +341,85 @@
 						<input type="hidden" name="device_id" value="{{ $device->id }}">
 					</form>
 
-					<script>
-					const deleteConfiguration = (uuid) => {
-						if (confirm('Are you sure you want to delete this configuration?')) {
-							document.getElementById('delete-configuration-uuid').value = uuid;
-							document.getElementById('delete-configuration-form').submit();
-						}
-					}
-					</script>
 				</div>
 			</div>
 		</div>
 	</div>
+
+	@section('style')
+	<style>
+		th.sortable {
+			user-select: none;
+			transition: background-color 0.15s ease-in-out;
+		}
+		th.sortable:hover {
+			background-color: rgba(67, 89, 113, 0.05) !important;
+		}
+	</style>
+	@endsection
+
+	@section('script')
+	<script>
+		const deleteConfiguration = (uuid) => {
+			if (confirm('Are you sure you want to delete this configuration?')) {
+				document.getElementById('delete-configuration-uuid').value = uuid;
+				document.getElementById('delete-configuration-form').submit();
+			}
+		}
+
+		jQuery(document).ready(function() {
+			let currentSortCol = null;
+			let currentSortOrder = 'asc'; // 'asc' or 'desc'
+
+			jQuery('#configurations-table th.sortable').click(function() {
+				const table = jQuery(this).closest('table');
+				const tbody = table.find('tbody');
+				const rows = tbody.find('tr').get();
+				const colType = jQuery(this).data('sort');
+				
+				// Toggle sort order
+				if (currentSortCol === colType) {
+					currentSortOrder = currentSortOrder === 'asc' ? 'desc' : 'asc';
+				} else {
+					currentSortCol = colType;
+					currentSortOrder = 'asc';
+				}
+
+				// Update indicators
+				table.find('thead th i').removeClass('bx-sort-up bx-sort-down').addClass('bx-sort text-muted');
+				const icon = jQuery(this).find('i');
+				icon.removeClass('bx-sort text-muted');
+				if (currentSortOrder === 'asc') {
+					icon.addClass('bx-sort-up text-primary');
+				} else {
+					icon.addClass('bx-sort-down text-primary');
+				}
+
+				rows.sort(function(a, b) {
+					let valA, valB;
+
+					if (colType === 'index') {
+						valA = parseInt(jQuery(a).find('td:eq(0) code').text().trim()) || 0;
+						valB = parseInt(jQuery(b).find('td:eq(0) code').text().trim()) || 0;
+					} else if (colType === 'attributes') {
+						valA = jQuery(a).find('td:eq(1)').text().trim().toLowerCase();
+						valB = jQuery(b).find('td:eq(1)').text().trim().toLowerCase();
+					} else if (colType === 'price') {
+						valA = parseFloat(jQuery(a).find('td:eq(2) input').val()) || 0;
+						valB = parseFloat(jQuery(b).find('td:eq(2) input').val()) || 0;
+					}
+
+					if (valA < valB) return currentSortOrder === 'asc' ? -1 : 1;
+					if (valA > valB) return currentSortOrder === 'asc' ? 1 : -1;
+					return 0;
+				});
+
+				// Re-append sorted rows to tbody
+				jQuery.each(rows, function(index, row) {
+					tbody.append(row);
+				});
+			});
+		});
+	</script>
+	@endsection
 </x-admin-layout>

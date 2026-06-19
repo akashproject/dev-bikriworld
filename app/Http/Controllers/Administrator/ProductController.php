@@ -14,11 +14,38 @@ use App\Models\Variant;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         try {
-            $products = Product::with('item')->paginate(50);
-            return view('administrator.products.index', compact('products'));
+            $query = Product::with('item.category');
+
+            if ($request->filled('search')) {
+                $search = $request->input('search');
+                $query->where(function ($q) use ($search) {
+                    $q->where('title', 'like', "%{$search}%")
+                      ->orWhere('slug', 'like', "%{$search}%")
+                      ->orWhere('sku', 'like', "%{$search}%")
+                      ->orWhereHas('item', function ($iq) use ($search) {
+                          $iq->where('name', 'like', "%{$search}%");
+                      });
+                });
+            }
+
+            if ($request->filled('category_id')) {
+                $categoryId = $request->input('category_id');
+                $query->whereHas('item', function ($iq) use ($categoryId) {
+                    $iq->where('category_id', $categoryId);
+                });
+            }
+
+            if ($request->filled('status')) {
+                $query->where('status', $request->input('status'));
+            }
+
+            $products = $query->paginate(50)->withQueryString();
+            $categories = Category::orderBy('name', 'asc')->get();
+
+            return view('administrator.products.index', compact('products', 'categories'));
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
