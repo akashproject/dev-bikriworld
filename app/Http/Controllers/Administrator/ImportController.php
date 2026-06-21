@@ -126,54 +126,84 @@ class ImportController extends Controller
                     'meta_title' => "Sell Old ".$row[4],
                     'meta_description' => "Sell Old ".$row[4],            
                 ];
-                echo "<pre>";
-                print_r($row);
-                print_r($deviceData);
-
                 if(!$device = Device::create($deviceData)){
                     echo "<br> Device not created!-" . $row[0];
                     exit;
                 }
-                /*
+                
                 if($row['7'] != "NULL"){
                     foreach (json_decode($row[7],true) as $key => $value) {
+                            
                         if(count(array_filter($value)) > 0) {
                             $attributes = [];
                             if(!empty($value['ram'])){
-                                //$attributes['Ram'] = $value['ram'];
-                                $variationData = [
+                                $ramProceceer = explode(" | ", $value['ram']);
+                                $processor = $ramProceceer[0];
+                                $processor = preg_replace(
+                                    '/\b(i[3579])\s*GEN\b/i',
+                                    'Intel Core $1',
+                                    $processor
+                                );
+                                $variation = Variation::select('id')->where('name',$processor)->first();
+                                if (!$variation) {
+                                   echo "processor v -".$processor;
+                                   $processorData = [
+                                        'attribute_id' => 3,
+                                        'name' => $processor
+                                    ];
+                                    // if(!Variation::create($ramData)){
+                                    //     echo "<br> Variation not created!-" . $key;
+                                    // }
+                                }
+                                $attributes['Processer'] = $processor;
+                                
+                                $ram = $ramProceceer[1];
+                                $attributes['Ram'] = $ram;
+                                $ramData = [
                                     'attribute_id' => 4,
-                                    'name' => $value['ram']
+                                    'name' => $ram
                                 ];
-                                // $variation = Variation::select('id')->where('name',$variationData['name'])->first();
-                                // if (!$variation) {
-                                //     if(!Variation::create($variationData)){
+                                $variation = Variation::select('id')->where('name',$ram)->first();
+                                if (!$variation) {
+                                   echo "ram v -".$ram;
+                                    // if(!Variation::create($ramData)){
+                                    //     echo "<br> Variation not created!-" . $key;
+                                    // }
+                                }
+                                $processorData = [
+                                    'attribute_id' => 3,
+                                    'name' => $processor
+                                ];
+                                //print_r($processorData);
+                                //print_r($ramData);
+                            }
+                            
+                            if(!empty($value['storage'])){
+                                $attributes['Storage'] = $value['storage'];
+                                // $storageData = [
+                                //     'attribute_id' => 10,
+                                //     'name' => $value['storage']
+                                // ];
+                                //$variation = Variation::select('id')->where('name',$storageData['name'])->first();
+                                //if (!$variation) {
+                                 //   echo "storage v -".$value['storage'];
+                                //     if(!Variation::create($storageData)){
                                 //         echo "<br> Variation not created!-" . $key;
                                 //     }
-                                // }
+                                //}
                             }
-                            if(!empty($value['storage'])){
-                                $attributes['Capacity'] = $value['storage'];
-                                $variationData = [
-                                    'attribute_id' => 10,
-                                    'name' => $value['storage']
-                                ];
-                                $variation = Variation::select('id')->where('name',$variationData['name'])->first();
-                                if (!$variation) {
-                                    if(!Variation::create($variationData)){
-                                        echo "<br> Variation not created!-" . $key;
-                                    }
-                                }
-                            }
+                            // print_r($attributes);
+                            // echo $value['price'];
                             $configuration = new Configuration();
                             $configuration->device_id = $device->id;
                             $configuration->attributes = $attributes;
                             $configuration->price = (!empty($value['price']))?$value['price']:$row[9];
                             $configuration->status = '1';
                             $configuration->save();
+                            //dd($value);
                         }
                     }
-                } */
+                }
             }
             fclose($file);
             return response()->json([
