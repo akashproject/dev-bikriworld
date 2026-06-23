@@ -100,6 +100,29 @@
          </ul>
       </li>
       <li class="menu-item">
+         <a href="javascript:void(0)" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-help-circle"></i>
+            <div data-i18n="QuestionManager">Question Manager</div>
+         </a>
+         <ul class="menu-sub">
+            <li class="menu-item">
+               <a href="{{ route('admin-question-sets') }}" class="menu-link">
+                  <div data-i18n="QuestionSets">Question Sets</div>
+               </a>
+            </li>
+            <li class="menu-item">
+               <a href="{{ route('admin-questions') }}" class="menu-link">
+                  <div data-i18n="Questions">Questions</div>
+               </a>
+            </li>
+            <li class="menu-item">
+               <a href="{{ route('admin-answers') }}" class="menu-link">
+                  <div data-i18n="Answers">Answers</div>
+               </a>
+            </li>
+         </ul>
+      </li>
+      <li class="menu-item">
          <a href="{{ route('admin-media') }}" class="menu-link">
             <i class="menu-icon tf-icons bx bx-image"></i>
             <div data-i18n="Settings">Media Library</div>

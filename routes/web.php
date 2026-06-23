@@ -160,6 +160,39 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::delete('/delete-lead', [App\Http\Controllers\Administrator\LeadController::class, 'delete'])->name('admin-delete-lead');
         Route::put('/restore-lead', [App\Http\Controllers\Administrator\LeadController::class, 'restore'])->name('admin-restore-lead');
         Route::put('/restore-all-leads', [App\Http\Controllers\Administrator\LeadController::class, 'restoreAll'])->name('admin-restore-all-leads');
+
+        //Question Sets
+        Route::get('/question-sets', [App\Http\Controllers\Administrator\QuestionSetController::class, 'index'])->name('admin-question-sets');
+        Route::get('/trash-question-sets', [App\Http\Controllers\Administrator\QuestionSetController::class, 'trash'])->name('admin-trash-question-sets');
+        Route::get('/add-question-set', [App\Http\Controllers\Administrator\QuestionSetController::class, 'add'])->name('admin-add-question-set');
+        Route::get('/question-set/{uuid}', [App\Http\Controllers\Administrator\QuestionSetController::class, 'show'])->name('admin-view-question-set');
+        Route::post('/create-question-set', [App\Http\Controllers\Administrator\QuestionSetController::class, 'create'])->name('admin-create-question-set');
+        Route::put('/update-question-set', [App\Http\Controllers\Administrator\QuestionSetController::class, 'update'])->name('admin-update-question-set');
+        Route::delete('/delete-question-set', [App\Http\Controllers\Administrator\QuestionSetController::class, 'delete'])->name('admin-delete-question-set');
+        Route::put('/restore-question-set', [App\Http\Controllers\Administrator\QuestionSetController::class, 'restore'])->name('admin-restore-question-set');
+        Route::put('/restore-all-question-sets', [App\Http\Controllers\Administrator\QuestionSetController::class, 'restoreAll'])->name('admin-restore-all-question-sets');
+
+        //Questions
+        Route::get('/questions', [App\Http\Controllers\Administrator\QuestionController::class, 'index'])->name('admin-questions');
+        Route::get('/trash-questions', [App\Http\Controllers\Administrator\QuestionController::class, 'trash'])->name('admin-trash-questions');
+        Route::get('/add-question', [App\Http\Controllers\Administrator\QuestionController::class, 'add'])->name('admin-add-question');
+        Route::get('/question/{uuid}', [App\Http\Controllers\Administrator\QuestionController::class, 'show'])->name('admin-view-question');
+        Route::post('/create-question', [App\Http\Controllers\Administrator\QuestionController::class, 'create'])->name('admin-create-question');
+        Route::put('/update-question', [App\Http\Controllers\Administrator\QuestionController::class, 'update'])->name('admin-update-question');
+        Route::delete('/delete-question', [App\Http\Controllers\Administrator\QuestionController::class, 'delete'])->name('admin-delete-question');
+        Route::put('/restore-question', [App\Http\Controllers\Administrator\QuestionController::class, 'restore'])->name('admin-restore-question');
+        Route::put('/restore-all-questions', [App\Http\Controllers\Administrator\QuestionController::class, 'restoreAll'])->name('admin-restore-all-questions');
+
+        //Answers
+        Route::get('/answers', [App\Http\Controllers\Administrator\AnswerController::class, 'index'])->name('admin-answers');
+        Route::get('/trash-answers', [App\Http\Controllers\Administrator\AnswerController::class, 'trash'])->name('admin-trash-answers');
+        Route::get('/add-answer', [App\Http\Controllers\Administrator\AnswerController::class, 'add'])->name('admin-add-answer');
+        Route::get('/answer/{uuid}', [App\Http\Controllers\Administrator\AnswerController::class, 'show'])->name('admin-view-answer');
+        Route::post('/create-answer', [App\Http\Controllers\Administrator\AnswerController::class, 'create'])->name('admin-create-answer');
+        Route::put('/update-answer', [App\Http\Controllers\Administrator\AnswerController::class, 'update'])->name('admin-update-answer');
+        Route::delete('/delete-answer', [App\Http\Controllers\Administrator\AnswerController::class, 'delete'])->name('admin-delete-answer');
+        Route::put('/restore-answer', [App\Http\Controllers\Administrator\AnswerController::class, 'restore'])->name('admin-restore-answer');
+        Route::put('/restore-all-answers', [App\Http\Controllers\Administrator\AnswerController::class, 'restoreAll'])->name('admin-restore-all-answers');
     });
 });
 
