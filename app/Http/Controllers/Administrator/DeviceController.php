@@ -67,7 +67,7 @@ class DeviceController extends Controller
         try {
             $device = Device::with(['item', 'configurations'])->where('uuid', $uuid)->first();
             $items = Item::select('id', 'name')->orderBy('name', 'asc')->get();
-            $attributes = Attribute::with('variations')->get();
+            $attributes = Attribute::with('variations')->paginate(20);
             return view('administrator.devices.show', compact('device', 'items', 'attributes'));
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);

@@ -70,7 +70,6 @@ class ImportController extends Controller
             $csv = $request->file('file');
             $file = fopen($csv, "r");
             while(($row = fgetcsv($file, 10000, ",")) !== FALSE) {
-                
                 $attribute_id = Attribute::where('name', $row[2])->first()->id;
                 $variationData['attribute_id'] = $attribute_id;
                 $variationData['name'] = ucwords(strtolower($row[3]));
@@ -114,7 +113,6 @@ class ImportController extends Controller
                     continue;
                 }
                 
-                // exit;
                 // Create Device
                 $deviceData = [
                     'item_id' => $item->id,
@@ -133,7 +131,6 @@ class ImportController extends Controller
                 
                 if($row['7'] != "NULL"){
                     foreach (json_decode($row[7],true) as $key => $value) {
-                            
                         if(count(array_filter($value)) > 0) {
                             $attributes = [];
                             if(!empty($value['ram'])){
