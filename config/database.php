@@ -63,8 +63,12 @@ return [
                 (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
             'dump' => [
-                'dump_binary_path' => 'C:\\xampp\\mysql\\bin',
-            ],
+                //'dump_binary_path' => 'C:\\xampp\\mysql\\bin',
+                'exclude_tables' => [
+                    'configurations',
+                    'migrations'
+                ]
+            ]
         ],
 
         'mariadb' => [
