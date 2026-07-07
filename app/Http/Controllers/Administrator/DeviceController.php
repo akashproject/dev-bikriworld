@@ -12,6 +12,10 @@ use App\Models\Attribute;
 use App\Models\Variation;
 use App\Models\DeviceVariant;
 use App\Models\Configuration;
+use App\Models\QuestionSet;
+use App\Models\Question;
+use App\Models\Condition;
+use App\Models\Answer;
 
 class DeviceController extends Controller
 {
@@ -67,8 +71,9 @@ class DeviceController extends Controller
         try {
             $device = Device::with(['item', 'configurations'])->where('uuid', $uuid)->first();
             $items = Item::select('id', 'name')->orderBy('name', 'asc')->get();
-            $attributes = Attribute::with('variations')->paginate(2);
-            return view('administrator.devices.show', compact('device', 'items', 'attributes'));
+            $attributes = Attribute::with('variations')->get();
+            $questionSets = QuestionSet::with('questions')->get();
+            return view('administrator.devices.show', compact('device', 'items', 'attributes', 'questionSets'));
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
@@ -320,6 +325,121 @@ class DeviceController extends Controller
         }
     }
 
+    public function assignDeviceQuestions(Request $request){
+        try {
+            $validatedData = $request->validate([
+                'device_id' => 'required|exists:devices,id',
+                'question_set_id' => 'required|exists:question_sets,id',
+                'conditions' => 'nullable|array',
+                'conditions.*.operator' => 'nullable|string|in:sum,subtract,substract,multiply,divide,division',
+                'conditions.*.price' => 'nullable|numeric|min:0',
+            ]);
+
+            $device = Device::where('id', $validatedData['device_id'])->first();
+            if (!$device) {
+                return redirect()->back()->withErrors(['error' => 'Device not found.']);
+            }
+
+            // Assign question set
+            $device->question_set_id = $validatedData['question_set_id'];
+            $device->save();
+
+            // Handle conditions saving/updating
+            $submittedAnswerIds = [];
+            if ($request->has('conditions')) {
+                foreach ($request->input('conditions') as $answerId => $condData) {
+                    // Only save if operator and price are provided
+                    if (!empty($condData['operator']) && isset($condData['price']) && $condData['price'] !== '') {
+                        Condition::updateOrCreate(
+                            [
+                                'device_id' => $device->id,
+                                'answer_id' => $answerId,
+                            ],
+                            [
+                                'operator' => $condData['operator'],
+                                'price' => $condData['price'],
+                            ]
+                        );
+                        $submittedAnswerIds[] = $answerId;
+                    }
+                }
+            }
+
+            // Get all answer IDs for the current question set
+            $currentSetAnswerIds = Answer::whereHas('question', function($q) use ($validatedData) {
+                $q->where('set_id', $validatedData['question_set_id']);
+            })->pluck('id')->toArray();
+
+            // Delete any conditions for this device that belong to the current set but were not submitted
+            Condition::where('device_id', $device->id)
+                ->whereIn('answer_id', $currentSetAnswerIds)
+                ->whereNotIn('answer_id', $submittedAnswerIds)
+                ->delete();
+
+            return redirect()->back()->with('message', 'Device questions and conditions assigned successfully.');
+        } catch (\Exception $e) {
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+    public function deleteAllDeviceConditions(Request $request)
+    {
+        try {
+            $request->validate([
+                'device_id' => 'required|exists:devices,id',
+                'question_set_id' => 'required|exists:question_sets,id',
+            ]);
+
+            // Get all answer IDs for the question set
+            $answerIds = Answer::whereHas('question', function($q) use ($request) {
+                $q->where('set_id', $request->question_set_id);
+            })->pluck('id')->toArray();
+
+            // Physically delete conditions for these answers
+            Condition::where('device_id', $request->device_id)
+                ->whereIn('answer_id', $answerIds)
+                ->delete();
+
+            return redirect()->back()->with('message', 'Conditions for the selected question set cleared successfully.');
+        } catch (\Exception $e) {
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+    }
+
+    public function getQuestionsBySetId(Request $request)
+    {
+        try {
+            $request->validate([
+                'question_set_id' => 'required|exists:question_sets,id',
+                'device_id' => 'required|exists:devices,id',
+            ]);
+
+            $questions = Question::with('answers')
+                ->where('set_id', $request->question_set_id)
+                ->get();
+
+            $conditions = Condition::where('device_id', $request->device_id)
+                ->get()
+                ->keyBy('answer_id');
+
+            // Attach existing conditions to each answer
+            foreach ($questions as $question) {
+                foreach ($question->answers as $answer) {
+                    $answer->existing_condition = $conditions->get($answer->id);
+                }
+            }
+
+            return response()->json([
+                'success' => true,
+                'questions' => $questions
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage()
+            ]);
+        }
+    }
     private function cartesianProduct($input)
     {
         $result = [[]];

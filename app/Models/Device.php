@@ -29,6 +29,7 @@ class Device extends Model
         'lead_type',
         'status',
         'enable_otp',
+        'question_set_id',
     ];
 
     public function uniqueIds(): array
@@ -44,5 +45,53 @@ class Device extends Model
     public function configurations()
     {
         return $this->hasMany(Configuration::class);
+    }
+
+    public function questionSet()
+    {
+        return $this->belongsTo(QuestionSet::class, 'question_set_id');
+    }
+
+    public function conditions()
+    {
+        return $this->hasMany(Condition::class);
+    }
+
+    /**
+     * Calculate the actual price of the device based on selected answers.
+     *
+     * @param array $answerIds
+     * @param float|null $basePrice Custom base price (defaults to device's max_price)
+     * @return float
+     */
+    public function calculatePrice(array $answerIds, $basePrice = null)
+    {
+        $price = $basePrice !== null ? $basePrice : $this->max_price;
+
+        $conditions = $this->conditions()->whereIn('answer_id', $answerIds)->get();
+
+        foreach ($conditions as $condition) {
+            $value = $condition->price;
+            switch ($condition->operator) {
+                case 'sum':
+                    $price += $value;
+                    break;
+                case 'subtract':
+                case 'substract':
+                    $price -= $value;
+                    break;
+                case 'multiply':
+                    $price *= $value;
+                    break;
+                case 'divide':
+                case 'division':
+                    if ($value != 0) {
+                        $price /= $value;
+                    }
+                    break;
+            }
+        }
+
+        return max(0, $price);
     }
 }

@@ -109,7 +109,9 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::delete('/delete-all-device-configurations', [App\Http\Controllers\Administrator\DeviceController::class, 'deleteAllDeviceConfigurations'])->name('admin-delete-all-device-configurations');
         Route::delete('/delete-device-configuration', [App\Http\Controllers\Administrator\DeviceController::class, 'deleteDeviceConfiguration'])->name('admin-delete-device-configuration');
         Route::put('/bulk-update-configurations', [App\Http\Controllers\Administrator\DeviceController::class, 'bulkUpdateConfigurations'])->name('admin-bulk-update-configurations');
-        
+        Route::post('/assign-device-questions', [App\Http\Controllers\Administrator\DeviceController::class, 'assignDeviceQuestions'])->name('admin-assign-device-questions'); 
+        Route::post('/get-questions-by-set-id', [App\Http\Controllers\Administrator\DeviceController::class, 'getQuestionsBySetId'])->name('admin-get-questions-by-set-id');
+        Route::delete('/delete-all-device-conditions', [App\Http\Controllers\Administrator\DeviceController::class, 'deleteAllDeviceConditions'])->name('admin-delete-all-device-conditions');
         //Pages
         Route::get('/pages', [App\Http\Controllers\Administrator\PageController::class, 'index'])->name('admin-pages');
         Route::get('/trash-pages', [App\Http\Controllers\Administrator\PageController::class, 'trash'])->name('admin-trash-pages');

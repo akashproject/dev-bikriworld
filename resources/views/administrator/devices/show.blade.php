@@ -30,6 +30,13 @@
 						<i class="tf-icons bx bx-user"></i> Variant Info
 					</button>
 				</li>
+				<li class="nav-item">
+					<button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+						data-bs-target="#navs-pills-question-set" aria-controls="navs-pills-question-set"
+						aria-selected="false">
+						<i class="tf-icons bx bx-user"></i> Question Set
+					</button>
+				</li>
 			</ul>
 			<div class="tab-content">
 				<div class="tab-pane fade show active" id="navs-pills-justified-home" role="tabpanel">
@@ -276,7 +283,6 @@
 							</div>
 							<div class="alert alert-info mx-4 mb-4">No configurations created yet for this device.</div>
 						@endif
-
 						<hr class="my-4">
 
 						<div class="card-body">
@@ -340,7 +346,87 @@
 						@method('DELETE')
 						<input type="hidden" name="device_id" value="{{ $device->id }}">
 					</form>
-
+				</div>
+				<div class="tab-pane fade" id="navs-pills-question-set" role="tabpanel">
+					<div class="row">
+						<div class="col-md-12">
+							<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-2 border-bottom">
+								<div>
+									<h5 class="mb-1 text-primary">Question Set & Price Calculation Rules</h5>
+									<small class="text-muted">Preserve multiple question set conditions and define operators/prices.</small>
+								</div>
+									<form action="{{ route('admin-delete-all-device-conditions') }}" method="POST" id="clear-conditions-form" onsubmit="return confirm('Are you sure you want to delete all saved conditions for the selected question set? This cannot be undone.');" class="d-inline">
+										@csrf
+										@method('DELETE')
+										<input type="hidden" name="device_id" value="{{ $device->id }}">
+										<input type="hidden" name="question_set_id" id="clear-question-set-id" value="{{ $device->question_set_id }}">
+										<button type="submit" class="btn btn-danger btn-sm" id="clear-conditions-btn" style="display: none;">
+											<i class="bx bx-trash icon-sm"></i>
+											<span>Clear Question Set Conditions</span>
+										</button>
+									</form>
+							</div>
+							<form class="form-horizontal" method="post" action="{{ route('admin-assign-device-questions') }}">
+								@csrf
+								<input type="hidden" name="device_id" value="{{ $device->id }}">
+								<div class="row">
+									<div class="col-md-7">
+										<div class="form-group row mb-2">
+											<x-label for="question_set_id" value="{{ __('Question Set') }}" />
+											<div class="col-sm-9">
+												<x-select name="question_set_id" id="question_set_id" class="select2 form-control custom-select"
+													style="width: 100%; height:36px;">
+													<option value="">Select Question Set</option>
+													@foreach($questionSets as $questionSet)
+														<option value="{{ $questionSet->id }}" {{ ($questionSet->id == $device->question_set_id) ? 'selected' : '' }}> {{ $questionSet->name }} </option>
+													@endforeach
+												</x-select>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-5">
+										<div class="form-group row mb-2">
+											<x-label for="state" value="{{ __('Status') }}" />
+											<div class="col-sm-9">
+												<x-select name="status" id="status" class="select2 form-control custom-select"
+													style="width: 100%; height:36px;">
+													<option value="">Select Status</option>
+													<option value="1" {{ ($device->status == '1') ? 'selected' : '' }}> Publish
+													</option>
+													<option value="0" {{ ($device->status == '0') ? 'selected' : '' }}> Private
+													</option>
+												</x-select>
+											</div>
+										</div>
+									</div>
+								</div>
+								<!-- Questions and Answers Table -->
+								<div class="mt-4" id="questions-table-container" style="display: none;">
+									<h5 class="mb-3 text-primary">Questions and Answers Settings</h5>
+									<div class="table-responsive text-nowrap">
+										<table class="table table-bordered table-striped align-middle" id="questions-answers-table">
+											<thead>
+												<tr>
+													<th>Question</th>
+													<th>Answer</th>
+													<th style="width: 250px;">Operator</th>
+													<th style="width: 200px;">Price</th>
+												</tr>
+											</thead>
+											<tbody>
+												<!-- Dynamic rows will be inserted here -->
+											</tbody>
+										</table>
+									</div>
+								</div>
+								<div class="pt-3">
+									<button type="submit" class="btn btn-primary">
+										<i class="bx bx-save me-1"></i> Save Questions & Conditions
+									</button>
+								</div>
+							</form>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -355,6 +441,38 @@
 		th.sortable:hover {
 			background-color: rgba(67, 89, 113, 0.05) !important;
 		}
+		#questions-table-container {
+			animation: fadeIn 0.4s ease-in-out;
+		}
+		@keyframes fadeIn {
+			from { opacity: 0; transform: translateY(10px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+		#questions-answers-table th {
+			background: linear-gradient(135deg, #696cff 0%, #435971 100%);
+			color: #fff;
+			font-weight: 600;
+			text-transform: uppercase;
+			font-size: 0.85rem;
+			letter-spacing: 0.5px;
+		}
+		#questions-answers-table tbody tr {
+			transition: background-color 0.2s ease;
+		}
+		#questions-answers-table tbody tr:hover {
+			background-color: rgba(105, 108, 255, 0.04) !important;
+		}
+		#questions-answers-table .form-select,
+		#questions-answers-table .form-control {
+			border-radius: 6px;
+			border: 1px solid #d9dee3;
+			transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+		}
+		#questions-answers-table .form-select:focus,
+		#questions-answers-table .form-control:focus {
+			border-color: #696cff;
+			box-shadow: 0 0 0.25rem rgba(105, 108, 255, 0.25);
+		}
 	</style>
 	@endsection
 
@@ -368,6 +486,95 @@
 		}
 
 		jQuery(document).ready(function() {
+			// Question set selection logic
+			const questionSetSelect = jQuery('#question_set_id');
+			const tableContainer = jQuery('#questions-table-container');
+			const tableBody = jQuery('#questions-answers-table tbody');
+			const deviceId = '{{ $device->id }}';
+
+			const loadQuestionsAndAnswers = (setId) => {
+				if (!setId) {
+					tableContainer.hide();
+					tableBody.empty();
+					jQuery('#clear-question-set-id').val('');
+					jQuery('#clear-conditions-btn').hide();
+					return;
+				}
+
+				jQuery('#clear-question-set-id').val(setId);
+				jQuery('#clear-conditions-btn').show();
+
+				jQuery.ajax({
+					url: '{{ route("admin-get-questions-by-set-id") }}',
+					type: 'POST',
+					data: {
+						_token: '{{ csrf_token() }}',
+						question_set_id: setId,
+						device_id: deviceId
+					},
+					success: function(response) {
+						if (response.success) {
+							tableBody.empty();
+							if (response.questions.length === 0) {
+								tableBody.append('<tr><td colspan="4" class="text-center">No questions found in this set.</td></tr>');
+								tableContainer.show();
+								return;
+							}
+
+							response.questions.forEach(function(question) {
+								const answersCount = question.answers.length;
+								if (answersCount === 0) {
+									return;
+								}
+
+								question.answers.forEach(function(answer, index) {
+									let row = '<tr>';
+									
+									if (index === 0) {
+										row += `<td rowspan="${answersCount}" class="align-middle fw-semibold">${question.name}</td>`;
+									}
+
+									row += `<td class="align-middle">${answer.name}</td>`;
+
+									const existingOp = answer.existing_condition ? answer.existing_condition.operator : '';
+									row += `<td>
+										<select name="conditions[${answer.id}][operator]" class="form-select form-select-sm">
+											<option value="">Select Operator</option>
+											<option value="+" ${existingOp === '+' ? 'selected' : ''}>Sum (+)</option>
+											<option value="-" ${existingOp === '-' || existingOp === '-' ? 'selected' : ''}>Subtract (-)</option>
+											<option value="*" ${existingOp === '*' ? 'selected' : ''}>Multiply (*)</option>
+											<option value="/" ${existingOp === '/' || existingOp === '/' ? 'selected' : ''}>Divide (/)</option>
+										</select>
+									</td>`;
+
+									const existingPrice = answer.existing_condition ? answer.existing_condition.price : '';
+									row += `<td>
+										<input type="number" name="conditions[${answer.id}][price]" class="form-control form-control-sm" value="${existingPrice}" placeholder="0.00" min="0" step="any">
+									</td>`;
+
+									row += '</tr>';
+									tableBody.append(row);
+								});
+							});
+							tableContainer.show();
+						} else {
+							alert('Failed to load questions: ' + response.message);
+						}
+					},
+					error: function(xhr) {
+						alert('An error occurred while loading questions.');
+					}
+				});
+			};
+
+			questionSetSelect.on('change', function() {
+				loadQuestionsAndAnswers(jQuery(this).val());
+			});
+
+			if (questionSetSelect.val()) {
+				loadQuestionsAndAnswers(questionSetSelect.val());
+			}
+
 			let currentSortCol = null;
 			let currentSortOrder = 'asc'; // 'asc' or 'desc'
 
