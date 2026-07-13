@@ -203,7 +203,7 @@
 				<div class="tab-pane fade" id="navs-pills-justified-profile" role="tabpanel">
 					<div class="card">
 						@if($device->configurations && $device->configurations->count() > 0)
-							<form method="POST" action="{{ route('admin-bulk-update-configurations') }}">
+							<form id="bulk-update-configurations-form" method="POST" action="{{ route('admin-bulk-update-configurations') }}">
 								@csrf
 								@method('PUT')
 								<div class="card-header d-flex flex-wrap justify-content-between gap-3">
@@ -237,44 +237,18 @@
 												<th style="width: 100px;">Actions</th>
 											</tr>
 										</thead>
-										<tbody>
-											@foreach($device->configurations as $configuration)
-												<tr>
-													<td>
-														<code>{{ $loop->iteration }}</code>
-														<input type="hidden" name="configurations[{{ $configuration->id }}][id]"
-															value="{{ $configuration->id }}">
-													</td>
-													<td>
-														@if(is_array($configuration->attributes))
-															@foreach($configuration->attributes as $key => $val)
-																<span class="badge bg-label-primary me-1">{{ $key }}: {{ $val }}</span>
-															@endforeach
-														@else
-															{{ $configuration->attributes }}
-														@endif
-													</td>
-													<td>
-														<input type="number" name="configurations[{{ $configuration->id }}][price]"
-															class="form-control form-control-sm" value="{{ $configuration->price }}"
-															min="0" required style="width: 150px;">
-													</td>
-													<td>
-														<div class="d-inline-block text-nowrap d-flex">
-															@can('delete')
-																<button type="button"
-																	class="btn btn-sm btn-icon text-danger border-0 p-0"
-																	onclick="deleteConfiguration('{{ $configuration->uuid }}')"
-																	title="Delete Configuration">
-																	<i class="bx bx-trash"></i>
-																</button>
-															@endcan
-														</div>
-													</td>
-												</tr>
-											@endforeach
+										<tbody id="configurations-table-body">
+											<!-- Will be populated dynamically by JS -->
 										</tbody>
 									</table>
+								</div>
+								<div class="d-flex justify-content-between align-items-center flex-wrap px-4 py-2 border-top">
+									<div id="pagination-info" class="text-muted small">Showing 0 to 0 of 0 entries</div>
+									<nav aria-label="Page navigation">
+										<ul id="pagination-links" class="pagination pagination-sm mb-0">
+											<!-- Pagination buttons will be dynamically generated here -->
+										</ul>
+									</nav>
 								</div>
 							</form>
 						@else
@@ -486,6 +460,188 @@
 		}
 
 		jQuery(document).ready(function() {
+			// Paginated configurations logic
+			const configurations = @json($device->configurations).map((config, index) => {
+				return {
+					...config,
+					originalIndex: index + 1
+				};
+			});
+			const canDelete = @can('delete') true @else false @endcan;
+
+			let currentPage = 1;
+			const itemsPerPage = 50;
+
+			const renderTable = (page) => {
+				const tbody = jQuery('#configurations-table-body');
+				tbody.empty();
+
+				const start = (page - 1) * itemsPerPage;
+				const end = start + itemsPerPage;
+				const pageItems = configurations.slice(start, end);
+
+				if (pageItems.length === 0) {
+					tbody.append('<tr><td colspan="4" class="text-center">No configurations found.</td></tr>');
+					return;
+				}
+
+				pageItems.forEach((config) => {
+					let attrHtml = '';
+					if (typeof config.attributes === 'object' && config.attributes !== null) {
+						for (const [key, val] of Object.entries(config.attributes)) {
+							attrHtml += `<span class="badge bg-label-primary me-1">${key}: ${val}</span>`;
+						}
+					} else {
+						attrHtml = config.attributes || '';
+					}
+
+					let deleteBtnHtml = '';
+					if (canDelete) {
+						deleteBtnHtml = `
+							<div class="d-inline-block text-nowrap d-flex">
+								<button type="button"
+									class="btn btn-sm btn-icon text-danger border-0 p-0"
+									onclick="deleteConfiguration('${config.uuid}')"
+									title="Delete Configuration">
+									<i class="bx bx-trash"></i>
+								</button>
+							</div>
+						`;
+					}
+
+					const row = `
+						<tr>
+							<td>
+								<code>${config.originalIndex}</code>
+							</td>
+							<td>
+								${attrHtml}
+							</td>
+							<td>
+								<input type="number" class="form-control form-control-sm config-price-input"
+									data-id="${config.id}" value="${config.price}"
+									min="0" required style="width: 150px;">
+							</td>
+							<td>
+								${deleteBtnHtml}
+							</td>
+						</tr>
+					`;
+					tbody.append(row);
+				});
+
+				renderPagination(configurations.length, page, itemsPerPage);
+			};
+
+			const renderPagination = (totalItems, currentPage, itemsPerPage) => {
+				const totalPages = Math.ceil(totalItems / itemsPerPage);
+				const container = jQuery('#pagination-links');
+				const infoContainer = jQuery('#pagination-info');
+				container.empty();
+
+				if (totalItems === 0) {
+					infoContainer.text('Showing 0 to 0 of 0 entries');
+					return;
+				}
+
+				const startEntry = (currentPage - 1) * itemsPerPage + 1;
+				const endEntry = Math.min(currentPage * itemsPerPage, totalItems);
+				infoContainer.text(`Showing ${startEntry} to ${endEntry} of ${totalItems} entries`);
+
+				if (totalPages <= 1) return;
+
+				// Previous Button
+				const prevClass = currentPage === 1 ? 'disabled' : '';
+				container.append(`
+					<li class="page-item ${prevClass}">
+						<button type="button" class="page-link" onclick="changePage(${currentPage - 1})" aria-label="Previous">
+							<span aria-hidden="true">&laquo;</span>
+						</button>
+					</li>
+				`);
+
+				// Page Numbers
+				const windowSize = 2;
+				let startPage = Math.max(1, currentPage - windowSize);
+				let endPage = Math.min(totalPages, currentPage + windowSize);
+
+				if (startPage > 1) {
+					container.append(`
+						<li class="page-item">
+							<button type="button" class="page-link" onclick="changePage(1)">1</button>
+						</li>
+					`);
+					if (startPage > 2) {
+						container.append(`<li class="page-item disabled"><span class="page-link">...</span></li>`);
+					}
+				}
+
+				for (let i = startPage; i <= endPage; i++) {
+					const activeClass = i === currentPage ? 'active' : '';
+					container.append(`
+						<li class="page-item ${activeClass}">
+							<button type="button" class="page-link" onclick="changePage(${i})">${i}</button>
+						</li>
+					`);
+				}
+
+				if (endPage < totalPages) {
+					if (endPage < totalPages - 1) {
+						container.append(`<li class="page-item disabled"><span class="page-link">...</span></li>`);
+					}
+					container.append(`
+						<li class="page-item">
+							<button type="button" class="page-link" onclick="changePage(${totalPages})">${totalPages}</button>
+						</li>
+					`);
+				}
+
+				// Next Button
+				const nextClass = currentPage === totalPages ? 'disabled' : '';
+				container.append(`
+					<li class="page-item ${nextClass}">
+						<button type="button" class="page-link" onclick="changePage(${currentPage + 1})" aria-label="Next">
+							<span aria-hidden="true">&raquo;</span>
+						</button>
+					</li>
+				`);
+			};
+
+			window.changePage = function(page) {
+				const totalPages = Math.ceil(configurations.length / itemsPerPage);
+				if (page < 1 || page > totalPages) return;
+				currentPage = page;
+				renderTable(currentPage);
+			};
+
+			// Handle input price change in memory array
+			jQuery('#configurations-table').on('change input', '.config-price-input', function() {
+				const id = jQuery(this).data('id');
+				const val = parseInt(jQuery(this).val()) || 0;
+				const config = configurations.find(c => c.id == id);
+				if (config) {
+					config.price = val;
+				}
+			});
+
+			// Intercept Form Submit to append all configuration fields
+			jQuery('#bulk-update-configurations-form').on('submit', function(e) {
+				const form = this;
+				// Remove any existing dynamic hidden inputs to avoid duplication
+				jQuery(form).find('.dynamic-config-input').remove();
+
+				// Append all configurations as hidden inputs
+				configurations.forEach(config => {
+					jQuery(form).append(`<input type="hidden" class="dynamic-config-input" name="configurations[${config.id}][id]" value="${config.id}">`);
+					jQuery(form).append(`<input type="hidden" class="dynamic-config-input" name="configurations[${config.id}][price]" value="${config.price}">`);
+				});
+			});
+
+			// Initial render
+			if (configurations.length > 0) {
+				renderTable(1);
+			}
+
 			// Question set selection logic
 			const questionSetSelect = jQuery('#question_set_id');
 			const tableContainer = jQuery('#questions-table-container');
@@ -580,8 +736,6 @@
 
 			jQuery('#configurations-table th.sortable').click(function() {
 				const table = jQuery(this).closest('table');
-				const tbody = table.find('tbody');
-				const rows = tbody.find('tr').get();
 				const colType = jQuery(this).data('sort');
 				
 				// Toggle sort order
@@ -602,18 +756,18 @@
 					icon.addClass('bx-sort-down text-primary');
 				}
 
-				rows.sort(function(a, b) {
+				configurations.sort(function(a, b) {
 					let valA, valB;
 
 					if (colType === 'index') {
-						valA = parseInt(jQuery(a).find('td:eq(0) code').text().trim()) || 0;
-						valB = parseInt(jQuery(b).find('td:eq(0) code').text().trim()) || 0;
+						valA = a.originalIndex;
+						valB = b.originalIndex;
 					} else if (colType === 'attributes') {
-						valA = jQuery(a).find('td:eq(1)').text().trim().toLowerCase();
-						valB = jQuery(b).find('td:eq(1)').text().trim().toLowerCase();
+						valA = typeof a.attributes === 'object' ? JSON.stringify(a.attributes).toLowerCase() : String(a.attributes).toLowerCase();
+						valB = typeof b.attributes === 'object' ? JSON.stringify(b.attributes).toLowerCase() : String(b.attributes).toLowerCase();
 					} else if (colType === 'price') {
-						valA = parseFloat(jQuery(a).find('td:eq(2) input').val()) || 0;
-						valB = parseFloat(jQuery(b).find('td:eq(2) input').val()) || 0;
+						valA = parseFloat(a.price) || 0;
+						valB = parseFloat(b.price) || 0;
 					}
 
 					if (valA < valB) return currentSortOrder === 'asc' ? -1 : 1;
@@ -621,10 +775,8 @@
 					return 0;
 				});
 
-				// Re-append sorted rows to tbody
-				jQuery.each(rows, function(index, row) {
-					tbody.append(row);
-				});
+				// Re-render current page
+				renderTable(currentPage);
 			});
 		});
 	</script>
