@@ -1,294 +1,1906 @@
-@extends('layouts.shop')
-
-@section('content')
-    <div x-data="{
-                            variants: {{ json_encode($product->variants) }},
-                            selected: {},
-                            quantity: 1,
-                            loading: false,
-
-                            init() {
-                                /* Initialize selected options with the first variant's attributes if available */
-                                if (this.variants.length > 0) {
-                                    this.selected = Object.assign({}, this.variants[0].attributes);
-                                }
-                            },
-
-                            get activeVariant() {
-                                if (!this.selected || Object.keys(this.selected).length === 0) return null;
-                                return this.variants.find(v => {
-                                    if (!v.attributes) return false;
-                                    for (let key in this.selected) {
-                                        if (v.attributes[key] !== this.selected[key]) return false;
-                                    }
-                                    for (let key in v.attributes) {
-                                        if (v.attributes[key] !== this.selected[key]) return false;
-                                    }
-                                    return true;
-                                }) || null;
-                            },
-
-                            selectOption(key, value) {
-                                this.selected[key] = value;
-                                // Reset quantity if it exceeds new variant's stock
-                                if (this.activeVariant && this.quantity > this.activeVariant.stock) {
-                                    this.quantity = Math.max(1, this.activeVariant.stock);
-                                }
-                            },
-
-                            incrementQty() {
-                                if (this.activeVariant && this.quantity < this.activeVariant.stock) {
-                                    this.quantity++;
-                                }
-                            },
-
-                            decrementQty() {
-                                if (this.quantity > 1) {
-                                    this.quantity--;
-                                }
-                            },
-
-                            addToCart() {
-                                if (!this.activeVariant || this.activeVariant.stock <= 0) return;
-                                this.loading = true;
-
-                                axios.post('{{ route('cart.add') }}', {
-                                    variant_id: this.activeVariant.id,
-                                    quantity: this.quantity
-                                })
-                                .then(response => {
-                                    if (response.data.success) {
-                                        /* Dispatch event to update navbar cart count */
-                                        window.dispatchEvent(new CustomEvent('cart-updated', { 
-                                            detail: { count: response.data.cart_count } 
-                                        }));
-                                        /* Dispatch toast event for notification */
-                                        window.dispatchEvent(new CustomEvent('toast', { 
-                                            detail: { message: response.data.message, type: 'success' } 
-                                        }));
-                                    } else {
-                                        window.dispatchEvent(new CustomEvent('toast', { 
-                                            detail: { message: response.data.message, type: 'error' } 
-                                        }));
-                                    }
-                                })
-                                .catch(error => {
-                                    let msg = 'Something went wrong. Please try again.';
-                                    if (error.response && error.response.data && error.response.data.message) {
-                                        msg = error.response.data.message;
-                                    }
-                                    window.dispatchEvent(new CustomEvent('toast', { 
-                                        detail: { message: msg, type: 'error' } 
-                                    }));
-                                })
-                                .finally(() => {
-                                    this.loading = false;
-                                });
-                            }
-                        }" class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 p-8 lg:p-12">
-
-            <!-- Left Column: Product Media/Image -->
-            <div class="flex flex-col gap-6">
-                <div
-                    class="relative aspect-square w-full rounded-2xl bg-gray-50 border border-gray-100 overflow-hidden flex items-center justify-center group">
-                    <!-- Main Video if active variant has video -->
-                    <template x-if="activeVariant?.video_url">
-                        <div class="w-full h-full">
-                            <video :src="activeVariant.video_url" controls class="w-full h-full object-cover"></video>
-                        </div>
-                    </template>
-                    <!-- Main Image if active variant has no video but has image -->
-                    <template x-if="!activeVariant?.video_url && activeVariant?.featured_image_url">
-                        <img :src="activeVariant.featured_image_url" alt="{{ $product->title }}"
-                            class="w-full h-full object-cover transition duration-300 group-hover:scale-105" />
-                    </template>
-                    <!-- Fallback to Product Featured Image if variant has no media -->
-                    <template x-if="!activeVariant?.video_url && !activeVariant?.featured_image_url && {{ $product->featured_image ? 'true' : 'false' }}">
-                        <img src="{{ $product->featured_image }}" alt="{{ $product->title }}"
-                            class="w-full h-full object-cover transition duration-300 group-hover:scale-105" />
-                    </template>
-                    <!-- Default fallback if absolutely no media is set -->
-                    <template x-if="!activeVariant?.video_url && !activeVariant?.featured_image_url && {{ $product->featured_image ? 'false' : 'true' }}">
-                        <div class="flex flex-col items-center justify-center text-gray-300">
-                            <svg class="w-20 h-20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            <span class="text-sm mt-2 font-medium">No image available</span>
-                        </div>
-                    </template>
-
-                    <!-- Stock Badges -->
-                    <span x-show="activeVariant?.stock > 0"
-                        class="absolute top-4 left-4 bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-full uppercase tracking-wider shadow"
-                        x-cloak>
-                        In Stock
-                    </span>
-                    <span x-show="activeVariant && activeVariant?.stock <= 0"
-                        class="absolute top-4 left-4 bg-rose-500 text-white text-xs font-semibold px-3 py-1.5 rounded-full uppercase tracking-wider shadow"
-                        x-cloak>
-                        Out of Stock
-                    </span>
+<x-guest-layout>
+  <div class="sidebar-left"><a class="btn btn-open" href="#"></a>
+    <ul class="menu-icons hidden">
+      <li><a href="javascript:void(0)"><img src="{{ url('assets/frontend/images/template/monitor.svg') }}"
+            alt="Ecom"></a>
+      </li>
+      <li><a href="javascript:void(0)"><img src="{{ url('assets/frontend/images/template/mobile.svg') }}"
+            alt="Ecom"></a>
+      </li>
+      <li><a href="#"><img src="{{ url('assets/frontend/images/template/game.svg') }}" alt="Ecom"></a></li>
+      <li><a href="#"><img src="{{ url('assets/frontend/images/template/clock.svg') }}" alt="Ecom"></a></li>
+      <li><a href="#"><img src="{{ url('assets/frontend/images/template/airpod.svg') }}" alt="Ecom"></a></li>
+      <li><a href="#"><img src="{{ url('assets/frontend/images/template/airpods.svg') }}" alt="Ecom"></a></li>
+      <li><a href="#"><img src="{{ url('assets/frontend/images/template/mouse.svg') }}" alt="Ecom"></a></li>
+      <li><a href="#"><img src="{{ url('assets/frontend/images/template/music-play.svg') }}" alt="Ecom"></a></li>
+      <li><a href="#"><img src="{{ url('assets/frontend/images/template/bluetooth.svg') }}" alt="Ecom"></a></li>
+      <li><a href="#"><img src="{{ url('assets/frontend/images/template/clound.svg') }}" alt="Ecom"></a></li>
+      <li><a href="#"><img src="{{ url('assets/frontend/images/template/electricity.svg') }}" alt="Ecom"></a></li>
+      <li><a href="#"><img src="{{ url('assets/frontend/images/template/cpu.svg') }}" alt="Ecom"></a></li>
+      <li><a href="#"><img src="{{ url('assets/frontend/images/template/devices.svg') }}" alt="Ecom"></a></li>
+      <li><a href="#"><img src="{{ url('assets/frontend/images/template/driver.svg') }}" alt="Ecom"></a></li>
+      <li><a href="#"><img src="{{ url('assets/frontend/images/template/lamp.svg') }}" alt="Ecom"></a></li>
+    </ul>
+    <ul class="menu-texts menu-close">
+      <li class="has-children"><a href="shop-grid-2.html"><span class="img-link"><img
+              src="{{ url('assets/frontend/images/template/monitor.svg') }}" alt="Ecom"></span><span
+            class="text-link">Computers &amp; Accessories</span></a>
+        <ul class="sub-menu">
+          <li><a href="shop-grid.html">Computer Accessories</a></li>
+          <li><a href="shop-grid.html">Computer Cases</a></li>
+          <li><a href="shop-grid.html">Laptop</a></li>
+          <li><a href="shop-grid.html">HDD</a></li>
+          <li><a href="shop-grid.html">RAM</a></li>
+          <li><a href="shop-grid.html">Headphone</a></li>
+        </ul>
+      </li>
+      <li class="has-children"><a href="#"><span class="img-link"><img
+              src="{{ url('assets/frontend/images/template/mobile.svg') }}" alt="Ecom"></span><span
+            class="text-link">Cell
+            Phones</span></a>
+        <ul class="sub-menu">
+          <li><a href="shop-grid.html">Phone Accessories</a></li>
+          <li><a href="shop-grid.html">Phone Cases</a></li>
+          <li><a href="shop-grid.html">Postpaid Phones</a></li>
+          <li><a href="shop-grid.html">Unlocked Phones</a></li>
+          <li><a href="shop-grid.html">Prepaid Phones</a></li>
+          <li><a href="shop-grid.html">Prepaid Plans</a></li>
+          <li><a href="shop-grid.html">Refurbished Phones</a></li>
+          <li><a href="shop-grid.html">Straight Talk</a></li>
+          <li><a href="shop-grid.html">iPhone</a></li>
+          <li><a href="shop-grid.html">Samsung Galaxy</a></li>
+          <li><a href="shop-grid.html">Samsung Galaxy</a></li>
+          <li><a href="shop-grid.html">Samsung Galaxy</a></li>
+          <li><a href="shop-grid.html">Samsung Galaxy</a></li>
+          <li><a href="shop-grid.html">Samsung Galaxy</a></li>
+        </ul>
+      </li>
+      <li class="has-children"><a href="shop-grid.html"><span class="img-link"><img
+              src="{{ url('assets/frontend/images/template/game.svg') }}" alt="Ecom"></span><span
+            class="text-link">Gaming
+            Gatgets</span></a>
+        <ul class="sub-menu">
+          <li><a href="shop-grid.html">Wireless Routers</a></li>
+          <li><a href="shop-grid.html">Cool New Gadgets</a></li>
+          <li><a href="shop-grid.html">Tech and Gadgets</a></li>
+          <li><a href="shop-grid.html">Geek Gifts and Gadgets</a></li>
+          <li><a href="shop-grid.html">Xbox Accessories</a></li>
+          <li><a href="shop-grid.html">PlayStation Accessories</a></li>
+        </ul>
+      </li>
+      <li class="has-children"><a href="shop-grid.html"><span class="img-link"><img
+              src="{{ url('assets/frontend/images/template/clock.svg') }}" alt="Ecom"></span><span
+            class="text-link">Smart
+            watches</span></a>
+        <ul class="sub-menu">
+          <li><a href="shop-grid.html">Smart Watches</a></li>
+          <li><a href="shop-grid.html">Fashion Smart Watches</a></li>
+          <li><a href="shop-grid.html">Smart Bracelets</a></li>
+          <li><a href="shop-grid.html">Pocket Watches</a></li>
+          <li><a href="shop-grid.html">Smart Rings</a></li>
+          <li><a href="shop-grid.html">Other Watches</a></li>
+        </ul>
+      </li>
+      <li class="has-children"><a href="shop-grid.html"><span class="img-link"><img
+              src="{{ url('assets/frontend/images/template/airpods.svg') }}" alt="Ecom"></span><span
+            class="text-link">Wired Headphone</span></a>
+        <ul class="sub-menu">
+          <li><a href="shop-grid.html">On-Ear Headphones</a></li>
+          <li><a href="shop-grid.html">Earbud & In-Ear</a></li>
+          <li><a href="shop-grid.html">DJ Headphones</a></li>
+          <li><a href="shop-grid.html">PC Accessories</a></li>
+          <li><a href="shop-grid.html">PC Game Headsets</a></li>
+        </ul>
+      </li>
+      <li class="has-children"><a href="shop-grid.html"><span class="img-link"><img
+              src="{{ url('assets/frontend/images/template/mouse.svg') }}" alt="Ecom"></span><span
+            class="text-link">Mouse
+            &amp; Keyboard</span></a>
+        <ul class="sub-menu">
+          <li><a href="shop-grid.html">Logitech</a></li>
+          <li><a href="shop-grid.html">Redragon</a></li>
+          <li><a href="shop-grid.html">Amazon Basics</a></li>
+          <li><a href="shop-grid.html">Microsoft</a></li>
+          <li><a href="shop-grid.html">MageGee</a></li>
+        </ul>
+      </li>
+      <li class="has-children"><a href="shop-grid.html"><span class="img-link"><img
+              src="{{ url('assets/frontend/images/template/music-play.svg') }}" alt="Ecom"></span><span
+            class="text-link">Headphone</span></a>
+        <ul class="sub-menu">
+          <li><a href="shop-grid.html">Car Audio Systems</a></li>
+          <li><a href="shop-grid.html">Cellphones</a></li>
+          <li><a href="shop-grid.html">Desktops</a></li>
+          <li><a href="shop-grid.html">Gaming Consoles</a></li>
+          <li><a href="shop-grid.html">Telephones</a></li>
+        </ul>
+      </li>
+      <li class="has-children"><a href="shop-grid.html"><span class="img-link"><img
+              src="{{ url('assets/frontend/images/template/bluetooth.svg') }}" alt="Ecom"></span><span
+            class="text-link">Bluetooth devices</span></a>
+        <ul class="sub-menu">
+          <li><a href="shop-grid.html">Player Accessories</a></li>
+          <li><a href="shop-grid.html">Computer Accessories</a></li>
+          <li><a href="shop-grid.html">Speakers & Audio</a></li>
+          <li><a href="shop-grid.html">Computer Networking</a></li>
+          <li><a href="shop-grid.html">Movies & Films</a></li>
+        </ul>
+      </li>
+      <li class="has-children"><a href="shop-grid.html"><span class="img-link"><img
+              src="{{ url('assets/frontend/images/template/clound.svg') }}" alt="Ecom"></span><span
+            class="text-link">Cloud Software</span></a>
+        <ul class="sub-menu">
+          <li><a href="shop-grid.html">Android</a></li>
+          <li><a href="shop-grid.html">Linux & Unix</a></li>
+          <li><a href="shop-grid.html">Macintosh</a></li>
+          <li><a href="shop-grid.html">Windows</a></li>
+          <li><a href="shop-grid.html">iPhone & iOS</a></li>
+        </ul>
+      </li>
+      <li class="has-children"><a href="shop-grid.html"><span class="img-link"><img
+              src="{{ url('assets/frontend/images/template/electricity.svg') }}" alt="Ecom"></span><span
+            class="text-link">Electric accessories</span></a>
+        <ul class="sub-menu">
+          <li><a href="shop-grid.html">Antenna Toppers</a></li>
+          <li><a href="shop-grid.html">Automotive Body Armor</a></li>
+          <li><a href="shop-grid.html">Power Inverter</a></li>
+          <li><a href="shop-grid.html">Gas Tank Doors</a></li>
+          <li><a href="shop-grid.html">Hood Scoops & Vents</a></li>
+        </ul>
+      </li>
+      <li class="has-children"><a href="shop-grid.html"><span class="img-link"><img
+              src="{{ url('assets/frontend/images/template/cpu.svg') }}" alt="Ecom"></span><span
+            class="text-link">Mainboard &amp; CPU</span></a>
+        <ul class="sub-menu">
+          <li><a href="shop-grid.html">Computer CPU Processors</a></li>
+          <li><a href="shop-grid.html">Internal Fans & Cooling</a></li>
+          <li><a href="shop-grid.html">Graphics Cards</a></li>
+          <li><a href="shop-grid.html">Network I/O Port Cards</a></li>
+          <li><a href="shop-grid.html">Internal Memory Card</a></li>
+        </ul>
+      </li>
+      <li class="has-children"><a href="shop-grid.html"><span class="img-link"><img
+              src="{{ url('assets/frontend/images/template/devices.svg') }}" alt="Ecom"></span><span
+            class="text-link">Desktop PC</span></a>
+        <ul class="sub-menu">
+          <li><a href="shop-grid.html">Graphic PC</a></li>
+          <li><a href="shop-grid.html">Office PC</a></li>
+          <li><a href="shop-grid.html">Gaming PC</a></li>
+          <li><a href="shop-grid.html">Server</a></li>
+        </ul>
+      </li>
+      <li class="has-children"><a href="shop-grid.html"><span class="img-link"><img
+              src="{{ url('assets/frontend/images/template/driver.svg') }}" alt="Ecom"></span><span
+            class="text-link">Speaker</span></a>
+        <ul class="sub-menu">
+          <li><a href="shop-grid.html">JBL</a></li>
+          <li><a href="shop-grid.html">Anker</a></li>
+          <li><a href="shop-grid.html">Pyle</a></li>
+          <li><a href="shop-grid.html">Bose</a></li>
+          <li><a href="shop-grid.html">Logitech</a></li>
+        </ul>
+      </li>
+      <li class="has-children"><a href="shop-grid.html"><span class="img-link"><img
+              src="{{ url('assets/frontend/images/template/airpod.svg') }}" alt="Ecom"></span><span
+            class="text-link">Bluetooth Headphone</span></a>
+        <ul class="sub-menu">
+          <li><a href="shop-grid.html">On-Ear Headphones</a></li>
+          <li><a href="shop-grid.html">In-Ear Headphones</a></li>
+          <li><a href="shop-grid.html">Earbud</a></li>
+          <li><a href="shop-grid.html">Over-Ear Headphones</a></li>
+          <li><a href="shop-grid.html">Other</a></li>
+        </ul>
+      </li>
+      <li class="has-children"><a href="shop-grid.html"><span class="img-link"><img
+              src="{{ url('assets/frontend/images/template/lamp.svg') }}" alt="Ecom"></span><span
+            class="text-link">Computer Decor</span></a>
+        <ul class="sub-menu">
+          <li><a href="shop-grid.html">Copyholders</a></li>
+          <li><a href="shop-grid.html">Office Bookends</a></li>
+          <li><a href="shop-grid.html">Business Card Holders</a></li>
+          <li><a href="shop-grid.html">Lap Desks</a></li>
+          <li><a href="shop-grid.html">Mouse Pads</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <div class="mobile-header-active mobile-header-wrapper-style perfect-scrollbar">
+    <div class="mobile-header-wrapper-inner">
+      <div class="mobile-header-content-area">
+        <div class="mobile-logo"><a class="d-flex" href="index.html"><img alt="Ecom"
+              src="{{ url('assets/frontend/images/template/logo.svg') }}"></a></div>
+        <div class="perfect-scroll">
+          <div class="mobile-menu-wrap mobile-header-border">
+            <nav class="mt-15">
+              <ul class="mobile-menu font-heading">
+                <li class="has-children"><a class="active" href="index.html">Home</a>
+                  <ul class="sub-menu">
+                    <li><a href="index.html">Homepage - 1</a></li>
+                    <li><a href="index-2.html">Homepage - 2</a></li>
+                    <li><a href="index-3.html">Homepage - 3</a></li>
+                    <li><a href="index-4.html">Homepage - 4</a></li>
+                    <li><a href="index-5.html">Homepage - 5</a></li>
+                    <li><a href="index-6.html">Homepage - 6</a></li>
+                    <li><a href="index-7.html">Homepage - 7</a></li>
+                    <li><a href="index-8.html">Homepage - 8</a></li>
+                    <li><a href="index-9.html">Homepage - 9</a></li>
+                    <li><a href="index-10.html">Homepage - 10</a></li>
+                  </ul>
+                </li>
+                <li class="has-children"><a href="shop-grid.html">Shop</a>
+                  <ul class="sub-menu">
+                    <li><a href="shop-grid.html">Shop Grid</a></li>
+                    <li><a href="shop-grid-2.html">Shop Grid 2</a></li>
+                    <li><a href="shop-list.html">Shop List</a></li>
+                    <li><a href="shop-list-2.html">Shop List 2</a></li>
+                    <li><a href="shop-fullwidth.html">Shop Fullwidth</a></li>
+                    <li><a href="shop-single-product.html">Single Product</a></li>
+                    <li><a href="shop-single-product-2.html">Single Product 2</a></li>
+                    <li><a href="shop-single-product-3.html">Single Product 3</a></li>
+                    <li><a href="shop-single-product-4.html">Single Product 4</a></li>
+                    <li><a href="shop-cart.html">Shop Cart</a></li>
+                    <li><a href="shop-checkout.html">Shop Checkout</a></li>
+                    <li><a href="shop-compare.html">Shop Compare</a></li>
+                    <li><a href="shop-wishlist.html">Shop Wishlist</a></li>
+                  </ul>
+                </li>
+                <li class="has-children"><a href="shop-vendor-list.html">Vendors</a>
+                  <ul class="sub-menu">
+                    <li><a href="shop-vendor-list.html">Vendors Listing</a></li>
+                    <li><a href="shop-vendor-single.html">Vendor Single</a></li>
+                  </ul>
+                </li>
+                <li class="has-children"><a href="#">Pages</a>
+                  <ul class="sub-menu">
+                    <li><a href="page-about-us.html">About Us</a></li>
+                    <li><a href="page-contact.html">Contact Us</a></li>
+                    <li><a href="page-careers.html">Careers</a></li>
+                    <li><a href="page-term.html">Term and Condition</a></li>
+                    <li><a href="page-register.html">Register</a></li>
+                    <li><a href="page-login.html">Login</a></li>
+                    <li><a href="page-404.html">Error 404</a></li>
+                  </ul>
+                </li>
+                <li class="has-children"><a href="blog.html">Blog</a>
+                  <ul class="sub-menu">
+                    <li><a href="blog.html">Blog Grid</a></li>
+                    <li><a href="blog-2.html">Blog Grid 2</a></li>
+                    <li><a href="blog-list.html">Blog List</a></li>
+                    <li><a href="blog-big.html">Blog Big</a></li>
+                    <li><a href="blog-single.html">Blog Single - Left sidebar</a></li>
+                    <li><a href="blog-single-2.html">Blog Single - Right sidebar</a></li>
+                    <li><a href="blog-single-3.html">Blog Single - No sidebar</a></li>
+                  </ul>
+                </li>
+                <li><a href="page-contact.html">Contact</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="mobile-account">
+            <div class="mobile-header-top">
+              <div class="user-account"><a href="page-account.html"><img
+                    src="{{ url('assets/frontend/images/template/ava_1.png') }}" alt="Ecom"></a>
+                <div class="content">
+                  <h6 class="user-name">Hello<span class="text-brand"> Steven !</span></h6>
+                  <p class="font-xs text-muted">You have 3 new messages</p>
                 </div>
+              </div>
             </div>
-
-            <!-- Right Column: Product Info & Actions -->
-            <div class="flex flex-col justify-between">
-                <div>
-                    <!-- Breadcrumbs & Category info -->
-                    <div
-                        class="flex items-center gap-2 text-xs font-semibold text-indigo-600 uppercase tracking-widest mb-3">
-                        <span>{{ $product->item->name ?? 'Mobile' }}</span>
-                    </div>
-
-                    <h1 class="text-3xl font-extrabold tracking-tight text-gray-900 mb-4">{{ $product->title }}</h1>
-
-                    <!-- Rating -->
-                    @if($product->rating > 0)
-                        <div class="flex items-center gap-2 mb-6">
-                            <div class="flex items-center text-amber-400">
-                                @for($i = 1; $i <= 5; $i++)
-                                    <svg class="w-5 h-5 {{ $i <= $product->rating ? 'fill-current' : 'stroke-current fill-none' }}"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                    </svg>
-                                @endfor
-                            </div>
-                            <span class="text-sm font-semibold text-gray-600">{{ $product->rating }} / 5
-                                ({{ $product->review_count }} reviews)</span>
-                        </div>
-                    @endif
-
-                    <!-- Excerpt -->
-                    @if($product->excerpt)
-                        <div class="text-gray-500 text-sm mb-8 leading-relaxed prose prose-indigo">
-                            {!! $product->excerpt !!}
-                        </div>
-                    @endif
-
-                    <!-- Variation Selectors -->
-                    <div class="border-t border-b border-gray-100 py-6 mb-8 flex flex-col gap-6">
-                        @foreach($options as $key => $values)
-                            <div>
-                                <h3 class="text-sm font-bold text-gray-900 mb-3 uppercase tracking-wider">{{ $key }}</h3>
-                                <div class="flex flex-wrap gap-2">
-                                    @foreach($values as $value)
-                                        <button @click="selectOption('{{ $key }}', '{{ $value }}')"
-                                            :class="selected['{{ $key }}'] === '{{ $value }}' 
-                                                                                ? 'border-indigo-600 bg-indigo-50 text-indigo-700 ring-2 ring-indigo-600/20' 
-                                                                                : 'border-gray-200 hover:border-gray-300 text-gray-600 hover:bg-gray-50'"
-                                            class="px-4 py-2 border rounded-xl text-sm font-semibold transition cursor-pointer">
-                                            {{ $value }}
-                                        </button>
-                                    @endforeach
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-
-                    <!-- Price and availability section -->
-                    <div class="flex items-baseline gap-4 mb-6">
-                        <!-- Strikethrough Original Price (MRP) -->
-                        <span x-show="activeVariant && {{ $product->mrp }} > activeVariant?.price"
-                            class="text-lg text-gray-400 line-through" x-cloak>
-                            &#x20B9; <span x-text="activeVariant.price"></span>
-                        </span>
-                        <!-- Variant price (Dynamic) -->
-                        <span x-show="activeVariant" class="text-4xl font-extrabold text-indigo-600" x-cloak>
-                            &#x20B9;<span
-                                x-text="activeVariant ? Number(activeVariant.sale_price).toLocaleString('en-IN') : ''"></span>
-                        </span>
-
-
-
-                        <!-- If combination doesn't exist -->
-                        <span x-show="!activeVariant" class="text-red-500 font-semibold text-sm">
-                            This combination is not available. Please choose other options.
-                        </span>
-                    </div>
-
-                    <div x-show="activeVariant" class="text-sm font-medium text-gray-500 mb-8" x-cloak>
-                        Availability:
-                        <span :class="activeVariant?.stock > 0 ? 'text-emerald-600' : 'text-rose-600'"
-                            x-text="activeVariant?.stock > 0 ? activeVariant?.stock + ' items left' : 'Out of Stock'">
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Buy Buttons -->
-                <div x-show="activeVariant?.stock > 0" class="flex flex-col sm:flex-row gap-4 items-center" x-cloak>
-                    <!-- Quantity selector -->
-                    <div class="flex items-center border border-gray-200 rounded-xl bg-gray-50 shrink-0">
-                        <button @click="decrementQty" class="px-4 py-3 text-gray-500 hover:text-gray-900 transition">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 12H4" />
-                            </svg>
-                        </button>
-                        <span class="w-12 text-center font-bold text-gray-800 text-sm select-none" x-text="quantity"></span>
-                        <button @click="incrementQty" class="px-4 py-3 text-gray-500 hover:text-gray-900 transition">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                    d="M12 4v16m8-8H4" />
-                            </svg>
-                        </button>
-                    </div>
-
-                    <!-- Add to Cart CTA -->
-                    <button @click="addToCart" :disabled="loading"
-                        class="w-full flex justify-center items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-8 rounded-xl shadow-lg shadow-indigo-600/10 hover:shadow-indigo-600/20 transition cursor-pointer disabled:opacity-50">
-                        <template x-if="loading">
-                            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
-                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
-                                </circle>
-                                <path class="opacity-75" fill="currentColor"
-                                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
-                                </path>
-                            </svg>
-                        </template>
-                        <span x-text="loading ? 'Adding...' : 'Add to Cart'"></span>
-                    </button>
-                </div>
+            <ul class="mobile-menu">
+              <li><a href="page-account.html">My Account</a></li>
+              <li><a href="page-account.html">Order Tracking</a></li>
+              <li><a href="page-account.html">My Orders</a></li>
+              <li><a href="page-account.html">My Wishlist</a></li>
+              <li><a href="page-account.html">Setting</a></li>
+              <li><a href="page-login.html">Sign out</a></li>
+            </ul>
+          </div>
+          <div class="mobile-banner">
+            <div class="bg-5 block-iphone"><span class="color-brand-3 font-sm-lh32">Starting from $899</span>
+              <h3 class="font-xl mb-10">iPhone 12 Pro 128Gb</h3>
+              <p class="font-base color-brand-3 mb-10">Special Sale</p><a class="btn btn-arrow"
+                href="shop-grid.html">learn more</a>
             </div>
+          </div>
+          <div class="site-copyright color-gray-400 mt-30">Copyright 2022 &copy; Ecom - Marketplace
+            Template.<br>Designed
+            by<a href="http://alithemes.com" target="_blank">&nbsp; AliThemes</a></div>
         </div>
-
-        <!-- Product Description Tab Section -->
-        @if($product->description || $product->specification)
-            <div class="bg-gray-50/50 border-t border-gray-100 p-8 lg:p-12">
-                <div x-data="{ tab: 'description' }">
-                    <div class="flex gap-6 border-b border-gray-200 mb-6">
-                        @if($product->description)
-                            <button @click="tab = 'description'"
-                                :class="tab === 'description' ? 'border-indigo-600 text-indigo-600 font-bold' : 'border-transparent text-gray-500 hover:text-gray-800'"
-                                class="pb-3 border-b-2 text-sm font-semibold tracking-wide transition cursor-pointer">
-                                Description
-                            </button>
-                        @endif
-                        @if($product->specification)
-                            <button @click="tab = 'specifications'"
-                                :class="tab === 'specifications' ? 'border-indigo-600 text-indigo-600 font-bold' : 'border-transparent text-gray-500 hover:text-gray-800'"
-                                class="pb-3 border-b-2 text-sm font-semibold tracking-wide transition cursor-pointer">
-                                Specifications
-                            </button>
-                        @endif
-                    </div>
-
-                    @if($product->description)
-                        <div x-show="tab === 'description'"
-                            class="prose prose-indigo max-w-none text-gray-600 text-sm leading-relaxed" x-cloak>
-                            {!! $product->description !!}
-                        </div>
-                    @endif
-
-                    @if($product->specification)
-                        <div x-show="tab === 'specifications'"
-                            class="prose prose-indigo max-w-none text-gray-600 text-sm leading-relaxed" x-cloak>
-                            {!! $product->specification !!}
-                        </div>
-                    @endif
-                </div>
-            </div>
-        @endif
+      </div>
     </div>
-@endsection
+  </div>
+  <main class="main" x-data="{
+                                variants: {{ json_encode($product->variants) }},
+                                selected: {},
+                                quantity: 1,
+                                loading: false,
+
+                                init() {
+                                    /* Initialize selected options with the first variant's attributes if available */
+                                    if (this.variants.length > 0) {
+                                        this.selected = Object.assign({}, this.variants[0].attributes);
+                                    }
+                                },
+
+                                get activeVariant() {
+                                    if (!this.selected || Object.keys(this.selected).length === 0) return null;
+                                    return this.variants.find(v => {
+                                        if (!v.attributes) return false;
+                                        for (let key in this.selected) {
+                                            if (v.attributes[key] !== this.selected[key]) return false;
+                                        }
+                                        for (let key in v.attributes) {
+                                            if (v.attributes[key] !== this.selected[key]) return false;
+                                        }
+                                        return true;
+                                    }) || null;
+                                },
+
+                                selectOption(key, value) {
+                                    this.selected[key] = value;
+                                    // Reset quantity if it exceeds new variant's stock
+                                    if (this.activeVariant && this.quantity > this.activeVariant.stock) {
+                                        this.quantity = Math.max(1, this.activeVariant.stock);
+                                    }
+                                },
+
+                                incrementQty() {
+                                    if (this.activeVariant && this.quantity < this.activeVariant.stock) {
+                                        this.quantity++;
+                                    }
+                                },
+
+                                decrementQty() {
+                                    if (this.quantity > 1) {
+                                        this.quantity--;
+                                    }
+                                },
+
+                                addToCart() {
+                                    if (!this.activeVariant || this.activeVariant.stock <= 0) return;
+                                    this.loading = true;
+
+                                    axios.post('{{ route('cart.add') }}', {
+                                        variant_id: this.activeVariant.id,
+                                        quantity: this.quantity
+                                    })
+                                    .then(response => {
+                                        if (response.data.success) {
+                                            /* Dispatch event to update navbar cart count */
+                                            window.dispatchEvent(new CustomEvent('cart-updated', { 
+                                                detail: { count: response.data.cart_count } 
+                                            }));
+                                            /* Dispatch toast event for notification */
+                                            window.dispatchEvent(new CustomEvent('toast', { 
+                                                detail: { message: response.data.message, type: 'success' } 
+                                            }));
+                                        } else {
+                                            window.dispatchEvent(new CustomEvent('toast', { 
+                                                detail: { message: response.data.message, type: 'error' } 
+                                            }));
+                                        }
+                                    })
+                                    .catch(error => {
+                                        let msg = 'Something went wrong. Please try again.';
+                                        if (error.response && error.response.data && error.response.data.message) {
+                                            msg = error.response.data.message;
+                                        }
+                                        window.dispatchEvent(new CustomEvent('toast', { 
+                                            detail: { message: msg, type: 'error' } 
+                                        }));
+                                    })
+                                    .finally(() => {
+                                        this.loading = false;
+                                    });
+                                }
+                            }">
+    <div class="section-box">
+      <div class="breadcrumbs-div">
+        <div class="container">
+          <ul class="breadcrumb">
+            <li><a class="font-xs color-gray-1000" href="index.html">Home</a></li>
+            <li><a class="font-xs color-gray-500" href="shop-grid.html">{{ ($product->item->name) ? "Mobile" : "" }}</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <section class="section-box shop-template">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12">
+            <h3 class="color-brand-3 mb-5 mw-80">{{ $product->title }}</h3>
+            <div class="row">
+              <div class="col-xl-6 col-lg-7 col-md-8 col-sm-7 text-center text-sm-start mb-mobile"><span
+                  class="bytext color-gray-500 font-xs font-medium">by</span><a
+                  class="byAUthor color-gray-900 font-xs font-medium" href="shop-vendor-single.html"> Ecom Tech</a>
+                <div class="rating mt-5 d-inline-block mr-20"><img
+                    src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img
+                    src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img
+                    src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img
+                    src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img
+                    src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span
+                    class="font-xs color-gray-500 font-medium"> (65 reviews)</span></div>
+                <div class="sku-product d-inline-block"><span class="font-sm color-brand-3 font-medium">SKU:</span><span
+                    class="font-sm color-gray-500"> EcomTech13689</span></div>
+              </div>
+              <div class="col-xl-6 col-lg-5 col-md-4 col-sm-5 text-center text-sm-end">
+                <div class="d-inline-block"><a class="mr-20" href="shop-wishlist.html"><span
+                      class="btn btn-wishlist mr-5 opacity-100 transform-none"></span><span
+                      class="font-md color-gray-900">Add to Wish list</span></a><a href="shop-compare.html"><span
+                      class="btn btn-compare mr-5 opacity-100 transform-none"></span><span
+                      class="font-md color-gray-900">Add to Compare</span></a>
+                  <div class="d-inline-block align-middle ml-50">
+                    <div class="share-link"><span
+                        class="font-md-bold color-brand-3 mr-15 d-none d-lg-inline-block">Share</span><a
+                        class="facebook hover-up" href="#"></a><a class="printest hover-up" href="#"></a><a
+                        class="twitter hover-up" href="#"></a><a class="instagram hover-up" href="#"></a></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="border-bottom pt-10 mb-20"></div>
+          </div>
+          <div class="col-lg-5">
+
+            <div class="gallery-image">
+              <div class="galleries">
+                <div class="detail-gallery">
+                  <span x-show="activeVariant?.stock > 0" class="label bg-success text-white" x-cloak
+                    style="z-index: 10;">In Stock</span>
+                  <span x-show="activeVariant && activeVariant?.stock <= 0" class="label bg-danger text-white" x-cloak
+                    style="z-index: 10;">Out of Stock</span>
+
+                  <div class="product-image-slider-dynamic"
+                    style="position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f8f9fa;">
+                    <template x-if="activeVariant?.video_url">
+                      <video :src="activeVariant.video_url" controls
+                        style="width: 100%; height: 100%; object-fit: cover;"></video>
+                    </template>
+                    <template x-if="!activeVariant?.video_url && activeVariant?.featured_image_url">
+                      <img :src="activeVariant.featured_image_url" alt="{{ $product->title }}"
+                        style="width: 100%; height: 100%; object-fit: cover;" />
+                    </template>
+                    <template
+                      x-if="!activeVariant?.video_url && !activeVariant?.featured_image_url && {{ $product->featured_image ? 'true' : 'false' }}">
+                      <img src="{{ $product->featured_image }}" alt="{{ $product->title }}"
+                        style="width: 100%; height: 100%; object-fit: cover;" />
+                    </template>
+                    <template
+                      x-if="!activeVariant?.video_url && !activeVariant?.featured_image_url && {{ $product->featured_image ? 'false' : 'true' }}">
+                      <span style="color: #ccc;">No image available</span>
+                    </template>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="box-tags mt-15 mb-30">
+              <div class="d-inline-block mr-25"><span class="font-sm font-medium color-gray-900">Category:</span><a
+                  class="link" href="#">Smartphones</a></div>
+              <div class="d-inline-block"><span class="font-sm font-medium color-gray-900">Tags:</span><a class="link"
+                  href="#">Blue</a>,<a class="link" href="#">Smartphone</a></div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="row">
+              <div class="col-lg-7 col-md-7 mb-30">
+
+                <div class="box-product-price">
+                  <h3 class="color-brand-3 price-main d-inline-block mr-10" x-show="activeVariant" x-cloak>&#x20B9;<span
+                      x-text="activeVariant ? Number(activeVariant.sale_price).toLocaleString('en-IN') : ''"></span>
+                  </h3>
+                  <span class="color-gray-500 price-line font-xl line-througt"
+                    x-show="activeVariant && {{ $product->mrp }} > activeVariant?.price" x-cloak>&#x20B9;<span
+                      x-text="activeVariant.price"></span></span>
+                  <span x-show="!activeVariant" class="text-danger font-sm" x-cloak>This combination is not available.
+                    Please choose other options.</span>
+                </div>
+
+                <div class="box-progress-product mt-15 mb-20">
+                  <div class="progress mb-5">
+                    <div class="progress-bar" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0"
+                      aria-valuemax="100"></div>
+                  </div><span class="font-xs color-gray-500">Sold: 135/320</span>
+                </div>
+                <div class="product-description color-gray-900 mb-30">
+                  <ul class="list-dot">
+                    <li>8k super steady video</li>
+                    <li>Nightography plus portait mode</li>
+                    <li>50mp photo resolution plus bright display</li>
+                    <li>Adaptive color contrast</li>
+                    <li>premium design & craftmanship</li>
+                    <li>Long lasting battery plus fast charging</li>
+                  </ul>
+                </div>
+
+                <div class="box-product-style-size mt-30">
+                  <div class="row">
+                    @foreach($options as $key => $values)
+                      <div class="col-lg-12 mb-20">
+                        <p class="font-sm color-gray-900">{{ $key }}: <span class="color-brand-2 nameStyle"
+                            x-text="selected['{{ $key }}']"></span></p>
+                        <ul class="list-styles" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                          @foreach($values as $value)
+                            <li @click="selectOption('{{ $key }}', '{{ $value }}')"
+                              :class="selected['{{ $key }}'] === '{{ $value }}' ? 'active' : ''"
+                              style="cursor: pointer; padding: 5px 15px; border: 1px solid #ddd; border-radius: 5px; list-style: none;">
+                              {{ $value }}
+                            </li>
+                          @endforeach
+                        </ul>
+                      </div>
+                    @endforeach
+                  </div>
+                </div>
+
+
+                <div class="buy-product mt-25" x-show="activeVariant?.stock > 0" x-cloak>
+                  <div class="box-quantity">
+                    <div class="input-quantity">
+                      <input class="font-xl color-brand-3" type="text" x-model="quantity" readonly>
+                      <span class="minus-cart" @click="decrementQty"></span>
+                      <span class="plus-cart" @click="incrementQty"></span>
+                    </div>
+                  </div>
+                  <div class="button-buy">
+                    <button class="btn btn-cart" @click="addToCart" :disabled="loading" style="cursor: pointer;">
+                      <span x-text="loading ? 'Adding...' : 'Add to Cart'"></span>
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+              <div class="col-lg-5 col-md-5">
+                <div class="pl-30 pl-mb-0">
+                  <div class="box-featured-product">
+                    <div class="item-featured">
+                      <div class="featured-icon"><img
+                          src="{{ url('assets/frontend/images/page/product/delivery.svg') }}" alt="Ecom"></div>
+                      <div class="featured-info"><span class="font-sm-bold color-gray-1000">Free Delivery</span>
+                        <p class="font-sm color-gray-500 font-medium">From all orders over $10</p>
+                      </div>
+                    </div>
+                    <div class="item-featured">
+                      <div class="featured-icon"><img src="{{ url('assets/frontend/images/page/product/support.svg') }}"
+                          alt="Ecom"></div>
+                      <div class="featured-info"><span class="font-sm-bold color-gray-1000">Support 24/7</span>
+                        <p class="font-sm color-gray-500 font-medium">Shop with an expert</p>
+                      </div>
+                    </div>
+                    <div class="item-featured">
+                      <div class="featured-icon"><img src="{{ url('assets/frontend/images/page/product/return.svg') }}"
+                          alt="Ecom"></div>
+                      <div class="featured-info"><span class="font-sm-bold color-gray-1000">Return & Refund</span>
+                        <p class="font-sm color-gray-500 font-medium">Free return over $200</p>
+                      </div>
+                    </div>
+                    <div class="item-featured">
+                      <div class="featured-icon"><img src="{{ url('assets/frontend/images/page/product/payment.svg') }}"
+                          alt="Ecom"></div>
+                      <div class="featured-info"><span class="font-sm-bold color-gray-1000">Secure payment</span>
+                        <p class="font-sm color-gray-500 font-medium">100% Protected</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="box-sidebar-product">
+                    <div class="banner-right h-500 text-center mb-30 banner-right-product"><span
+                        class="text-no font-11">No.9</span>
+                      <h5 class="font-md-bold mt-10">Sensitive Touch<br class="d-none d-lg-block">without fingerprint
+                      </h5>
+                      <p class="text-desc font-xs mt-10">Smooth handle and accurate click</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="border-bottom pt-30 mb-40"></div>
+        <h4 class="color-brand-3 mb-20">Frequently Bought Together</h4>
+        <div class="box-bought-together">
+          <div class="box-product-bought box-product-bought-2">
+            <div class="product-bought"><img src="{{ url('assets/frontend/images/page/product/sp1.png') }}" alt="Ecom">
+            </div>
+            <div class="product-bought"><img src="{{ url('assets/frontend/images/page/product/sp2.png') }}" alt="Ecom">
+            </div>
+            <div class="product-bought"><img src="{{ url('assets/frontend/images/page/product/sp3.png') }}" alt="Ecom">
+            </div>
+          </div>
+          <div class="price-bought">
+            <h3 class="color-brand-3 mr-10">$2856.3</h3><span class="font-lg color-gray-900">(3 items)</span>
+            <div class="box-btn-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+          </div>
+        </div>
+        <label class="cb-container-2">
+          <input type="checkbox" checked="checked"><span class="font-md color-brand-3"><strong>This item:</strong>iPhone
+            12 Pro Max 128GB Pacific Blue - $1,099.00</span><span class="checkmark"></span>
+        </label>
+        <label class="cb-container-2">
+          <input type="checkbox" checked="checked"><span class="font-md color-brand-3">Apple AirPods Pro, Active Noise
+            Cancellation, Custom Fit - $197.00</span><span class="checkmark"></span>
+        </label>
+        <label class="cb-container-2">
+          <input type="checkbox" checked="checked"><span class="font-md color-brand-3">Apple iMac 24" All-In-One
+            Computer,
+            Apple M1, 8GB RAM, 512GB SSD, macOS Big Sur, Green, MGPJ3LL/A - $1,599.00</span><span
+            class="checkmark"></span>
+        </label>
+      </div>
+    </section>
+    <section class="section-box shop-template">
+      <div class="container">
+        <div class="pt-30 mb-10">
+          <ul class="nav nav-tabs nav-tabs-product" role="tablist">
+            <li><a class="active" href="#tab-description" data-bs-toggle="tab" role="tab"
+                aria-controls="tab-description" aria-selected="true">Description</a></li>
+            <li><a href="#tab-specification" data-bs-toggle="tab" role="tab" aria-controls="tab-specification"
+                aria-selected="true">Specification</a></li>
+            <li><a href="#tab-additional" data-bs-toggle="tab" role="tab" aria-controls="tab-additional"
+                aria-selected="true">Additional information</a></li>
+            <li><a href="#tab-reviews" data-bs-toggle="tab" role="tab" aria-controls="tab-reviews"
+                aria-selected="true">Reviews (2)</a></li>
+            <li><a href="#tab-vendor" data-bs-toggle="tab" role="tab" aria-controls="tab-vendor"
+                aria-selected="true">Vendor</a></li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade active show" id="tab-description" role="tabpanel"
+              aria-labelledby="tab-description-tab">{!! $product->description !!}</div>
+            <div class="tab-pane fade" id="tab-specification" role="tabpanel" aria-labelledby="tab-specification-tab">
+              {!! $product->specification !!}
+            </div>
+            <div class="tab-pane fade" id="tab-additional" role="tabpanel" aria-labelledby="tab-additional">
+              <h5 class="mb-25">Additional information</h5>
+              <div class="table-responsive">
+                <table class="table table-striped">
+                  <tbody>
+                    <tr>
+                      <td>Weight</td>
+                      <td>
+                        <p>0.240 kg</p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Dimensions</td>
+                      <td>
+                        <p>0.74 x 7.64 x 16.08 cm</p>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="tab-reviews" role="tabpanel" aria-labelledby="tab-reviews">
+              <div class="comments-area">
+                <div class="row">
+                  <div class="col-lg-8">
+                    <h4 class="mb-30 title-question">Customer questions &amp; answers</h4>
+                    <div class="comment-list">
+                      <div class="single-comment justify-content-between d-flex mb-30 hover-up">
+                        <div class="user justify-content-between d-flex">
+                          <div class="thumb text-center"><img
+                              src="{{ url('assets/frontend/images/page/product/author-2.png') }}" alt="Ecom"><a
+                              class="font-heading text-brand" href="#">Sienna</a></div>
+                          <div class="desc">
+                            <div class="d-flex justify-content-between mb-10">
+                              <div class="d-flex align-items-center"><span class="font-xs color-gray-700">December 4,
+                                  2022
+                                  at 3:12 pm</span></div>
+                              <div class="product-rate d-inline-block">
+                                <div class="product-rating" style="width: 100%"></div>
+                              </div>
+                            </div>
+                            <p class="mb-10 font-sm color-gray-900">
+                              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Delectus, suscipit
+                              exercitationem
+                              accusantium obcaecati quos voluptate nesciunt facilis itaque modi commodi dignissimos
+                              sequi
+                              repudiandae minus ab deleniti totam officia id incidunt?<a class="reply" href="#">
+                                Reply</a>
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="single-comment justify-content-between d-flex mb-30 ml-30 hover-up">
+                        <div class="user justify-content-between d-flex">
+                          <div class="thumb text-center"><img
+                              src="{{ url('assets/frontend/images/page/product/author-3.png') }}" alt="Ecom"><a
+                              class="font-heading text-brand" href="#">Brenna</a></div>
+                          <div class="desc">
+                            <div class="d-flex justify-content-between mb-10">
+                              <div class="d-flex align-items-center"><span class="font-xs color-gray-700">December 4,
+                                  2022
+                                  at 3:12 pm</span></div>
+                              <div class="product-rate d-inline-block">
+                                <div class="product-rating" style="width: 80%"></div>
+                              </div>
+                            </div>
+                            <p class="mb-10 font-sm color-gray-900">
+                              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Delectus, suscipit
+                              exercitationem
+                              accusantium obcaecati quos voluptate nesciunt facilis itaque modi commodi dignissimos
+                              sequi
+                              repudiandae minus ab deleniti totam officia id incidunt?<a class="reply" href="#">
+                                Reply</a>
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="single-comment justify-content-between d-flex hover-up">
+                        <div class="user justify-content-between d-flex">
+                          <div class="thumb text-center"><img
+                              src="{{ url('assets/frontend/images/page/product/author-4.png') }}" alt="Ecom"><a
+                              class="font-heading text-brand" href="#">Gemma</a></div>
+                          <div class="desc">
+                            <div class="d-flex justify-content-between mb-10">
+                              <div class="d-flex align-items-center"><span class="font-xs color-gray-700">December 4,
+                                  2022
+                                  at 3:12 pm</span></div>
+                              <div class="product-rate d-inline-block">
+                                <div class="product-rating" style="width: 80%"></div>
+                              </div>
+                            </div>
+                            <p class="mb-10 font-sm color-gray-900">
+                              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Delectus, suscipit
+                              exercitationem
+                              accusantium obcaecati quos voluptate nesciunt facilis itaque modi commodi dignissimos
+                              sequi
+                              repudiandae minus ab deleniti totam officia id incidunt?<a class="reply" href="#">
+                                Reply</a>
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-4">
+                    <h4 class="mb-30 title-question">Customer reviews</h4>
+                    <div class="d-flex mb-30">
+                      <div class="product-rate d-inline-block mr-15">
+                        <div class="product-rating" style="width: 90%"></div>
+                      </div>
+                      <h6>4.8 out of 5</h6>
+                    </div>
+                    <div class="progress"><span>5 star</span>
+                      <div class="progress-bar" role="progressbar" style="width: 50%" aria-valuenow="50"
+                        aria-valuemin="0" aria-valuemax="100">50%</div>
+                    </div>
+                    <div class="progress"><span>4 star</span>
+                      <div class="progress-bar" role="progressbar" style="width: 25%" aria-valuenow="25"
+                        aria-valuemin="0" aria-valuemax="100">25%</div>
+                    </div>
+                    <div class="progress"><span>3 star</span>
+                      <div class="progress-bar" role="progressbar" style="width: 45%" aria-valuenow="45"
+                        aria-valuemin="0" aria-valuemax="100">45%</div>
+                    </div>
+                    <div class="progress"><span>2 star</span>
+                      <div class="progress-bar" role="progressbar" style="width: 65%" aria-valuenow="65"
+                        aria-valuemin="0" aria-valuemax="100">65%</div>
+                    </div>
+                    <div class="progress mb-30"><span>1 star</span>
+                      <div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85"
+                        aria-valuemin="0" aria-valuemax="100">85%</div>
+                    </div><a class="font-xs text-muted" href="#">How are ratings calculated?</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="tab-vendor" role="tabpanel" aria-labelledby="tab-vendor">
+              <div class="vendor-logo d-flex mb-30"><img
+                  src="{{ url('assets/frontend/images/page/product/futur.png') }}" alt="">
+                <div class="vendor-name ml-15">
+                  <h6><a href="shop-vendor-single.html">Futur Tech.</a></h6>
+                  <div class="product-rate-cover text-end">
+                    <div class="product-rate d-inline-block">
+                      <div class="product-rating" style="width: 90%"></div>
+                    </div><span class="font-small ml-5 text-muted"> (32 reviews)</span>
+                  </div>
+                </div>
+              </div>
+              <ul class="contact-infor mb-50">
+                <li><img src="{{ url('assets/frontend/images/page/product/icon-location.svg') }}"
+                    alt=""><strong>Address:</strong><span> 5171 W Campbell Ave undefined Kent, Utah 53127 United
+                    States</span></li>
+                <li><img src="{{ url('assets/frontend/images/page/product/icon-contact.svg') }}" alt=""><strong>Contact
+                    Seller:</strong><span> (+91) - 540-025-553</span></li>
+              </ul>
+              <div class="d-flex mb-25">
+                <div class="mr-30">
+                  <p class="color-brand-1 font-xs">Rating</p>
+                  <h4 class="mb-0">92%</h4>
+                </div>
+                <div class="mr-30">
+                  <p class="color-brand-1 font-xs">Ship on time</p>
+                  <h4 class="mb-0">100%</h4>
+                </div>
+                <div>
+                  <p class="color-brand-1 font-xs">Chat response</p>
+                  <h4 class="mb-0">89%</h4>
+                </div>
+              </div>
+              <p class="font-sm color-gray-500 mb-15">
+                Noodles &amp; Company is an American fast-casual restaurant that offers international and American
+                noodle
+                dishes and pasta in addition to soups and salads. Noodles &amp; Company was founded in 1995 by Aaron
+                Kennedy and is headquartered in Broomfield,
+                Colorado. The company went public in 2013 and recorded a $457 million revenue in 2017.In late 2018,
+                there
+                were 460 Noodles &amp; Company locations across 29 states and Washington, D.C.
+              </p>
+              <p class="font-sm color-gray-500">Proin congue dapibus rhoncus. Curabitur ipsum orci, malesuada in
+                porttitor
+                a, porttitor quis diam. Nunc at arcu ut turpis facilisis volutpat. Proin tristique, mauris non gravida
+                dignissim, purus mauris malesuada tellus, in tincidunt orci enim eget ligula. Quisque bibendum, ipsum id
+                malesuada placerat, purus felis vehicula risus, vel fringilla justo erat ullamcorper ligula. Fusce
+                congue
+                ullamcorper ligula, at commodo turpis molestie vel.</p>
+            </div>
+            <div class="border-bottom pt-30 mb-50"></div>
+            <h4 class="color-brand-3">Related Products</h4>
+            <div class="list-products-5 mt-20">
+              <div class="card-grid-style-3">
+                <div class="card-grid-inner">
+                  <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"
+                      data-bs-placement="left"></a><a class="btn btn-wishlist btn-tooltip mb-10"
+                      href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a
+                      class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a
+                      class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview"
+                      data-bs-toggle="modal"></a></div>
+                  <div class="image-box"><span class="label bg-brand-2">-17%</span><a
+                      href="shop-single-product-2.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp3.png') }}" alt="Ecom"></a></div>
+                  <div class="info-right"><a class="font-xs color-gray-500"
+                      href="shop-vendor-single.html">Dell</a><br><a class="color-brand-3 font-sm-bold"
+                      href="shop-single-product-2.html">Dell Optiplex 9020 Small Form
+                      Business Desktop Tower</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                    <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+                    <ul class="list-features">
+                      <li>27-inch (diagonal) Retina 5K display</li>
+                      <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
+                      <li>AMD Radeon Pro 5300 graphics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="card-grid-style-3">
+                <div class="card-grid-inner">
+                  <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"
+                      data-bs-placement="left"></a><a class="btn btn-wishlist btn-tooltip mb-10"
+                      href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a
+                      class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a
+                      class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview"
+                      data-bs-toggle="modal"></a></div>
+                  <div class="image-box"><span class="label bg-brand-2">-17%</span><a
+                      href="shop-single-product-2.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp4.png') }}" alt="Ecom"></a></div>
+                  <div class="info-right"><a class="font-xs color-gray-500" href="shop-vendor-single.html">HP</a><br><a
+                      class="color-brand-3 font-sm-bold" href="shop-single-product-2.html">HP 24 All-in-One PC, Intel
+                      Core
+                      i3-1115G4, 4GB RAM</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                    <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+                    <ul class="list-features">
+                      <li>27-inch (diagonal) Retina 5K display</li>
+                      <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
+                      <li>AMD Radeon Pro 5300 graphics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="card-grid-style-3">
+                <div class="card-grid-inner">
+                  <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"
+                      data-bs-placement="left"></a><a class="btn btn-wishlist btn-tooltip mb-10"
+                      href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a
+                      class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a
+                      class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview"
+                      data-bs-toggle="modal"></a></div>
+                  <div class="image-box"><span class="label bg-brand-2">-17%</span><a
+                      href="shop-single-product-2.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp5.png') }}" alt="Ecom"></a></div>
+                  <div class="info-right"><a class="font-xs color-gray-500"
+                      href="shop-vendor-single.html">Gateway</a><br><a class="color-brand-3 font-sm-bold"
+                      href="shop-single-product-2.html">Gateway 23.8&quot; All-in-one Desktop, Fully Adjustable</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                    <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+                    <ul class="list-features">
+                      <li>27-inch (diagonal) Retina 5K display</li>
+                      <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
+                      <li>AMD Radeon Pro 5300 graphics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="card-grid-style-3">
+                <div class="card-grid-inner">
+                  <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"
+                      data-bs-placement="left"></a><a class="btn btn-wishlist btn-tooltip mb-10"
+                      href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a
+                      class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a
+                      class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview"
+                      data-bs-toggle="modal"></a></div>
+                  <div class="image-box"><span class="label bg-brand-2">-17%</span><a
+                      href="shop-single-product-2.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp6.png') }}" alt="Ecom"></a></div>
+                  <div class="info-right"><a class="font-xs color-gray-500" href="shop-vendor-single.html">HP</a><br><a
+                      class="color-brand-3 font-sm-bold" href="shop-single-product-2.html">HP 22 All-in-One PC, Intel
+                      Pentium Silver J5040, 4GB RAM</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                    <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+                    <ul class="list-features">
+                      <li>27-inch (diagonal) Retina 5K display</li>
+                      <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
+                      <li>AMD Radeon Pro 5300 graphics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="card-grid-style-3">
+                <div class="card-grid-inner">
+                  <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"
+                      data-bs-placement="left"></a><a class="btn btn-wishlist btn-tooltip mb-10"
+                      href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a
+                      class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a
+                      class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview"
+                      data-bs-toggle="modal"></a></div>
+                  <div class="image-box"><span class="label bg-brand-2">-17%</span><a
+                      href="shop-single-product-2.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp7.png') }}" alt="Ecom"></a></div>
+                  <div class="info-right"><a class="font-xs color-gray-500"
+                      href="shop-vendor-single.html">Sceptre</a><br><a class="color-brand-3 font-sm-bold"
+                      href="shop-single-product-2.html">Sceptre 24&quot; Professional Thin 75Hz 1080p LED Monitor</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                    <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+                    <ul class="list-features">
+                      <li>27-inch (diagonal) Retina 5K display</li>
+                      <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
+                      <li>AMD Radeon Pro 5300 graphics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="border-bottom pt-20 mb-40"></div>
+            <h4 class="color-brand-3">You may also like</h4>
+            <div class="list-products-5 mt-20">
+              <div class="card-grid-style-3">
+                <div class="card-grid-inner">
+                  <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"
+                      data-bs-placement="left"></a><a class="btn btn-wishlist btn-tooltip mb-10"
+                      href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a
+                      class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a
+                      class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview"
+                      data-bs-toggle="modal"></a></div>
+                  <div class="image-box"><span class="label bg-brand-2">-17%</span><a
+                      href="shop-single-product-3.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp3.png') }}" alt="Ecom"></a></div>
+                  <div class="info-right"><a class="font-xs color-gray-500"
+                      href="shop-vendor-single.html">Apple</a><br><a class="color-brand-3 font-sm-bold"
+                      href="shop-single-product-3.html">HP DeskJet 2755e Wireless Color
+                      All-in-One Printer</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                    <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+                    <ul class="list-features">
+                      <li>27-inch (diagonal) Retina 5K display</li>
+                      <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
+                      <li>AMD Radeon Pro 5300 graphics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="card-grid-style-3">
+                <div class="card-grid-inner">
+                  <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"
+                      data-bs-placement="left"></a><a class="btn btn-wishlist btn-tooltip mb-10"
+                      href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a
+                      class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a
+                      class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview"
+                      data-bs-toggle="modal"></a></div>
+                  <div class="image-box"><span class="label bg-brand-2">-17%</span><a
+                      href="shop-single-product-3.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp4.png') }}" alt="Ecom"></a></div>
+                  <div class="info-right"><a class="font-xs color-gray-500"
+                      href="shop-vendor-single.html">Apple</a><br><a class="color-brand-3 font-sm-bold"
+                      href="shop-single-product-3.html">Razer Power Up Gaming Bundle V2
+                      - Cynosa Lite</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                    <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+                    <ul class="list-features">
+                      <li>27-inch (diagonal) Retina 5K display</li>
+                      <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
+                      <li>AMD Radeon Pro 5300 graphics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="card-grid-style-3">
+                <div class="card-grid-inner">
+                  <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"
+                      data-bs-placement="left"></a><a class="btn btn-wishlist btn-tooltip mb-10"
+                      href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a
+                      class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a
+                      class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview"
+                      data-bs-toggle="modal"></a></div>
+                  <div class="image-box"><span class="label bg-brand-2">-17%</span><a
+                      href="shop-single-product-3.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp5.png') }}" alt="Ecom"></a></div>
+                  <div class="info-right"><a class="font-xs color-gray-500"
+                      href="shop-vendor-single.html">Apple</a><br><a class="color-brand-3 font-sm-bold"
+                      href="shop-single-product-3.html">Apple AirPods Pro with MagSafe
+                      Charging Case</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                    <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+                    <ul class="list-features">
+                      <li>27-inch (diagonal) Retina 5K display</li>
+                      <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
+                      <li>AMD Radeon Pro 5300 graphics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="card-grid-style-3">
+                <div class="card-grid-inner">
+                  <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"
+                      data-bs-placement="left"></a><a class="btn btn-wishlist btn-tooltip mb-10"
+                      href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a
+                      class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a
+                      class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview"
+                      data-bs-toggle="modal"></a></div>
+                  <div class="image-box"><span class="label bg-brand-2">-17%</span><a
+                      href="shop-single-product-3.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp6.png') }}" alt="Ecom"></a></div>
+                  <div class="info-right"><a class="font-xs color-gray-500"
+                      href="shop-vendor-single.html">Apple</a><br><a class="color-brand-3 font-sm-bold"
+                      href="shop-single-product-3.html">SAMSUNG Galaxy Tab A7 Lite,
+                      8.7&quot; Tablet 32GB</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                    <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+                    <ul class="list-features">
+                      <li>27-inch (diagonal) Retina 5K display</li>
+                      <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
+                      <li>AMD Radeon Pro 5300 graphics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="card-grid-style-3">
+                <div class="card-grid-inner">
+                  <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"
+                      data-bs-placement="left"></a><a class="btn btn-wishlist btn-tooltip mb-10"
+                      href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a
+                      class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a
+                      class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview"
+                      data-bs-toggle="modal"></a></div>
+                  <div class="image-box"><span class="label bg-brand-2">-17%</span><a
+                      href="shop-single-product-3.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp7.png') }}" alt="Ecom"></a></div>
+                  <div class="info-right"><a class="font-xs color-gray-500"
+                      href="shop-vendor-single.html">Apple</a><br><a class="color-brand-3 font-sm-bold"
+                      href="shop-single-product-3.html">HP 24mh FHD Monitor - Computer
+                      Monitor</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                    <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+                    <ul class="list-features">
+                      <li>27-inch (diagonal) Retina 5K display</li>
+                      <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
+                      <li>AMD Radeon Pro 5300 graphics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="border-bottom pt-20 mb-40"></div>
+            <h4 class="color-brand-3">Recently viewed items</h4>
+            <div class="row mt-40">
+              <div class="col-lg-3 col-md-6 col-sm-12">
+                <div class="card-grid-style-2 card-grid-none-border hover-up">
+                  <div class="image-box"><a href="shop-single-product-3.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp1.png') }}" alt="Ecom"></a>
+                  </div>
+                  <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a
+                      class="color-brand-3 font-xs-bold" href="shop-single-product-3.html">SAMSUNG Galaxy Tab A7 Lite,
+                      8.7&quot; Tablet 32GB</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-12">
+                <div class="card-grid-style-2 card-grid-none-border hover-up">
+                  <div class="image-box"><a href="shop-single-product-3.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp2.png') }}" alt="Ecom"></a>
+                  </div>
+                  <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a
+                      class="color-brand-3 font-xs-bold" href="shop-single-product-3.html">Class 4K UHD (2160P) LED Roku
+                      Smart TV HDR</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-12">
+                <div class="card-grid-style-2 card-grid-none-border hover-up">
+                  <div class="image-box"><a href="shop-single-product-3.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp1.png') }}" alt="Ecom"></a>
+                  </div>
+                  <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a
+                      class="color-brand-3 font-xs-bold" href="shop-single-product-3.html">HP 24mh FHD Monitor -
+                      Computer
+                      Monitor with 23.8-Inch</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-12">
+                <div class="card-grid-style-2 card-grid-none-border hover-up">
+                  <div class="image-box"><a href="shop-single-product-3.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp2.png') }}" alt="Ecom"></a>
+                  </div>
+                  <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a
+                      class="color-brand-3 font-xs-bold" href="shop-single-product-3.html">Logitech H390 Wired Headset,
+                      Stereo Headphones</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="border-bottom pt-20 mb-40"></div>
+            <h4 class="color-brand-3">Similar products to compare</h4>
+            <div class="list-products-5 mt-20">
+              <div class="card-grid-style-3">
+                <div class="card-grid-inner">
+                  <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"
+                      data-bs-placement="left"></a><a class="btn btn-wishlist btn-tooltip mb-10"
+                      href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a
+                      class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a
+                      class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview"
+                      data-bs-toggle="modal"></a></div>
+                  <div class="image-box"><span class="label bg-brand-2">-17%</span><a
+                      href="shop-single-product-3.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp3.png') }}" alt="Ecom"></a></div>
+                  <div class="info-right"><a class="font-xs color-gray-500"
+                      href="shop-vendor-single.html">Apple</a><br><a class="color-brand-3 font-sm-bold"
+                      href="shop-single-product-3.html">Logitech MK345 Wireless Combo
+                      Full-Sized Keyboard</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                    <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+                    <ul class="list-features">
+                      <li>27-inch (diagonal) Retina 5K display</li>
+                      <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
+                      <li>AMD Radeon Pro 5300 graphics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="card-grid-style-3">
+                <div class="card-grid-inner">
+                  <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"
+                      data-bs-placement="left"></a><a class="btn btn-wishlist btn-tooltip mb-10"
+                      href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a
+                      class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a
+                      class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview"
+                      data-bs-toggle="modal"></a></div>
+                  <div class="image-box"><span class="label bg-brand-2">-17%</span><a
+                      href="shop-single-product-3.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp4.png') }}" alt="Ecom"></a></div>
+                  <div class="info-right"><a class="font-xs color-gray-500"
+                      href="shop-vendor-single.html">Apple</a><br><a class="color-brand-3 font-sm-bold"
+                      href="shop-single-product-3.html">Logitech Brio 4K Webcam, Ultra
+                      4K HD Video Calling</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                    <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+                    <ul class="list-features">
+                      <li>27-inch (diagonal) Retina 5K display</li>
+                      <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
+                      <li>AMD Radeon Pro 5300 graphics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="card-grid-style-3">
+                <div class="card-grid-inner">
+                  <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"
+                      data-bs-placement="left"></a><a class="btn btn-wishlist btn-tooltip mb-10"
+                      href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a
+                      class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a
+                      class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview"
+                      data-bs-toggle="modal"></a></div>
+                  <div class="image-box"><span class="label bg-brand-2">-17%</span><a
+                      href="shop-single-product-3.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp5.png') }}" alt="Ecom"></a></div>
+                  <div class="info-right"><a class="font-xs color-gray-500"
+                      href="shop-vendor-single.html">Apple</a><br><a class="color-brand-3 font-sm-bold"
+                      href="shop-single-product-3.html">HP 24mh FHD Monitor - Computer
+                      Monitor</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                    <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+                    <ul class="list-features">
+                      <li>27-inch (diagonal) Retina 5K display</li>
+                      <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
+                      <li>AMD Radeon Pro 5300 graphics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="card-grid-style-3">
+                <div class="card-grid-inner">
+                  <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"
+                      data-bs-placement="left"></a><a class="btn btn-wishlist btn-tooltip mb-10"
+                      href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a
+                      class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a
+                      class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview"
+                      data-bs-toggle="modal"></a></div>
+                  <div class="image-box"><span class="label bg-brand-2">-17%</span><a
+                      href="shop-single-product-3.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp6.png') }}" alt="Ecom"></a></div>
+                  <div class="info-right"><a class="font-xs color-gray-500"
+                      href="shop-vendor-single.html">Apple</a><br><a class="color-brand-3 font-sm-bold"
+                      href="shop-single-product-3.html">2022 Apple iMac with Retina 5K
+                      Display 8GB RAM</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                    <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+                    <ul class="list-features">
+                      <li>27-inch (diagonal) Retina 5K display</li>
+                      <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
+                      <li>AMD Radeon Pro 5300 graphics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="card-grid-style-3">
+                <div class="card-grid-inner">
+                  <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"
+                      data-bs-placement="left"></a><a class="btn btn-wishlist btn-tooltip mb-10"
+                      href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a
+                      class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a
+                      class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview"
+                      data-bs-toggle="modal"></a></div>
+                  <div class="image-box"><span class="label bg-brand-2">-17%</span><a
+                      href="shop-single-product-3.html"><img
+                        src="{{ url('assets/frontend/images/page/homepage1/imgsp7.png') }}" alt="Ecom"></a></div>
+                  <div class="info-right"><a class="font-xs color-gray-500"
+                      href="shop-vendor-single.html">Apple</a><br><a class="color-brand-3 font-sm-bold"
+                      href="shop-single-product-3.html">Seagate Portable 2TB External
+                      Hard Drive</a>
+                    <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
+                    <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span
+                        class="color-gray-500 price-line">$3225.6</span></div>
+                    <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+                    <ul class="list-features">
+                      <li>27-inch (diagonal) Retina 5K display</li>
+                      <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
+                      <li>AMD Radeon Pro 5300 graphics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="container mt-20">
+      <div class="text-center"><a href="#"><img src="{{ url('assets/frontend/images/page/product/banner-ads.png') }}"
+            alt="Ecom"></a></div>
+    </div>
+    <section class="section-box mt-90 mb-50">
+      <div class="container">
+        <ul class="list-col-5">
+          <li>
+            <div class="item-list">
+              <div class="icon-left"><img src="{{ url('assets/frontend/images/template/delivery.svg') }}" alt="Ecom">
+              </div>
+              <div class="info-right">
+                <h5 class="font-lg-bold color-gray-100">Free Delivery</h5>
+                <p class="font-sm color-gray-500">From all orders over $10</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="item-list">
+              <div class="icon-left"><img src="{{ url('assets/frontend/images/template/support.svg') }}" alt="Ecom">
+              </div>
+              <div class="info-right">
+                <h5 class="font-lg-bold color-gray-100">Support 24/7</h5>
+                <p class="font-sm color-gray-500">Shop with an expert</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="item-list">
+              <div class="icon-left"><img src="{{ url('assets/frontend/images/template/voucher.svg') }}" alt="Ecom">
+              </div>
+              <div class="info-right">
+                <h5 class="font-lg-bold color-gray-100">Gift voucher</h5>
+                <p class="font-sm color-gray-500">Refer a friend</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="item-list">
+              <div class="icon-left"><img src="{{ url('assets/frontend/images/template/return.svg') }}" alt="Ecom">
+              </div>
+              <div class="info-right">
+                <h5 class="font-lg-bold color-gray-100">Return &amp; Refund</h5>
+                <p class="font-sm color-gray-500">Free return over $200</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="item-list">
+              <div class="icon-left"><img src="{{ url('assets/frontend/images/template/secure.svg') }}" alt="Ecom">
+              </div>
+              <div class="info-right">
+                <h5 class="font-lg-bold color-gray-100">Secure payment</h5>
+                <p class="font-sm color-gray-500">100% Protected</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="section-box box-newsletter">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 col-md-7 col-sm-12">
+            <h3 class="color-white">Subscrible &amp; Get <span class="color-warning">10%</span> Discount</h3>
+            <p class="font-lg color-white">Get E-mail updates about our latest shop and <span
+                class="font-lg-bold">special
+                offers.</span></p>
+          </div>
+          <div class="col-lg-4 col-md-5 col-sm-12">
+            <div class="box-form-newsletter mt-15">
+              <form class="form-newsletter">
+                <input class="input-newsletter font-xs" value="" placeholder="Your email Address">
+                <button class="btn btn-brand-2">Sign Up</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="modal fade" id="ModalFiltersForm" tabindex="-1" aria-hidden="true" style="display: none;">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content apply-job-form">
+          <div class="modal-header">
+            <h5 class="modal-title color-gray-1000 filters-icon">Addvance Fillters</h5>
+            <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-30">
+            <div class="row">
+              <div class="col-w-1">
+                <h6 class="color-gray-900 mb-0">Brands</h6>
+                <ul class="list-checkbox">
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox" checked="checked"><span class="text-small">Apple</span><span
+                        class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Samsung</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Baseus</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Remax</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Handtown</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Elecom</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Razer</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Auto Focus</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Nillkin</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Logitech</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">ChromeBook</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                </ul>
+              </div>
+              <div class="col-w-1">
+                <h6 class="color-gray-900 mb-0">Special offers</h6>
+                <ul class="list-checkbox">
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">On sale</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox" checked="checked"><span class="text-small">FREE shipping</span><span
+                        class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Big deals</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Shop Mall</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                </ul>
+                <h6 class="color-gray-900 mb-0 mt-40">Ready to ship in</h6>
+                <ul class="list-checkbox">
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">1 business day</span><span
+                        class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox" checked="checked"><span class="text-small">1&ndash;3 business
+                        days</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">in 1 week</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Shipping now</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                </ul>
+              </div>
+              <div class="col-w-1">
+                <h6 class="color-gray-900 mb-0">Ordering options</h6>
+                <ul class="list-checkbox">
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Accepts gift cards</span><span
+                        class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Customizable</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox" checked="checked"><span class="text-small">Can be gift-wrapped</span><span
+                        class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Installment 0%</span><span
+                        class="checkmark"></span>
+                    </label>
+                  </li>
+                </ul>
+                <h6 class="color-gray-900 mb-0 mt-40">Rating</h6>
+                <ul class="list-checkbox">
+                  <li class="mb-5"><a href="#"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><span class="ml-10 font-xs color-gray-500 d-inline-block align-top">(5
+                        stars)</span></a></li>
+                  <li class="mb-5"><a href="#"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star-gray.svg') }}"
+                        alt="Ecom"><span class="ml-10 font-xs color-gray-500 d-inline-block align-top">(4
+                        stars)</span></a></li>
+                  <li class="mb-5"><a href="#"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star-gray.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star-gray.svg') }}"
+                        alt="Ecom"><span class="ml-10 font-xs color-gray-500 d-inline-block align-top">(3
+                        stars)</span></a></li>
+                  <li class="mb-5"><a href="#"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star-gray.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star-gray.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star-gray.svg') }}"
+                        alt="Ecom"><span class="ml-10 font-xs color-gray-500 d-inline-block align-top">(2
+                        stars)</span></a></li>
+                  <li class="mb-5"><a href="#"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star-gray.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star-gray.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star-gray.svg') }}"
+                        alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star-gray.svg') }}"
+                        alt="Ecom"><span class="ml-10 font-xs color-gray-500 d-inline-block align-top">(1
+                        star)</span></a>
+                  </li>
+                </ul>
+              </div>
+              <div class="col-w-2">
+                <h6 class="color-gray-900 mb-0">Material</h6>
+                <ul class="list-checkbox">
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Nylon (8)</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Tempered Glass (5)</span><span
+                        class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox" checked="checked"><span class="text-small">Liquid Silicone Rubber
+                        (5)</span><span class="checkmark"></span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="cb-container">
+                      <input type="checkbox"><span class="text-small">Aluminium Alloy (3)</span><span
+                        class="checkmark"></span>
+                    </label>
+                  </li>
+                </ul>
+                <h6 class="color-gray-900 mb-20 mt-40">Product tags</h6>
+                <div><a class="btn btn-border mr-5" href="#">Games</a><a class="btn btn-border mr-5"
+                    href="#">Electronics</a><a class="btn btn-border mr-5" href="#">Video</a><a
+                    class="btn btn-border mr-5" href="#">Cellphone</a><a class="btn btn-border mr-5"
+                    href="#">Indoor</a><a class="btn btn-border mr-5" href="#">VGA Card</a><a
+                    class="btn btn-border mr-5" href="#">USB</a><a class="btn btn-border mr-5" href="#">Lightning</a><a
+                    class="btn btn-border mr-5" href="#">Camera</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer justify-content-start pl-30"><a class="btn btn-buy w-auto" href="#">Apply
+              Fillter</a><a class="btn font-sm-bold color-gray-500" href="#">Reset Fillter</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="ModalQuickview" tabindex="-1" aria-hidden="true" style="display: none;">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content apply-job-form">
+          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+          <div class="modal-body p-30">
+            <div class="row">
+              <div class="col-lg-6">
+                <div class="gallery-image">
+                  <div class="galleries-2">
+                    <div class="detail-gallery">
+                      <div class="product-image-slider-2">
+                        <figure class="border-radius-10"><img
+                            src="{{ url('assets/frontend/images/page/product/img-gallery-1.jpg') }}"
+                            alt="product image">
+                        </figure>
+                        <figure class="border-radius-10"><img
+                            src="{{ url('assets/frontend/images/page/product/img-gallery-2.jpg') }}"
+                            alt="product image">
+                        </figure>
+                        <figure class="border-radius-10"><img
+                            src="{{ url('assets/frontend/images/page/product/img-gallery-3.jpg') }}"
+                            alt="product image">
+                        </figure>
+                        <figure class="border-radius-10"><img
+                            src="{{ url('assets/frontend/images/page/product/img-gallery-4.jpg') }}"
+                            alt="product image">
+                        </figure>
+                        <figure class="border-radius-10"><img
+                            src="{{ url('assets/frontend/images/page/product/img-gallery-5.jpg') }}"
+                            alt="product image">
+                        </figure>
+                        <figure class="border-radius-10"><img
+                            src="{{ url('assets/frontend/images/page/product/img-gallery-6.jpg') }}"
+                            alt="product image">
+                        </figure>
+                        <figure class="border-radius-10"><img
+                            src="{{ url('assets/frontend/images/page/product/img-gallery-7.jpg') }}"
+                            alt="product image">
+                        </figure>
+                      </div>
+                    </div>
+                    <div class="slider-nav-thumbnails-2">
+                      <div>
+                        <div class="item-thumb"><img
+                            src="{{ url('assets/frontend/images/page/product/img-gallery-1.jpg') }}"
+                            alt="product image">
+                        </div>
+                      </div>
+                      <div>
+                        <div class="item-thumb"><img
+                            src="{{ url('assets/frontend/images/page/product/img-gallery-2.jpg') }}"
+                            alt="product image">
+                        </div>
+                      </div>
+                      <div>
+                        <div class="item-thumb"><img
+                            src="{{ url('assets/frontend/images/page/product/img-gallery-3.jpg') }}"
+                            alt="product image">
+                        </div>
+                      </div>
+                      <div>
+                        <div class="item-thumb"><img
+                            src="{{ url('assets/frontend/images/page/product/img-gallery-4.jpg') }}"
+                            alt="product image">
+                        </div>
+                      </div>
+                      <div>
+                        <div class="item-thumb"><img
+                            src="{{ url('assets/frontend/images/page/product/img-gallery-5.jpg') }}"
+                            alt="product image">
+                        </div>
+                      </div>
+                      <div>
+                        <div class="item-thumb"><img
+                            src="{{ url('assets/frontend/images/page/product/img-gallery-6.jpg') }}"
+                            alt="product image">
+                        </div>
+                      </div>
+                      <div>
+                        <div class="item-thumb"><img
+                            src="{{ url('assets/frontend/images/page/product/img-gallery-7.jpg') }}"
+                            alt="product image">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="box-tags">
+                  <div class="d-inline-block mr-25"><span class="font-sm font-medium color-gray-900">Category:</span><a
+                      class="link" href="#">Smartphones</a></div>
+                  <div class="d-inline-block"><span class="font-sm font-medium color-gray-900">Tags:</span><a
+                      class="link" href="#">Blue</a>,<a class="link" href="#">Smartphone</a></div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="product-info">
+                  <h5 class="mb-15">SAMSUNG Galaxy S22 Ultra, 8K Camera & Video, Brightest Display Screen, S Pen Pro
+                  </h5>
+                  <div class="info-by"><span class="bytext color-gray-500 font-xs font-medium">by</span><a
+                      class="byAUthor color-gray-900 font-xs font-medium" href="shop-vendor-list.html"> Ecom Tech</a>
+                    <div class="rating d-inline-block"><img
+                        src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img
+                        src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img
+                        src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img
+                        src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img
+                        src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span
+                        class="font-xs color-gray-500 font-medium"> (65 reviews)</span></div>
+                  </div>
+                  <div class="border-bottom pt-10 mb-20"></div>
+                  <div class="box-product-price">
+                    <h3 class="color-brand-3 price-main d-inline-block mr-10">$2856.3</h3><span
+                      class="color-gray-500 price-line font-xl line-througt">$3225.6</span>
+                  </div>
+                  <div class="product-description mt-10 color-gray-900">
+                    <ul class="list-dot">
+                      <li>8k super steady video</li>
+                      <li>Nightography plus portait mode</li>
+                      <li>50mp photo resolution plus bright display</li>
+                      <li>Adaptive color contrast</li>
+                      <li>premium design & craftmanship</li>
+                      <li>Long lasting battery plus fast charging</li>
+                    </ul>
+                  </div>
+                  <div class="box-product-color mt-10">
+                    <p class="font-sm color-gray-900">Color:<span class="color-brand-2 nameColor">Pink Gold</span></p>
+                    <ul class="list-colors">
+                      <li class="disabled"><img src="{{ url('assets/frontend/images/page/product/img-gallery-1.jpg') }}"
+                          alt="Ecom" title="Pink"></li>
+                      <li><img src="{{ url('assets/frontend/images/page/product/img-gallery-2.jpg') }}" alt="Ecom"
+                          title="Gold"></li>
+                      <li><img src="{{ url('assets/frontend/images/page/product/img-gallery-3.jpg') }}" alt="Ecom"
+                          title="Pink Gold"></li>
+                      <li><img src="{{ url('assets/frontend/images/page/product/img-gallery-4.jpg') }}" alt="Ecom"
+                          title="Silver"></li>
+                      <li class="active"><img src="{{ url('assets/frontend/images/page/product/img-gallery-5.jpg') }}"
+                          alt="Ecom" title="Pink Gold"></li>
+                      <li class="disabled"><img src="{{ url('assets/frontend/images/page/product/img-gallery-6.jpg') }}"
+                          alt="Ecom" title="Black"></li>
+                      <li class="disabled"><img src="{{ url('assets/frontend/images/page/product/img-gallery-7.jpg') }}"
+                          alt="Ecom" title="Red"></li>
+                    </ul>
+                  </div>
+                  <div class="box-product-style-size mt-10">
+                    <div class="row">
+                      <div class="col-lg-12 mb-10">
+                        <p class="font-sm color-gray-900">Style:<span class="color-brand-2 nameStyle">S22</span></p>
+                        <ul class="list-styles">
+                          <li class="disabled" title="S22 Ultra">S22 Ultra</li>
+                          <li class="active" title="S22">S22</li>
+                          <li title="S22 + Standing Cover">S22 + Standing Cover</li>
+                        </ul>
+                      </div>
+                      <div class="col-lg-12 mb-10">
+                        <p class="font-sm color-gray-900">Size:<span class="color-brand-2 nameSize">512GB</span></p>
+                        <ul class="list-sizes">
+                          <li class="disabled" title="1GB">1GB</li>
+                          <li class="active" title="512 GB">512 GB</li>
+                          <li title="256 GB">256 GB</li>
+                          <li title="128 GB">128 GB</li>
+                          <li class="disabled" title="64GB">64GB</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="buy-product mt-5">
+                    <p class="font-sm mb-10">Quantity</p>
+                    <div class="box-quantity">
+                      <div class="input-quantity">
+                        <input class="font-xl color-brand-3" type="text" value="1"><span class="minus-cart"></span><span
+                          class="plus-cart"></span>
+                      </div>
+                      <div class="button-buy"><a class="btn btn-cart" href="shop-cart.html">Add to cart</a><a
+                          class="btn btn-buy" href="shop-checkout.html">Buy now</a></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</x-guest-layout>

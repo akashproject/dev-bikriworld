@@ -199,6 +199,7 @@ Route::group(['prefix' => 'administrator'], function () {
 });
 
 Route::get('/', [App\Http\Controllers\IndexController::class, 'index'])->name('website');
+Route::get('/shop', [App\Http\Controllers\ShopController::class, 'index'])->name('shop');
 
 Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified'])->group(function () {
     Route::get('/dashboard', function () {
