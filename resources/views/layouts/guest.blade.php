@@ -1,27 +1,45 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="en">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="msapplication-TileColor" content="#0E0E0E">
+    <meta name="template-color" content="#0E0E0E">
+    <meta name="description" content="Index page">
+    <meta name="keywords" content="index, page">
+    <meta name="author" content="">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/imgs/template/favicon.svg">
+    <link href="{{ url('assets/frontend/css/style.css') }}" rel="stylesheet">
+    <title>{{ config('app.name', 'Laravel') }}</title>
+</head>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+<body>
+    @include('layouts.header')
+    {{ $slot }}
+    @include('layouts.footer')
+    <script src="{{ url('assets/frontend/js/vendors/modernizr-3.6.0.min.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/jquery-3.6.0.min.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/jquery-migrate-3.3.0.min.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/waypoints.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/wow.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/magnific-popup.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/perfect-scrollbar.min.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/select2.min.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/isotope.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/scrollup.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/swiper-bundle.min.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/noUISlider.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/slider.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/counterup.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/jquery.countdown.min.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/jquery.elevatezoom.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/vendors/slick.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/main.js') }}"></script>
+    <script src="{{ url('assets/frontend/js/shop.js') }}"></script>
+</body>
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-        <!-- Styles -->
-        @livewireStyles
-    </head>
-    <body>
-        <div class="font-sans text-gray-900 antialiased">
-            {{ $slot }}
-        </div>
-
-        @livewireScripts
-    </body>
 </html>

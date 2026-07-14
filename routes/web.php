@@ -105,11 +105,11 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::put('/restore-device', [App\Http\Controllers\Administrator\DeviceController::class, 'restore'])->name('admin-restore-device');
         Route::put('/restore-all-device', [App\Http\Controllers\Administrator\DeviceController::class, 'restoreAll'])->name('admin-restore-all-device');
         Route::post('/get-variations-by-arrtibute-id', [App\Http\Controllers\Administrator\DeviceController::class, 'getVariationsByAttributeId'])->name('admin-get-variations-by-attribute-id');
-        Route::post('/generate-device-configurations', [App\Http\Controllers\Administrator\DeviceController::class, 'generateDeviceConfigurations'])->name('admin-generate-device-configurations'); 
+        Route::post('/generate-device-configurations', [App\Http\Controllers\Administrator\DeviceController::class, 'generateDeviceConfigurations'])->name('admin-generate-device-configurations');
         Route::delete('/delete-all-device-configurations', [App\Http\Controllers\Administrator\DeviceController::class, 'deleteAllDeviceConfigurations'])->name('admin-delete-all-device-configurations');
         Route::delete('/delete-device-configuration', [App\Http\Controllers\Administrator\DeviceController::class, 'deleteDeviceConfiguration'])->name('admin-delete-device-configuration');
         Route::put('/bulk-update-configurations', [App\Http\Controllers\Administrator\DeviceController::class, 'bulkUpdateConfigurations'])->name('admin-bulk-update-configurations');
-        Route::post('/assign-device-questions', [App\Http\Controllers\Administrator\DeviceController::class, 'assignDeviceQuestions'])->name('admin-assign-device-questions'); 
+        Route::post('/assign-device-questions', [App\Http\Controllers\Administrator\DeviceController::class, 'assignDeviceQuestions'])->name('admin-assign-device-questions');
         Route::post('/get-questions-by-set-id', [App\Http\Controllers\Administrator\DeviceController::class, 'getQuestionsBySetId'])->name('admin-get-questions-by-set-id');
         Route::delete('/delete-all-device-conditions', [App\Http\Controllers\Administrator\DeviceController::class, 'deleteAllDeviceConditions'])->name('admin-delete-all-device-conditions');
         //Pages
@@ -198,9 +198,7 @@ Route::group(['prefix' => 'administrator'], function () {
     });
 });
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('website');
+Route::get('/', [App\Http\Controllers\IndexController::class, 'index'])->name('website');
 
 Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified'])->group(function () {
     Route::get('/dashboard', function () {
