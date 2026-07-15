@@ -212,7 +212,7 @@ Route::get('/sell-old-used-product', [App\Http\Controllers\CategoryController::c
 Route::get('/buy-old-used-product', [App\Http\Controllers\CategoryController::class, 'buy'])->name('buying-category');
 
 
-Route::get('buy/old-used-product/{slug}', [App\Http\Controllers\ProductController::class, 'show'])->name('show-buying-product');
+Route::get('/buy/old-used-product/{slug}', [App\Http\Controllers\ProductController::class, 'show'])->name('show-buying-product');
 Route::post('/cart/add', [App\Http\Controllers\ProductController::class, 'addToCart'])->name('cart.add');
 Route::get('/cart', [App\Http\Controllers\ProductController::class, 'viewCart'])->name('cart.view');
 Route::post('/cart/remove', [App\Http\Controllers\ProductController::class, 'removeFromCart'])->name('cart.remove');

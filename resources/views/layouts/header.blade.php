@@ -35,7 +35,9 @@
       <div class="container">
         <div class="main-header">
           <div class="header-left">
-            <div class="header-logo"><a class="d-flex" href="index.html"><img alt="Ecom" src="{{ url('assets/frontend/images/template/logo.svg') }}"></a></div>
+            <div class="header-logo">
+              <a class="d-flex" href="{{ route('website') }}"><img alt="Bikri World" src="{{ url('assets/frontend/logo.webp') }}"></a>
+            </div>
             <div class="header-search">
               <div class="box-header-search">
                 <form class="form-search" method="post" action="#">
