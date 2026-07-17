@@ -193,3 +193,20 @@ if (! function_exists('randomString')) {
         return $randomString;
     }
 }
+if (!function_exists('menu')) {
+    function menu($machine_name, $view = 'components.menu')
+    {
+        $menu = \App\Models\Menu::with(['parent_items.children' => function($query) {
+            $query->where('status', 1);
+        }])
+        ->where('machine_name', $machine_name)
+        ->where('status', 1)
+        ->first();
+
+        if (!$menu) {
+            return '';
+        }
+
+        return view($view, ['items' => $menu->parent_items->where('status', 1)])->render();
+    }
+}

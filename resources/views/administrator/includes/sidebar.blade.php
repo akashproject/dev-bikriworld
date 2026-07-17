@@ -134,7 +134,18 @@
             <div data-i18n="Settings">Settings</div>
          </a>
       </li>
-
+      <li class="menu-item {{ request()->routeIs('admin-custom-fields') ? 'active' : '' }}">
+         <a href="{{ route('admin-custom-fields') }}" class="menu-link">
+            <i class="menu-icon tf-icons bx bx-grid-alt"></i>
+            <div data-i18n="Custom Fields">Custom Fields</div>
+         </a>
+      </li>
+      <li class="menu-item {{ request()->routeIs('admin-menus') || request()->routeIs('admin-add-menu') || request()->routeIs('admin-view-menu') || request()->routeIs('admin-menu-builder') ? 'active' : '' }}">
+         <a href="{{ route('admin-menus') }}" class="menu-link">
+            <i class="menu-icon tf-icons bx bx-list-ul"></i>
+            <div data-i18n="Menus">Menus</div>
+         </a>
+      </li>
    </ul>
 </aside>
 <!-- / Menu -->

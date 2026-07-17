@@ -195,6 +195,30 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::delete('/delete-answer', [App\Http\Controllers\Administrator\AnswerController::class, 'delete'])->name('admin-delete-answer');
         Route::put('/restore-answer', [App\Http\Controllers\Administrator\AnswerController::class, 'restore'])->name('admin-restore-answer');
         Route::put('/restore-all-answers', [App\Http\Controllers\Administrator\AnswerController::class, 'restoreAll'])->name('admin-restore-all-answers');
+
+        // Custom Fields (Groups)
+        Route::get('/custom-fields', [App\Http\Controllers\Administrator\CustomFieldGroupsController::class, 'index'])->name('admin-custom-fields');
+        Route::get('/add-custom-field', [App\Http\Controllers\Administrator\CustomFieldGroupsController::class, 'add'])->name('admin-add-custom-field');
+        Route::post('/create-custom-field', [App\Http\Controllers\Administrator\CustomFieldGroupsController::class, 'create'])->name('admin-create-custom-field');
+        Route::get('/view-custom-field/{uuid}', [App\Http\Controllers\Administrator\CustomFieldGroupsController::class, 'show'])->name('admin-show-custom-field');
+        Route::put('/update-custom-field', [App\Http\Controllers\Administrator\CustomFieldGroupsController::class, 'update'])->name('admin-update-custom-field');
+        Route::delete('/delete-custom-field', [App\Http\Controllers\Administrator\CustomFieldGroupsController::class, 'delete'])->name('admin-delete-custom-field');
+        Route::get('/custom-fields/model-records', [App\Http\Controllers\Administrator\CustomFieldGroupsController::class, 'getModelRecords'])->name('admin-custom-field-model-records');
+
+        //Menus
+        Route::get('/menus', [App\Http\Controllers\Administrator\MenuController::class, 'index'])->name('admin-menus');
+        Route::get('/add-menu', [App\Http\Controllers\Administrator\MenuController::class, 'add'])->name('admin-add-menu');
+        Route::post('/create-menu', [App\Http\Controllers\Administrator\MenuController::class, 'create'])->name('admin-create-menu');
+        Route::get('/view-menu/{id}', [App\Http\Controllers\Administrator\MenuController::class, 'show'])->name('admin-view-menu');
+        Route::put('/update-menu', [App\Http\Controllers\Administrator\MenuController::class, 'update'])->name('admin-update-menu');
+        Route::delete('/delete-menu', [App\Http\Controllers\Administrator\MenuController::class, 'delete'])->name('admin-delete-menu');
+        Route::get('/menu-builder/{id}', [App\Http\Controllers\Administrator\MenuController::class, 'builder'])->name('admin-menu-builder');
+        
+        //Menu Items
+        Route::post('/create-menu-item', [App\Http\Controllers\Administrator\MenuItemController::class, 'create'])->name('admin-create-menu-item');
+        Route::put('/update-menu-item', [App\Http\Controllers\Administrator\MenuItemController::class, 'update'])->name('admin-update-menu-item');
+        Route::delete('/delete-menu-item', [App\Http\Controllers\Administrator\MenuItemController::class, 'delete'])->name('admin-delete-menu-item');
+        Route::post('/order-menu-item', [App\Http\Controllers\Administrator\MenuItemController::class, 'order'])->name('admin-order-menu-item');
     });
 });
 
