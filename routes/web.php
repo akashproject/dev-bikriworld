@@ -235,6 +235,9 @@ Route::get('/brand/{slug}', [App\Http\Controllers\CategoryController::class, 'vi
 Route::get('/sell-old-used-product', [App\Http\Controllers\CategoryController::class, 'sell'])->name('selling-category');
 Route::get('/buy-old-used-product', [App\Http\Controllers\CategoryController::class, 'buy'])->name('buying-category');
 
+//Devices
+Route::get('/buy/{slug}/brands', [App\Http\Controllers\CategoryController::class, 'view'])->name('buying-category-brand');
+
 
 Route::get('/buy/old-used-product/{slug}', [App\Http\Controllers\ProductController::class, 'show'])->name('show-buying-product');
 Route::post('/cart/add', [App\Http\Controllers\ProductController::class, 'addToCart'])->name('cart.add');
