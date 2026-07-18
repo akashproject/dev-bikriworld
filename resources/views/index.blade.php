@@ -385,167 +385,21 @@
           <div class="border-bottom pb-25 head-main">
             <h3>Featured Categories</h3>
             <p class="font-base">Choose your necessary products from this feature categories.</p>
-            <!-- Button slider-->
-            <div class="box-button-slider">
-              <div class="swiper-button-next swiper-button-next-group-2"></div>
-              <div class="swiper-button-prev swiper-button-prev-group-2"></div>
-            </div>
-            <!-- End Button slider-->
           </div>
           <div class="mt-10">
             <div class="box-swiper">
-              <div class="swiper-container swiper-group-style-2">
-                <div class="swiper-wrapper pt-5">
-                  <div class="swiper-slide">
-                    <ul class="list-9-col">
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-1.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Air Purifier</a>
-                            <p class="font-xs color-gray-500">1025 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-2.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Women Bags</a>
-                            <p class="font-xs color-gray-500">125 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-3.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Bluetooth</a>
-                            <p class="font-xs color-gray-500">625 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-4.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Electronic</a>
-                            <p class="font-xs color-gray-500">1025 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-5.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Gaming Gear</a>
-                            <p class="font-xs color-gray-500">1025 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-6.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Gaming Chair</a>
-                            <p class="font-xs color-gray-500">1025 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-7.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Home App</a>
-                            <p class="font-xs color-gray-500">1025 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-8.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Kitchen</a>
-                            <p class="font-xs color-gray-500">1025 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-9.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Mobile Gadgets</a>
-                            <p class="font-xs color-gray-500">1025 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-10.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Computers</a>
-                            <p class="font-xs color-gray-500">325 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-11.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Outdoor Camera</a>
-                            <p class="font-xs color-gray-500">1025 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-12.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Entertainment</a>
-                            <p class="font-xs color-gray-500">6536 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-13.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Sport</a>
-                            <p class="font-xs color-gray-500">2458 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-14.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Tablet</a>
-                            <p class="font-xs color-gray-500">2563 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-15.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Television</a>
-                            <p class="font-xs color-gray-500">1025 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-16.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Watches</a>
-                            <p class="font-xs color-gray-500">1254 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-17.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Drone &amp; Flycam</a>
-                            <p class="font-xs color-gray-500">2589 items</p>
-                          </div>
-                        </div>
-                      </li>
-                      <li>
-                        <div class="box-category hover-up">
-                          <div class="image"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-18.png') }}" alt="Ecom"></a></div>
-                          <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="shop-grid.html">Video &amp; Camera</a>
-                            <p class="font-xs color-gray-500">6358 items</p>
-                          </div>
-                        </div>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
+                <ul class="list-9-col">
+                  @foreach(getCategories() as $category)
+                  <li>
+                    <div class="box-category hover-up">
+                      <div class="image"><a href="{{ route('view-category-brands', $category->slug) }}"><img src="{{ url('/public/categories/'.$category->icon.'.png') }}" alt="Ecom"></a></div>
+                      <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="{{ route('view-category-brands', $category->slug) }}">{{ $category->name }}</a>
+                        <p class="font-xs color-gray-500">1025 items</p>
+                      </div>
+                    </div>
+                  </li>
+                  @endforeach
+                </ul>
             </div>
           </div>
         </div>

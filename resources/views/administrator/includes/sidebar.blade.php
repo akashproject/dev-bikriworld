@@ -36,6 +36,18 @@
          </a>
       </li>
       <li class="menu-item">
+         <a href="{{ route('admin-adpages') }}" class="menu-link">
+            <i class="menu-icon tf-icons bx bx-file"></i>
+            <div data-i18n="globe">Ad Page</div>
+         </a>
+      </li>
+      <li class="menu-item">
+         <a href="{{ route('admin-pages') }}" class="menu-link">
+            <i class="menu-icon tf-icons bx bx-file"></i>
+            <div data-i18n="globe">Pages</div>
+         </a>
+      </li>
+      <li class="menu-item">
          <a href="javascript:void(0)" class="menu-link menu-toggle">
             <i class="menu-icon tf-icons bx bx-mobile"></i>
             <div data-i18n="Items">Items</div>

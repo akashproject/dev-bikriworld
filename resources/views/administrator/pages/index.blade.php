@@ -1,5 +1,4 @@
-@extends('administrator.layouts.admin')
-@section('content')
+<x-admin-layout>
 <div class="col-12">
 	<div class="card">
 		<div class="card-header d-flex flex-wrap justify-content-between gap-3">
@@ -74,11 +73,7 @@
 		</div>
 	</div>
 </div>
-@endsection
-@section('script')
-<!-- ============================================================== -->
-<!-- CHARTS -->
-@endsection
+</x-admin-layout>
 
 
 

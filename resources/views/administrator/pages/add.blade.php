@@ -1,8 +1,4 @@
-@extends('administrator.layouts.admin')
-
-
-
-@section('content')
+<x-admin-layout>
 
 <div class="col-12">
 
@@ -198,26 +194,6 @@
 	</div>
 
 </div>              
-
-
-
-@endsection
-
-
-
-@section('script')
-
-
-
-<!-- ============================================================== -->
-
-
-
-<!-- CHARTS -->
-
-
-
-@endsection
-
+</x-admin-layout>
 
 

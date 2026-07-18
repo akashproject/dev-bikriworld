@@ -51,18 +51,6 @@
               <div class="burger-icon burger-icon-white"><span class="burger-icon-top"></span><span class="burger-icon-mid"></span><span class="burger-icon-bottom"></span></div>
             </div>
             <div class="header-shop">
-              <div class="d-inline-block box-dropdown-cart"><span class="font-lg icon-list icon-account"><span>Account</span></span>
-                <div class="dropdown-account">
-                  <ul>
-                    <li><a href="page-account.html">My Account</a></li>
-                    <li><a href="page-account.html">Order Tracking</a></li>
-                    <li><a href="page-account.html">My Orders</a></li>
-                    <li><a href="page-account.html">My Wishlist</a></li>
-                    <li><a href="page-account.html">Setting</a></li>
-                    <li><a href="page-login.html">Sign out</a></li>
-                  </ul>
-                </div>
-              </div><a class="font-lg icon-list icon-wishlist" href="shop-wishlist.html"><span>Wishlist</span><span class="number-item font-xs">5</span></a>
               <div class="d-inline-block box-dropdown-cart"><span class="font-lg icon-list icon-cart"><span>Cart</span><span class="number-item font-xs">2</span></span>
                 <div class="dropdown-cart">
                   <div class="item-cart mb-20">
@@ -89,7 +77,20 @@
                     </div>
                   </div>
                 </div>
-              </div><a class="font-lg icon-list icon-compare" href="shop-compare.html"><span>Compare</span></a>
+              </div>
+              <div class="d-inline-block box-dropdown-cart"><span class="font-lg icon-list icon-account"><span>Account</span></span>
+                <div class="dropdown-account">
+                  <ul>
+                    <li><a href="page-account.html">My Account</a></li>
+                    <li><a href="page-account.html">Order Tracking</a></li>
+                    <li><a href="page-account.html">My Orders</a></li>
+                    <li><a href="page-account.html">My Wishlist</a></li>
+                    <li><a href="page-account.html">Setting</a></li>
+                    <li><a href="page-login.html">Sign out</a></li>
+                  </ul>
+                </div>
+              </div>
+              
             </div>
           </div>
         </div>

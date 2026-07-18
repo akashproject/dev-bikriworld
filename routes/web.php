@@ -6,6 +6,27 @@ Route::group(['prefix' => 'administrator'], function () {
     Route::group(['middleware' => ['auth:sanctum', config('jetstream.auth_session'), 'verified', 'role:super-admin|admin']], function () {
         Route::get('/', [App\Http\Controllers\Administrator\IndexController::class, 'dashboard'])->name('admin-dashboard');
 
+        //Pages
+        Route::get('/pages', [App\Http\Controllers\Administrator\PageController::class, 'index'])->name('admin-pages');
+        Route::get('/trash-pages', [App\Http\Controllers\Administrator\PageController::class, 'trash'])->name('admin-trash-pages');
+        Route::get('/page/{uuid}', [App\Http\Controllers\Administrator\PageController::class, 'show'])->name('admin-page');
+        Route::get('/add-page', [App\Http\Controllers\Administrator\PageController::class, 'add'])->name('admin-add-page');
+        Route::post('/create-page', [App\Http\Controllers\Administrator\PageController::class, 'create'])->name('admin-create-page');
+        Route::put('/update-page', [App\Http\Controllers\Administrator\PageController::class, 'update'])->name('admin-update-page');
+        Route::delete('/delete-page', [App\Http\Controllers\Administrator\PageController::class, 'delete'])->name('admin-delete-page');
+        Route::put('/restore-page', [App\Http\Controllers\Administrator\PageController::class, 'restore'])->name('admin-restore-page');
+        Route::put('/restore-all-page', [App\Http\Controllers\Administrator\PageController::class, 'restoreAll'])->name('admin-restore-all-page');
+
+        //Adpages
+        Route::get('/adpages', [App\Http\Controllers\Administrator\AdpageController::class, 'index'])->name('admin-adpages');
+        Route::get('/trash-adpages', [App\Http\Controllers\Administrator\AdpageController::class, 'trash'])->name('admin-trash-adpages');
+        Route::get('/adpage/{uuid}', [App\Http\Controllers\Administrator\AdpageController::class, 'show'])->name('admin-adpage');
+        Route::post('/create-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'create'])->name('admin-create-adpage');
+        Route::put('/update-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'update'])->name('admin-update-adpage');
+        Route::delete('/delete-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'delete'])->name('admin-delete-adpage');
+        Route::put('/restore-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'restore'])->name('admin-restore-adpage');
+        Route::put('/restore-all-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'restoreAll'])->name('admin-restore-all-adpage');
+
         //Items
         Route::get('/items', [App\Http\Controllers\Administrator\ItemController::class, 'index'])->name('admin-items');
         Route::get('/import-items', [App\Http\Controllers\Administrator\ItemController::class, 'import'])->name('admin-import-items');
@@ -112,25 +133,7 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::post('/assign-device-questions', [App\Http\Controllers\Administrator\DeviceController::class, 'assignDeviceQuestions'])->name('admin-assign-device-questions');
         Route::post('/get-questions-by-set-id', [App\Http\Controllers\Administrator\DeviceController::class, 'getQuestionsBySetId'])->name('admin-get-questions-by-set-id');
         Route::delete('/delete-all-device-conditions', [App\Http\Controllers\Administrator\DeviceController::class, 'deleteAllDeviceConditions'])->name('admin-delete-all-device-conditions');
-        //Pages
-        Route::get('/pages', [App\Http\Controllers\Administrator\PageController::class, 'index'])->name('admin-pages');
-        Route::get('/trash-pages', [App\Http\Controllers\Administrator\PageController::class, 'trash'])->name('admin-trash-pages');
-        Route::get('/page/{uuid}', [App\Http\Controllers\Administrator\PageController::class, 'show'])->name('admin-page');
-        Route::post('/create-page', [App\Http\Controllers\Administrator\PageController::class, 'create'])->name('admin-create-page');
-        Route::put('/update-page', [App\Http\Controllers\Administrator\PageController::class, 'update'])->name('admin-update-page');
-        Route::delete('/delete-page', [App\Http\Controllers\Administrator\PageController::class, 'delete'])->name('admin-delete-page');
-        Route::put('/restore-page', [App\Http\Controllers\Administrator\PageController::class, 'restore'])->name('admin-restore-page');
-        Route::put('/restore-all-page', [App\Http\Controllers\Administrator\PageController::class, 'restoreAll'])->name('admin-restore-all-page');
-
-        //Adpages
-        Route::get('/adpages', [App\Http\Controllers\Administrator\AdpageController::class, 'index'])->name('admin-adpages');
-        Route::get('/trash-adpages', [App\Http\Controllers\Administrator\AdpageController::class, 'trash'])->name('admin-trash-adpages');
-        Route::get('/adpage/{uuid}', [App\Http\Controllers\Administrator\AdpageController::class, 'show'])->name('admin-adpage');
-        Route::post('/create-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'create'])->name('admin-create-adpage');
-        Route::put('/update-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'update'])->name('admin-update-adpage');
-        Route::delete('/delete-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'delete'])->name('admin-delete-adpage');
-        Route::put('/restore-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'restore'])->name('admin-restore-adpage');
-        Route::put('/restore-all-adpage', [App\Http\Controllers\Administrator\AdpageController::class, 'restoreAll'])->name('admin-restore-all-adpage');
+        
 
         //Media
         Route::get('/media', [App\Http\Controllers\Administrator\MediaController::class, 'index'])->name('admin-media');
@@ -223,7 +226,7 @@ Route::group(['prefix' => 'administrator'], function () {
 });
 
 Route::get('/', [App\Http\Controllers\IndexController::class, 'index'])->name('website');
-Route::get('/shop', [App\Http\Controllers\ShopController::class, 'index'])->name('shop');
+Route::get('/buy-refurbished-items', [App\Http\Controllers\ShopController::class, 'index'])->name('shop');
 
 Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified'])->group(function () {
     Route::get('/dashboard', function () {
@@ -236,7 +239,7 @@ Route::get('/sell-old-used-product', [App\Http\Controllers\CategoryController::c
 Route::get('/buy-old-used-product', [App\Http\Controllers\CategoryController::class, 'buy'])->name('buying-category');
 
 //Devices
-Route::get('/buy/{slug}/brands', [App\Http\Controllers\CategoryController::class, 'view'])->name('buying-category-brand');
+Route::get('/buy-refurbished-items/{slug}/brands', [App\Http\Controllers\CategoryController::class, 'view'])->name('view-category-brands');
 
 
 Route::get('/buy/old-used-product/{slug}', [App\Http\Controllers\ProductController::class, 'show'])->name('show-buying-product');

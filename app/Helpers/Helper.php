@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Cache;
 use Spatie\Permission\Models\Permission;
 use App\Models\Setting;
 use App\Models\Variation;
+use App\Models\Category;
 
 if (! function_exists('check_device')) {
     function check_device($param = null){
@@ -112,7 +113,7 @@ if (! function_exists('getCategoryMenu')) {
 
 if (! function_exists('getCategories')) {
     function getCategories($params = null){
-        $categories = DB::table('categories')->get();
+        $categories = Category::where('status',"1")->get();
         return $categories;
     }
 }
