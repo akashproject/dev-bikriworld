@@ -157,4 +157,33 @@
 			</div>
 		</form>
 	</div>
+
+	@section('script')
+	<script>
+		$(document).ready(function() {
+			// Initialize Select2 searchable dropdown for Item selection
+			$('#item_id').select2({
+				placeholder: "Select Item",
+				allowClear: true,
+				width: '100%'
+			});
+
+			// Trigger event/functionality on item selection
+			$('#item_id').on('change select2:select', function(e) {
+				var selectedItemId = $(this).val();
+				var selectedItemText = $(this).find("option:selected").text().trim();
+				
+				if (selectedItemId) {
+					console.log("Item Selected ID:", selectedItemId);
+					console.log("Item Selected Name:", selectedItemText);
+
+					// Example: Auto-fill Title if empty when item is selected
+					if ($('#title').val() === '') {
+						$('#title').val(selectedItemText);
+					}
+				}
+			});
+		});
+	</script>
+	@endsection
 </x-admin-layout>

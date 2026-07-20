@@ -9,7 +9,7 @@ Route::group(['prefix' => 'administrator'], function () {
         //Pages
         Route::get('/pages', [App\Http\Controllers\Administrator\PageController::class, 'index'])->name('admin-pages');
         Route::get('/trash-pages', [App\Http\Controllers\Administrator\PageController::class, 'trash'])->name('admin-trash-pages');
-        Route::get('/page/{uuid}', [App\Http\Controllers\Administrator\PageController::class, 'show'])->name('admin-page');
+        Route::get('/page/{uuid}', [App\Http\Controllers\Administrator\PageController::class, 'show'])->name('admin-view-page');
         Route::get('/add-page', [App\Http\Controllers\Administrator\PageController::class, 'add'])->name('admin-add-page');
         Route::post('/create-page', [App\Http\Controllers\Administrator\PageController::class, 'create'])->name('admin-create-page');
         Route::put('/update-page', [App\Http\Controllers\Administrator\PageController::class, 'update'])->name('admin-update-page');
@@ -226,7 +226,7 @@ Route::group(['prefix' => 'administrator'], function () {
 });
 
 Route::get('/', [App\Http\Controllers\IndexController::class, 'index'])->name('website');
-Route::get('/buy-refurbished-items', [App\Http\Controllers\ShopController::class, 'index'])->name('shop');
+Route::get('/{slug}', [App\Http\Controllers\PageController::class, 'index'])->where('slug', '([A-Za-z0-9\-]+)')->name('page');
 
 Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified'])->group(function () {
     Route::get('/dashboard', function () {

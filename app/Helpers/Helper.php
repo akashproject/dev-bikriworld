@@ -7,6 +7,7 @@ use Spatie\Permission\Models\Permission;
 use App\Models\Setting;
 use App\Models\Variation;
 use App\Models\Category;
+use App\Models\Product;
 
 if (! function_exists('check_device')) {
     function check_device($param = null){
@@ -140,6 +141,13 @@ if (! function_exists('getServicesByVisibility')) {
         }
         $services = $services->where('featured_visibility',"1")->get();
         return $services;
+    }
+}
+
+if (! function_exists('products')) {
+    function products(){
+        $products = Product::paginate(20);
+        return $products;
     }
 }
 

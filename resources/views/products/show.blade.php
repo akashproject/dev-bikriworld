@@ -405,229 +405,161 @@
         </div>
       </div>
     </div>
+    
     <section class="section-box shop-template">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-12">
-            <h3 class="color-brand-3 mb-5 mw-80">{{ $product->title }}</h3>
-            <div class="row">
-              <div class="col-xl-6 col-lg-7 col-md-8 col-sm-7 text-center text-sm-start mb-mobile"><span
-                  class="bytext color-gray-500 font-xs font-medium">by</span><a
-                  class="byAUthor color-gray-900 font-xs font-medium" href="shop-vendor-single.html"> Ecom Tech</a>
-                <div class="rating mt-5 d-inline-block mr-20"><img
-                    src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img
-                    src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img
-                    src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img
-                    src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img
-                    src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span
-                    class="font-xs color-gray-500 font-medium"> (65 reviews)</span></div>
-                <div class="sku-product d-inline-block"><span class="font-sm color-brand-3 font-medium">SKU:</span><span
-                    class="font-sm color-gray-500"> EcomTech13689</span></div>
-              </div>
-              <div class="col-xl-6 col-lg-5 col-md-4 col-sm-5 text-center text-sm-end">
-                <div class="d-inline-block"><a class="mr-20" href="shop-wishlist.html"><span
-                      class="btn btn-wishlist mr-5 opacity-100 transform-none"></span><span
-                      class="font-md color-gray-900">Add to Wish list</span></a><a href="shop-compare.html"><span
-                      class="btn btn-compare mr-5 opacity-100 transform-none"></span><span
-                      class="font-md color-gray-900">Add to Compare</span></a>
-                  <div class="d-inline-block align-middle ml-50">
-                    <div class="share-link"><span
-                        class="font-md-bold color-brand-3 mr-15 d-none d-lg-inline-block">Share</span><a
-                        class="facebook hover-up" href="#"></a><a class="printest hover-up" href="#"></a><a
-                        class="twitter hover-up" href="#"></a><a class="instagram hover-up" href="#"></a></div>
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-5">
+              <div class="gallery-image">
+                <div class="galleries">
+                  <div class="detail-gallery">
+                    <label class="label">-17%</label>
+                    <div class="product-image-slider">
+                      <figure class="border-radius-10"><img src="{{ url('assets/frontend/images/page/product/img-gallery-1.jpg') }}" alt="product image"></figure>
+                      <figure class="border-radius-10"><img src="{{ url('assets/frontend/images/page/product/img-gallery-2.jpg') }}" alt="product image"></figure>
+                      <figure class="border-radius-10"><img src="{{ url('assets/frontend/images/page/product/img-gallery-3.jpg') }}" alt="product image"></figure>
+                      <figure class="border-radius-10"><img src="{{ url('assets/frontend/images/page/product/img-gallery-4.jpg') }}" alt="product image"></figure>
+                      <figure class="border-radius-10"><img src="{{ url('assets/frontend/images/page/product/img-gallery-5.jpg') }}" alt="product image"></figure>
+                      <figure class="border-radius-10"><img src="{{ url('assets/frontend/images/page/product/img-gallery-6.jpg') }}" alt="product image"></figure>
+                       <figure class="border-radius-10"><img src="{{ url('assets/frontend/images/page/product/img-gallery-7.jpg') }}" alt="product image"></figure>
+                    </div>
                   </div>
-                </div>
-              </div>
-            </div>
-            <div class="border-bottom pt-10 mb-20"></div>
-          </div>
-          <div class="col-lg-5">
-
-            <div class="gallery-image">
-              <div class="galleries">
-                <div class="detail-gallery">
-                  <span x-show="activeVariant?.stock > 0" class="label bg-success text-white" x-cloak
-                    style="z-index: 10;">In Stock</span>
-                  <span x-show="activeVariant && activeVariant?.stock <= 0" class="label bg-danger text-white" x-cloak
-                    style="z-index: 10;">Out of Stock</span>
-
-                  <div class="product-image-slider-dynamic"
-                    style="position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f8f9fa;">
-                    <template x-if="activeVariant?.video_url">
-                      <video :src="activeVariant.video_url" controls
-                        style="width: 100%; height: 100%; object-fit: cover;"></video>
-                    </template>
-                    <template x-if="!activeVariant?.video_url && activeVariant?.featured_image_url">
-                      <img :src="activeVariant.featured_image_url" alt="{{ $product->title }}"
-                        style="width: 100%; height: 100%; object-fit: cover;" />
-                    </template>
-                    <template
-                      x-if="!activeVariant?.video_url && !activeVariant?.featured_image_url && {{ $product->featured_image ? 'true' : 'false' }}">
-                      <img src="{{ $product->featured_image }}" alt="{{ $product->title }}"
-                        style="width: 100%; height: 100%; object-fit: cover;" />
-                    </template>
-                    <template
-                      x-if="!activeVariant?.video_url && !activeVariant?.featured_image_url && {{ $product->featured_image ? 'false' : 'true' }}">
-                      <span style="color: #ccc;">No image available</span>
-                    </template>
+                  <div class="slider-nav-thumbnails">
+                    <div>
+                      <div class="item-thumb"><img src="{{ url('assets/frontend/images/page/product/img-gallery-1.jpg') }}" alt="product image"></div>
+                    </div>
+                    <div>
+                      <div class="item-thumb"><img src="{{ url('assets/frontend/images/page/product/img-gallery-2.jpg') }}" alt="product image"></div>
+                    </div>
+                    <div>
+                      <div class="item-thumb"><img src="{{ url('assets/frontend/images/page/product/img-gallery-3.jpg') }}" alt="product image"></div>
+                    </div>
+                    <div>
+                      <div class="item-thumb"><img src="{{ url('assets/frontend/images/page/product/img-gallery-4.jpg') }}" alt="product image"></div>
+                    </div>
+                    <div>
+                      <div class="item-thumb"><img src="{{ url('assets/frontend/images/page/product/img-gallery-5.jpg') }}" alt="product image"></div>
+                    </div>
+                    <div>
+                      <div class="item-thumb"><img src="{{ url('assets/frontend/images/page/product/img-gallery-6.jpg') }}" alt="product image"></div>
+                    </div>
+                    <div>
+                      <div class="item-thumb"><img src="{{ url('assets/frontend/images/page/product/img-gallery-7.jpg') }}" alt="product image"></div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-
-            <div class="box-tags mt-15 mb-30">
-              <div class="d-inline-block mr-25"><span class="font-sm font-medium color-gray-900">Category:</span><a
-                  class="link" href="#">Smartphones</a></div>
-              <div class="d-inline-block"><span class="font-sm font-medium color-gray-900">Tags:</span><a class="link"
-                  href="#">Blue</a>,<a class="link" href="#">Smartphone</a></div>
-            </div>
-          </div>
-          <div class="col-lg-7">
-            <div class="row">
-              <div class="col-lg-7 col-md-7 mb-30">
-
-                <div class="box-product-price">
-                  <h3 class="color-brand-3 price-main d-inline-block mr-10" x-show="activeVariant" x-cloak>&#x20B9;<span
-                      x-text="activeVariant ? Number(activeVariant.sale_price).toLocaleString('en-IN') : ''"></span>
-                  </h3>
-                  <span class="color-gray-500 price-line font-xl line-througt"
-                    x-show="activeVariant && {{ $product->mrp }} > activeVariant?.price" x-cloak>&#x20B9;<span
-                      x-text="activeVariant.price"></span></span>
-                  <span x-show="!activeVariant" class="text-danger font-sm" x-cloak>This combination is not available.
-                    Please choose other options.</span>
+            <div class="col-lg-7">
+              <h3 class="color-brand-3 mb-25">{{ $product->title }}</h3>
+              <div class="row align-items-center">
+                <div class="col-lg-4 col-md-4 col-sm-3 mb-mobile"><span class="bytext color-gray-500 font-xs font-medium">by</span><a class="byAUthor color-gray-900 font-xs font-medium" href="shop-vendor-single.html"> Ecom Tech</a>
+                  <div class="rating mt-5"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500 font-medium"> (65 reviews)</span></div>
                 </div>
-
-                <div class="box-progress-product mt-15 mb-20">
-                  <div class="progress mb-5">
-                    <div class="progress-bar" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0"
-                      aria-valuemax="100"></div>
-                  </div><span class="font-xs color-gray-500">Sold: 135/320</span>
-                </div>
-                <div class="product-description color-gray-900 mb-30">
-                  <ul class="list-dot">
-                    <li>8k super steady video</li>
-                    <li>Nightography plus portait mode</li>
-                    <li>50mp photo resolution plus bright display</li>
-                    <li>Adaptive color contrast</li>
-                    <li>premium design & craftmanship</li>
-                    <li>Long lasting battery plus fast charging</li>
-                  </ul>
-                </div>
-
-                <div class="box-product-style-size mt-30">
-                  <div class="row">
-                    @foreach($options as $key => $values)
-                      <div class="col-lg-12 mb-20">
-                        <p class="font-sm color-gray-900">{{ $key }}: <span class="color-brand-2 nameStyle"
-                            x-text="selected['{{ $key }}']"></span></p>
-                        <ul class="list-styles" style="display: flex; gap: 10px; flex-wrap: wrap;">
-                          @foreach($values as $value)
-                            <li @click="selectOption('{{ $key }}', '{{ $value }}')"
-                              :class="selected['{{ $key }}'] === '{{ $value }}' ? 'active' : ''"
-                              style="cursor: pointer; padding: 5px 15px; border: 1px solid #ddd; border-radius: 5px; list-style: none;">
-                              {{ $value }}
-                            </li>
-                          @endforeach
-                        </ul>
-                      </div>
-                    @endforeach
-                  </div>
-                </div>
-
-
-                <div class="buy-product mt-25" x-show="activeVariant?.stock > 0" x-cloak>
-                  <div class="box-quantity">
-                    <div class="input-quantity">
-                      <input class="font-xl color-brand-3" type="text" x-model="quantity" readonly>
-                      <span class="minus-cart" @click="decrementQty"></span>
-                      <span class="plus-cart" @click="incrementQty"></span>
-                    </div>
-                  </div>
-                  <div class="button-buy">
-                    <button class="btn btn-cart" @click="addToCart" :disabled="loading" style="cursor: pointer;">
-                      <span x-text="loading ? 'Adding...' : 'Add to Cart'"></span>
-                    </button>
-                  </div>
-                </div>
-
+                <div class="col-lg-8 col-md-8 col-sm-9 text-start text-sm-end"><a class="mr-20" href="shop-wishlist.html"><span class="btn btn-wishlist mr-5 opacity-100 transform-none"></span><span class="font-md color-gray-900">Add to Wish list</span></a><a href="shop-compare.html"><span class="btn btn-compare mr-5 opacity-100 transform-none"></span><span class="font-md color-gray-900">Add to Compare</span></a></div>
               </div>
-              <div class="col-lg-5 col-md-5">
-                <div class="pl-30 pl-mb-0">
-                  <div class="box-featured-product">
-                    <div class="item-featured">
-                      <div class="featured-icon"><img
-                          src="{{ url('assets/frontend/images/page/product/delivery.svg') }}" alt="Ecom"></div>
-                      <div class="featured-info"><span class="font-sm-bold color-gray-1000">Free Delivery</span>
-                        <p class="font-sm color-gray-500 font-medium">From all orders over $10</p>
-                      </div>
-                    </div>
-                    <div class="item-featured">
-                      <div class="featured-icon"><img src="{{ url('assets/frontend/images/page/product/support.svg') }}"
-                          alt="Ecom"></div>
-                      <div class="featured-info"><span class="font-sm-bold color-gray-1000">Support 24/7</span>
-                        <p class="font-sm color-gray-500 font-medium">Shop with an expert</p>
-                      </div>
-                    </div>
-                    <div class="item-featured">
-                      <div class="featured-icon"><img src="{{ url('assets/frontend/images/page/product/return.svg') }}"
-                          alt="Ecom"></div>
-                      <div class="featured-info"><span class="font-sm-bold color-gray-1000">Return & Refund</span>
-                        <p class="font-sm color-gray-500 font-medium">Free return over $200</p>
-                      </div>
-                    </div>
-                    <div class="item-featured">
-                      <div class="featured-icon"><img src="{{ url('assets/frontend/images/page/product/payment.svg') }}"
-                          alt="Ecom"></div>
-                      <div class="featured-info"><span class="font-sm-bold color-gray-1000">Secure payment</span>
-                        <p class="font-sm color-gray-500 font-medium">100% Protected</p>
-                      </div>
-                    </div>
+              <div class="border-bottom pt-10 mb-20"></div>
+              <div class="box-product-price">
+                <h3 class="color-brand-3 price-main d-inline-block mr-10">$2856.3</h3><span class="color-gray-500 price-line font-xl line-througt">$3225.6</span>
+              </div>
+              <div class="product-description mt-20 color-gray-900">
+                <div class="row">
+                  <div class="col-lg-6 col-md-6 col-sm-12">
+                    <ul class="list-dot">
+                      <li>8k super steady video</li>
+                      <li>Nightography plus portait mode</li>
+                      <li>50mp photo resolution plus bright display</li>
+                    </ul>
                   </div>
-                  <div class="box-sidebar-product">
-                    <div class="banner-right h-500 text-center mb-30 banner-right-product"><span
-                        class="text-no font-11">No.9</span>
-                      <h5 class="font-md-bold mt-10">Sensitive Touch<br class="d-none d-lg-block">without fingerprint
-                      </h5>
-                      <p class="text-desc font-xs mt-10">Smooth handle and accurate click</p>
+                  <div class="col-lg-6 col-md-6 col-sm-12">
+                    <ul class="list-dot">
+                      <li>Adaptive color contrast</li>
+                      <li>premium design & craftmanship</li>
+                      <li>Long lasting battery plus fast charging</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="box-product-color mt-20">
+                <p class="font-sm color-gray-900">Color:<span class="color-brand-2 nameColor">Pink Gold</span></p>
+                <ul class="list-colors">
+                  <li class="disabled"><img src="{{ url('assets/frontend/images/page/product/img-gallery-1.jpg') }}" alt="Ecom" title="Pink"></li>
+                  <li><img src="{{ url('assets/frontend/images/page/product/img-gallery-2.jpg') }}" alt="Ecom" title="Gold"></li>
+                  <li><img src="{{ url('assets/frontend/images/page/product/img-gallery-3.jpg') }}" alt="Ecom" title="Pink Gold"></li>
+                  <li><img src="{{ url('assets/frontend/images/page/product/img-gallery-4.jpg') }}" alt="Ecom" title="Silver"></li>
+                  <li class="active"><img src="{{ url('assets/frontend/images/page/product/img-gallery-5.jpg') }}" alt="Ecom" title="Pink Gold"></li>
+                  <li class="disabled"><img src="{{ url('assets/frontend/images/page/product/img-gallery-6.jpg') }}" alt="Ecom" title="Black"></li>
+                  <li class="disabled"><img src="{{ url('assets/frontend/images/page/product/img-gallery-7.jpg') }}" alt="Ecom" title="Red"></li>
+                </ul>
+              </div>
+              <div class="box-product-style-size mt-20">
+                <div class="row">
+                  <div class="col-lg-6 col-md-6 mb-20">
+                    <p class="font-sm color-gray-900">Style:<span class="color-brand-2 nameStyle">S22</span></p>
+                    <ul class="list-styles">
+                      <li class="disabled" title="S22 Ultra">S22 Ultra</li>
+                      <li class="active" title="S22">S22</li>
+                      <li title="S22 + Standing Cover">S22 + Standing Cover</li>
+                    </ul>
+                  </div>
+                  <div class="col-lg-6 col-md-6 mb-20">
+                    <p class="font-sm color-gray-900">Size:<span class="color-brand-2 nameSize">512GB</span></p>
+                    <ul class="list-sizes">
+                      <li class="disabled" title="1GB">1GB</li>
+                      <li class="active" title="512 GB">512 GB</li>
+                      <li title="256 GB">256 GB</li>
+                      <li title="128 GB">128 GB</li>
+                      <li class="disabled" title="64GB">64GB</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="buy-product mt-30">
+                <p class="font-sm mb-20">Quantity</p>
+                <div class="box-quantity">
+                  <div class="input-quantity">
+                    <input class="font-xl color-brand-3" type="text" value="1"><span class="minus-cart"></span><span class="plus-cart"></span>
+                  </div>
+                  <div class="button-buy"><a class="btn btn-cart" href="shop-cart.html">Add to cart</a><a class="btn btn-buy" href="shop-checkout.html">Buy now</a></div>
+                </div>
+              </div>
+              <div class="info-product mt-40">
+                <div class="row align-items-end">
+                  <div class="col-lg-4 col-md-4 mb-20"><span class="font-sm font-medium color-gray-900">SKU:<span class="color-gray-500">iphone12pro128</span><br>Category:<span class="color-gray-500">Smartphones</span><br>Tags:<span class="color-gray-500">Blue, Smartphone</span></span></div>
+                  <div class="col-lg-4 col-md-4 mb-20"><span class="font-sm font-medium color-gray-900">Free Delivery<br><span class="color-gray-500">Available for all locations.</span><br><span class="color-gray-500">Delivery Options & Info</span></span></div>
+                  <div class="col-lg-4 col-md-4 mb-20 text-start text-md-end">
+                    <div class="d-inline-block">
+                      <div class="share-link"><span class="font-md-bold color-brand-3 mr-15">Share</span><a class="facebook hover-up" href="#"></a><a class="printest hover-up" href="#"></a><a class="twitter hover-up" href="#"></a><a class="instagram hover-up" href="#"></a></div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+          <div class="border-bottom pt-30 mb-40"></div>
+          <h4 class="color-brand-3 mb-20">Frequently Bought Together</h4>
+          <div class="box-bought-together">
+            <div class="box-product-bought">
+              <div class="product-bought"><img src="{{ url('assets/frontend/images/page/product/sp1.png') }}" alt="Ecom"></div>
+              <div class="product-bought"><img src="{{ url('assets/frontend/images/page/product/sp2.png') }}" alt="Ecom"></div>
+              <div class="product-bought"><img src="{{ url('assets/frontend/images/page/product/sp3.png') }}" alt="Ecom"></div>
+            </div>
+            <div class="price-bought">
+              <h3 class="color-brand-3 mr-10">$2856.3</h3><span class="font-lg color-gray-900">(3 items)</span>
+              <div class="box-btn-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
+            </div>
+          </div>
+          <label class="cb-container-2">
+            <input type="checkbox" checked="checked"><span class="font-md color-brand-3"><strong>This item:</strong>iPhone 12 Pro Max 128GB Pacific Blue - $1,099.00</span><span class="checkmark"></span>
+          </label>
+          <label class="cb-container-2">
+            <input type="checkbox" checked="checked"><span class="font-md color-brand-3">Apple AirPods Pro, Active Noise Cancellation, Custom Fit - $197.00</span><span class="checkmark"></span>
+          </label>
+          <label class="cb-container-2">
+            <input type="checkbox" checked="checked"><span class="font-md color-brand-3">Apple iMac 24" All-In-One Computer, Apple M1, 8GB RAM, 512GB SSD, macOS Big Sur, Green, MGPJ3LL/A - $1,599.00</span><span class="checkmark"></span>
+          </label>
         </div>
-        <div class="border-bottom pt-30 mb-40"></div>
-        <h4 class="color-brand-3 mb-20">Frequently Bought Together</h4>
-        <div class="box-bought-together">
-          <div class="box-product-bought box-product-bought-2">
-            <div class="product-bought"><img src="{{ url('assets/frontend/images/page/product/sp1.png') }}" alt="Ecom">
-            </div>
-            <div class="product-bought"><img src="{{ url('assets/frontend/images/page/product/sp2.png') }}" alt="Ecom">
-            </div>
-            <div class="product-bought"><img src="{{ url('assets/frontend/images/page/product/sp3.png') }}" alt="Ecom">
-            </div>
-          </div>
-          <div class="price-bought">
-            <h3 class="color-brand-3 mr-10">$2856.3</h3><span class="font-lg color-gray-900">(3 items)</span>
-            <div class="box-btn-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-          </div>
-        </div>
-        <label class="cb-container-2">
-          <input type="checkbox" checked="checked"><span class="font-md color-brand-3"><strong>This item:</strong>iPhone
-            12 Pro Max 128GB Pacific Blue - $1,099.00</span><span class="checkmark"></span>
-        </label>
-        <label class="cb-container-2">
-          <input type="checkbox" checked="checked"><span class="font-md color-brand-3">Apple AirPods Pro, Active Noise
-            Cancellation, Custom Fit - $197.00</span><span class="checkmark"></span>
-        </label>
-        <label class="cb-container-2">
-          <input type="checkbox" checked="checked"><span class="font-md color-brand-3">Apple iMac 24" All-In-One
-            Computer,
-            Apple M1, 8GB RAM, 512GB SSD, macOS Big Sur, Green, MGPJ3LL/A - $1,599.00</span><span
-            class="checkmark"></span>
-        </label>
-      </div>
-    </section>
+      </section>
     <section class="section-box shop-template">
       <div class="container">
         <div class="pt-30 mb-10">
