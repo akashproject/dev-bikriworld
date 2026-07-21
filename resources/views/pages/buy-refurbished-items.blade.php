@@ -220,13 +220,13 @@
                       </div>
                       <div class="image-box">
                         <span class="label bg-brand-2">-17%</span>
-                        <a href="{{ route('show-buying-product', $value->slug) }}">
+                        <a href="{{ route('product', $value->slug) }}">
                           <img src="{{ url($value->item->featured_image) }}" alt="Ecom">
                         </a>
                       </div>
                       <div class="info-right">
                         <a class="font-xs color-gray-500" href="shop-vendor-single.html">Apple</a>
-                        <br><a class="color-brand-3 font-sm-bold" href="{{ route('show-buying-product', $value->slug) }}">{{ $value->title }}</a>
+                        <br><a class="color-brand-3 font-sm-bold" href="{{ route('product', $value->slug) }}">{{ $value->title }}</a>
                         <div class="rating">
                           <img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom">
                           <img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom">

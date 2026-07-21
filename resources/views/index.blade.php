@@ -1290,724 +1290,95 @@
           </div>
         </div>
       </section>
+      @if(count(products(1))>0)
       <section class="section-box pt-70">
         <div class="container">
           <div class="head-main">
             <div class="row">
               <div class="col-xl-5 col-lg-5">
-                <h3 class="mb-5">Trending Products</h3>
+                <h3 class="mb-5">Buy Refurbished Mobiles </h3>
                 <p class="font-base color-gray-500">Special products in this month.</p>
-              </div>
-              <div class="col-xl-7 col-lg-7">
-                <ul class="nav nav-tabs nav-tabs-underline text-uppercase" role="tablist">
-                  <li><a class="active" href="#tab-all" data-bs-toggle="tab" role="tab" aria-controls="tab-all" aria-selected="true">All</a></li>
-                  <li><a href="#tab-bestseller" data-bs-toggle="tab" role="tab" aria-controls="tab-bestseller" aria-selected="true">Best seller</a></li>
-                  <li><a href="#tab-mostviewed" data-bs-toggle="tab" role="tab" aria-controls="tab-mostviewed" aria-selected="true">Most viewed</a></li>
-                  <li><a href="#tab-topbrands" data-bs-toggle="tab" role="tab" aria-controls="tab-topbrands" aria-selected="true">Top Brands</a></li>
-                </ul>
               </div>
             </div>
           </div>
-          <div class="tab-content">
-            <div class="tab-pane fade active show" id="tab-all" role="tabpanel" aria-labelledby="tab-all">
-              <div class="list-products-5">
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-12%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp3.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">Dell Optiplex 9020 Small Form Business Desktop Tower PC</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
+          <div class="list-products-5">
+            @foreach(products(1) as $value)
+            <div class="card-grid-style-3">
+              <div class="card-grid-inner">
+                <div class="tools">
+                  <a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a>
+                  <a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a>
+                  <a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a>
+                  <a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a>
                 </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp4.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">HP 24 All-in-One PC, Intel Core i3-1115G4, 4GB RAM</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
+                <div class="image-box">
+                  <span class="label bg-brand-2">-12%</span>
+                  <a href="{{route('product',$value->slug)}}">
+                    <img src="{{ url($value->item->featured_image) }}" alt="{{ $value->title }}">
+                  </a>
                 </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-25%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp5.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">Gateway 23.8&quot; All-in-one Desktop, Fully Adjustable Stand</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
+                <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br>
+                <a class="color-brand-3 font-sm-bold" href="{{route('product',$value->slug)}}">
+                  {{ $value->title }}
+                </a>
+                  <div class="price-info">
+                    <strong class="font-lg-bold color-brand-3 price-main">₹{{ $value->getLowestPrice() }}</strong>
+                    <span class="color-gray-500 price-line">₹{{ $value->mrp }}</span>
                   </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-16%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp6.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">HP 22 All-in-One PC, Intel Pentium Silver J5040, 4GB RAM</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-22%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp7.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">HP Slim Desktop, Intel Celeron J4025, 4GB RAM, 256GB</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-25%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp1.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">Class 4K UHD (2160P) LED Roku Smart TV HDR</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp2.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">SAMSUNG Galaxy Tab S7 Plus 12.4&quot; 128GB Mystic Black</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-12%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp3.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">MSI Optix G272 27&quot; Full HD LED Gaming LCD Monitor</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-10%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp4.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">RCA 43&quot; Class 4K Ultra HD (2160P) HDR Roku Smart</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-5%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp6.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">Bose Sport Earbuds True Wireless Bluetooth Headphones</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
+                  <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="">Add To Cart</a></div>
                 </div>
               </div>
             </div>
-            <div class="tab-pane fade" id="tab-bestseller" role="tabpanel" aria-labelledby="tab-bestseller">
-              <div class="list-products-5">
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp3.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp4.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp5.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp6.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp7.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp3.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp4.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp5.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp6.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp7.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="tab-pane fade" id="tab-mostviewed" role="tabpanel" aria-labelledby="tab-mostviewed">
-              <div class="list-products-5">
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp3.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp4.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp5.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp6.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp7.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp3.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp4.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp5.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp6.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp7.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="tab-pane fade" id="tab-topbrands" role="tabpanel" aria-labelledby="tab-topbrands">
-              <div class="list-products-5">
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp3.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp4.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp5.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp6.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp7.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp3.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp4.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp5.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp6.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-grid-style-3 card-grid-none-border">
-                  <div class="card-grid-inner">
-                    <div class="tools"><a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a><a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a><a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a><a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a></div>
-                    <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp7.png') }}" alt="Ecom"></a>
-                    </div>
-                    <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                      <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                      <ul class="list-features">
-                        <li> 27-inch (diagonal) Retina 5K display</li>
-                        <li>3.1GHz 6-core 10th-generation Intel Core i5</li>
-                        <li>AMD Radeon Pro 5300 graphics</li>
-                      </ul>
-                      <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="shop-cart.html">Add To Cart</a></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            @endforeach
           </div>
         </div>
       </section>
+      @endif
+
+      @if(count(products(2))>0)
+      <section class="section-box pt-70">
+        <div class="container">
+          <div class="head-main">
+            <div class="row">
+              <div class="col-xl-5 col-lg-5">
+                <h3 class="mb-5">Buy Most Trensing Laptop </h3>
+                <p class="font-base color-gray-500">Special products in this month.</p>
+              </div>
+            </div>
+          </div>
+          <div class="list-products-5">
+            @foreach(products(2) as $value)
+            <div class="card-grid-style-3">
+              <div class="card-grid-inner">
+                <div class="tools">
+                  <a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a>
+                  <a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a>
+                  <a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a>
+                  <a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a>
+                </div>
+                <div class="image-box">
+                  <span class="label bg-brand-2">-12%</span>
+                  <a href="shop-single-product.html">
+                    <img src="{{ url('assets/frontend/images/page/homepage1/imgsp3.png') }}" alt="Ecom">
+                  </a>
+                </div>
+                <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br>
+                <a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
+                  {{ $value->title }}
+                </a>
+                  <div class="price-info">
+                    <strong class="font-lg-bold color-brand-3 price-main">₹{{ $value->getLowestPrice() }}</strong>
+                    <span class="color-gray-500 price-line">₹{{ $value->mrp }}</span>
+                  </div>
+                  <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="">Add To Cart</a></div>
+                </div>
+              </div>
+            </div>
+            @endforeach
+          </div>
+        </div>
+      </section>
+      @endif
       <section class="section-box pt-50">
         <div class="container">
           <div class="row">

@@ -51,6 +51,11 @@ class Product extends Model
         return $this->hasMany(Variant::class);
     }
 
+    public function getLowestPrice()
+    {
+        return $this->variants()->whereNotNull('price')->min('price');
+    }
+
     protected static function boot()
     {
         parent::boot();

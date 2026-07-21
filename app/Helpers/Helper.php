@@ -145,8 +145,19 @@ if (! function_exists('getServicesByVisibility')) {
 }
 
 if (! function_exists('products')) {
-    function products(){
-        $products = Product::paginate(20);
+    function products($category_id = null,$brand_id = null,$limit=20){
+        $products = Product::where('status', '1');
+        if ($category_id) {
+            $products = $products->whereHas('item', function ($query) use ($category_id) {
+                $query->where('category_id', $category_id);
+            });
+        }
+        if ($brand_id) {
+            $products = $products->whereHas('item', function ($query) use ($brand_id) {
+                $query->where('brand_id', $brand_id);
+            });
+        }
+        $products = $products->paginate($limit);
         return $products;
     }
 }
