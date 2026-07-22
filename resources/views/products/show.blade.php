@@ -415,13 +415,9 @@
                   <div class="detail-gallery">
                     <label class="label">-17%</label>
                     <div class="product-image-slider">
-                      <figure class="border-radius-10"><img src="{{ url('assets/frontend/images/page/product/img-gallery-1.jpg') }}" alt="product image"></figure>
-                      <figure class="border-radius-10"><img src="{{ url('assets/frontend/images/page/product/img-gallery-2.jpg') }}" alt="product image"></figure>
-                      <figure class="border-radius-10"><img src="{{ url('assets/frontend/images/page/product/img-gallery-3.jpg') }}" alt="product image"></figure>
-                      <figure class="border-radius-10"><img src="{{ url('assets/frontend/images/page/product/img-gallery-4.jpg') }}" alt="product image"></figure>
-                      <figure class="border-radius-10"><img src="{{ url('assets/frontend/images/page/product/img-gallery-5.jpg') }}" alt="product image"></figure>
-                      <figure class="border-radius-10"><img src="{{ url('assets/frontend/images/page/product/img-gallery-6.jpg') }}" alt="product image"></figure>
-                       <figure class="border-radius-10"><img src="{{ url('assets/frontend/images/page/product/img-gallery-7.jpg') }}" alt="product image"></figure>
+                      <figure class="border-radius-10">
+                        <img src="{{ url('assets/frontend/images/page/product/img-gallery-1.jpg') }}" alt="product image">
+                      </figure>
                     </div>
                   </div>
                   <div class="slider-nav-thumbnails">
