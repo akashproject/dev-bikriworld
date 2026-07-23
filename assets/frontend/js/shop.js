@@ -18,20 +18,20 @@
     });
 
     /*-----Modal----*/
-     $(".btn-quickview").on("click", function () {
-         $(".modal").on("shown.bs.modal", function (e) {
-             $(".product-image-slider-2").slick("setPosition");
-             $(".slider-nav-thumbnails-2").slick("setPosition");
-             if ($(window).width() > 768) {
-                 $(".product-image-slider-2 .slick-active img").elevateZoom({
-                     zoomType: "inner",
-                     cursor: "crosshair",
-                     zoomWindowFadeIn: 500,
-                     zoomWindowFadeOut: 750
-                 });
-             }
-         });
-     });
+    $(".btn-quickview").on("click", function () {
+        $(".modal").on("shown.bs.modal", function (e) {
+            $(".product-image-slider-2").slick("setPosition");
+            $(".slider-nav-thumbnails-2").slick("setPosition");
+            if ($(window).width() > 768) {
+                $(".product-image-slider-2 .slick-active img").elevateZoom({
+                    zoomType: "inner",
+                    cursor: "crosshair",
+                    zoomWindowFadeIn: 500,
+                    zoomWindowFadeOut: 750
+                });
+            }
+        });
+    });
 
     /*Fix Bootstrap 5 tab & slick slider*/
     $('button[data-bs-toggle="tab"]').on("shown.bs.tab", function (e) {
@@ -64,31 +64,14 @@
         _currentInput.val(_number);
     });
 
-    $("ul.list-colors li").on("click", function () {
-        if (!$(this).hasClass("disabled")) {
-            var _title = $(this).find("img").attr("title");
-            var _parent = $(this).parents(".box-product-color");
-            _parent.find(".nameColor").text(_title);
-            _parent.find("ul.list-colors li").removeClass("active");
-            $(this).addClass("active");
-        }
-    });
-    $("ul.list-styles li").on("click", function () {
+    $("ul.list-options li").on("click", function () {
         if (!$(this).hasClass("disabled")) {
             var _title = $(this).attr("title");
             var _parent = $(this).parents(".box-product-style-size");
-            _parent.find(".nameStyle").text(_title);
-            _parent.find("ul.list-styles li").removeClass("active");
-            $(this).addClass("active");
-        }
-    });
-    $("ul.list-sizes li").on("click", function () {
-        if (!$(this).hasClass("disabled")) {
-            var _title = $(this).attr("title");
-            var _parent = $(this).parents(".box-product-style-size");
+            let dataKey = $(this).attr("data-key");
+            _parent.find(".name_" + dataKey).text(_title);
 
-            _parent.find(".nameSize").text(_title);
-            _parent.find("ul.list-sizes li").removeClass("active");
+            _parent.find("ul.list-options li").removeClass("active");
             $(this).addClass("active");
         }
     });
@@ -112,12 +95,12 @@
         nextArrow: '<button type="button" class="slick-next"><i class="fi-rs-arrow-small-right"></i></button>',
         responsive: [
             {
-              breakpoint: 600,
-              settings: {
-                slidesToShow: 3,
-                slidesToScroll: 1,
-                vertical: false,
-              }
+                breakpoint: 600,
+                settings: {
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    vertical: false,
+                }
             }
         ]
     });

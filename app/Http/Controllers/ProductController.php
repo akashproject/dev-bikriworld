@@ -13,13 +13,12 @@ class ProductController extends Controller
      */
     public function show($slug)
     {
-        $product = Product::with(['variants' => function ($query) {
+        $contentMain = Product::with(['variants' => function ($query) {
             $query->where('status', '1');
         }])->where('slug', $slug)->firstOrFail();
-
         // Extract all options
         $options = [];
-        foreach ($product->variants as $variant) {
+        foreach ($contentMain->variants as $variant) {
             if ($variant->attributes) {
                 foreach ($variant->attributes as $key => $value) {
                     $options[$key][] = $value;
@@ -31,7 +30,7 @@ class ProductController extends Controller
             $options[$key] = array_values(array_unique($values));
         }
 
-        return view('products.show', compact('product', 'options'));
+        return view('product.show', compact('contentMain', 'options'));
     }
 
     /**

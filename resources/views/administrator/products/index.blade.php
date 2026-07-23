@@ -101,7 +101,7 @@
 									<td>{{ ($value->status == "1") ? 'Active' : 'Deactive' }}</td>
 									<td>
 										<div class="d-inline-block text-nowrap d-flex">
-											<a href="{{ route('show-buying-product', $value->slug) }}" target="_blank"
+											<a href="{{ route('product', $value->slug) }}" target="_blank"
 												class="btn btn-sm btn-icon">
 												<i class="bx bx-show"></i>
 											</a>

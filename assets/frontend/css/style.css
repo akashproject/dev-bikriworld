@@ -8951,11 +8951,11 @@ a:hover span {
   opacity: 0.3;
 }
 
-.list-styles {
+.list-options {
   margin-top: 10px;
 }
 
-.list-styles li {
+.list-options li {
   display: inline-block;
   border: 1px solid #8C9EC5;
   padding: 5px 8px;
@@ -8965,59 +8965,21 @@ a:hover span {
   margin-bottom: 8px;
 }
 
-.list-styles li.active,
-.list-styles li:hover {
+.list-options li.active,
+.list-options li:hover {
   color: #FD9636;
   font-weight: bold;
   background-color: #F0F3F8;
   border-color: #FD9636;
 }
 
-.list-styles li.disabled {
+.list-options li.disabled {
   border-style: dashed;
   border-color: #B2C2E1;
   color: #8C9EC5;
 }
 
-.list-styles li.disabled:hover {
-  color: #8C9EC5;
-  font-weight: 400;
-  background-color: #ffffff;
-  border-color: #B2C2E1;
-}
-
-.list-sizes {
-  margin-top: 10px;
-}
-
-.list-sizes li {
-  display: inline-block;
-  border: 1px solid #8C9EC5;
-  padding: 5px 8px;
-  border-radius: 2px;
-  margin-right: 4px;
-  font-size: 16px;
-  line-height: 16px;
-  color: #425A8B;
-  cursor: pointer;
-  margin-bottom: 8px;
-}
-
-.list-sizes li.active,
-.list-sizes li:hover {
-  color: #FD9636;
-  font-weight: bold;
-  background-color: #F0F3F8;
-  border-color: #FD9636;
-}
-
-.list-sizes li.disabled {
-  border-style: dashed;
-  border-color: #B2C2E1;
-  color: #8C9EC5;
-}
-
-.list-sizes li.disabled:hover {
+.list-options li.disabled:hover {
   color: #8C9EC5;
   font-weight: 400;
   background-color: #ffffff;
