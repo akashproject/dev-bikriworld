@@ -243,7 +243,7 @@ Route::get('/buy-refurbished-items/{slug}/brands', [App\Http\Controllers\Categor
 
 
 Route::get('/buy-refurbished-product/{slug}', [App\Http\Controllers\ProductController::class, 'show'])->name('product');
-Route::post('/cart/add', [App\Http\Controllers\ProductController::class, 'addToCart'])->name('cart.add');
-Route::get('/cart', [App\Http\Controllers\ProductController::class, 'viewCart'])->name('cart.view');
-Route::post('/cart/remove', [App\Http\Controllers\ProductController::class, 'removeFromCart'])->name('cart.remove');
-Route::post('/cart/update', [App\Http\Controllers\ProductController::class, 'updateCart'])->name('cart.update');
+Route::post('/cart/add', [App\Http\Controllers\CartController::class, 'addToCart'])->name('add-to-cart');
+Route::get('/cart', [App\Http\Controllers\CartController::class, 'viewCart'])->name('cart.view');
+Route::post('/cart/remove', [App\Http\Controllers\CartController::class, 'removeFromCart'])->name('cart.remove');
+Route::post('/cart/update', [App\Http\Controllers\CartController::class, 'updateCart'])->name('cart.update');

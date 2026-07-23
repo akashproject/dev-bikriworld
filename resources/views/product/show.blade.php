@@ -35,69 +35,82 @@
               </div>
             </div>
             <div class="col-lg-7">
-              <h3 class="color-brand-3 mb-25">{{ $contentMain->title }}</h3>
-              <div class="row align-items-center">
-                <div class="col-lg-4 col-md-4 col-sm-3 mb-mobile"><span class="bytext color-gray-500 font-xs font-medium">by</span><a class="byAUthor color-gray-900 font-xs font-medium" href="shop-vendor-single.html"> Ecom Tech</a>
-                  <div class="rating mt-5"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500 font-medium"> (65 reviews)</span></div>
-                </div>
-                <div class="col-lg-8 col-md-8 col-sm-9 text-start text-sm-end"><a class="mr-20" href="shop-wishlist.html"><span class="btn btn-wishlist mr-5 opacity-100 transform-none"></span><span class="font-md color-gray-900">Add to Wish list</span></a><a href="shop-compare.html"><span class="btn btn-compare mr-5 opacity-100 transform-none"></span><span class="font-md color-gray-900">Add to Compare</span></a></div>
-              </div>
-              <div class="border-bottom pt-10 mb-20"></div>
-              <div class="box-product-price">
-                <h3 class="color-brand-3 price-main d-inline-block mr-10">$2856.3</h3><span class="color-gray-500 price-line font-xl line-througt">$3225.6</span>
-              </div>
-              <div class="product-description mt-20 color-gray-900">
-                <div class="row">
-                  <div class="col-lg-6 col-md-6 col-sm-12">
-                    <ul class="list-dot">
-                      <li>8k super steady video</li>
-                      <li>Nightography plus portait mode</li>
-                      <li>50mp photo resolution plus bright display</li>
-                    </ul>
+              <form action="{{ route('add-to-cart') }}" method="post" id="add_to_cart_form">
+                @csrf
+                <input type="hidden" name="product_id" value="{{ $contentMain->id }}">
+                <input type="hidden" name="variant_id" value="{{ $defaultVariant ? $defaultVariant->id : '' }}">
+                <h3 class="color-brand-3 mb-25">{{ $contentMain->title }}</h3>
+                <div class="row align-items-center">
+                  <div class="col-lg-4 col-md-4 col-sm-3 mb-mobile"><span class="bytext color-gray-500 font-xs font-medium">by</span><a class="byAUthor color-gray-900 font-xs font-medium" href="shop-vendor-single.html"> Ecom Tech</a>
+                    <div class="rating mt-5"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500 font-medium"> (65 reviews)</span></div>
                   </div>
-                  <div class="col-lg-6 col-md-6 col-sm-12">
-                    <ul class="list-dot">
-                      <li>Adaptive color contrast</li>
-                      <li>premium design & craftmanship</li>
-                      <li>Long lasting battery plus fast charging</li>
-                    </ul>
-                  </div>
+                  <div class="col-lg-8 col-md-8 col-sm-9 text-start text-sm-end"><a class="mr-20" href="shop-wishlist.html"><span class="btn btn-wishlist mr-5 opacity-100 transform-none"></span><span class="font-md color-gray-900">Add to Wish list</span></a><a href="shop-compare.html"><span class="btn btn-compare mr-5 opacity-100 transform-none"></span><span class="font-md color-gray-900">Add to Compare</span></a></div>
                 </div>
-              </div>
-              <div class=" mt-20">
-                <div class="row">
-                  @foreach($options as $key => $value)
-                  <div class="col-lg-6 col-md-6 mb-20 box-product-style-size">
-                    <p class="font-sm color-gray-900">{{ $key }}:<span class="color-brand-2 name_{{ $key }}"> {{ $value[0] }}</span></p>
-                    <ul class="list-options">
-                      @foreach($value as $valuekey => $option)
-                      <li class="{{ $valuekey == 0 ? 'active' : '' }}" title="{{ $option }}" data-key="{{ $key }}" >{{ $option }}</li>
-                      @endforeach
-                    </ul>
-                  </div>
-                  @endforeach
+                <div class="border-bottom pt-10 mb-20"></div>
+                <div class="box-product-price">
+                  <h3 class="color-brand-3 price-main d-inline-block mr-10">₹{{ $defaultVariant ? number_format($defaultVariant->sale_price, 2) : '0.00' }}</h3><span class="color-gray-500 price-line font-xl line-througt">₹{{ $defaultVariant ? number_format($defaultVariant->price, 2) : '0.00' }}</span>
                 </div>
-              </div>
-              <div class="buy-product mt-30">
-                <p class="font-sm mb-20">Quantity</p>
-                <div class="box-quantity">
-                  <div class="input-quantity">
-                    <input class="font-xl color-brand-3" type="text" value="1"><span class="minus-cart"></span><span class="plus-cart"></span>
-                  </div>
-                  <div class="button-buy"><a class="btn btn-cart" href="shop-cart.html">Add to cart</a><a class="btn btn-buy" href="shop-checkout.html">Buy now</a></div>
-                </div>
-              </div>
-              <div class="info-product mt-40">
-                <div class="row align-items-end">
-                  <div class="col-lg-4 col-md-4 mb-20"><span class="font-sm font-medium color-gray-900">SKU:<span class="color-gray-500">iphone12pro128</span><br>Category:<span class="color-gray-500">Smartphones</span><br>Tags:<span class="color-gray-500">Blue, Smartphone</span></span></div>
-                  <div class="col-lg-4 col-md-4 mb-20"><span class="font-sm font-medium color-gray-900">Free Delivery<br><span class="color-gray-500">Available for all locations.</span><br><span class="color-gray-500">Delivery Options & Info</span></span></div>
-                  <div class="col-lg-4 col-md-4 mb-20 text-start text-md-end">
-                    <div class="d-inline-block">
-                      <div class="share-link"><span class="font-md-bold color-brand-3 mr-15">Share</span><a class="facebook hover-up" href="#"></a><a class="printest hover-up" href="#"></a><a class="twitter hover-up" href="#"></a><a class="instagram hover-up" href="#"></a></div>
+                <div class="product-description mt-20 color-gray-900">
+                  <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                      <ul class="list-dot">
+                        <li>8k super steady video</li>
+                        <li>Nightography plus portait mode</li>
+                        <li>50mp photo resolution plus bright display</li>
+                      </ul>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                      <ul class="list-dot">
+                        <li>Adaptive color contrast</li>
+                        <li>premium design & craftmanship</li>
+                        <li>Long lasting battery plus fast charging</li>
+                      </ul>
                     </div>
                   </div>
                 </div>
-              </div>
+                <div class=" mt-20">
+                  <div class="row">
+                    @foreach($options as $key => $value)
+                    <div class="col-lg-6 col-md-6 mb-20 box-product-style-size">
+                      <p class="font-sm color-gray-900">{{ $key }}:<span class="color-brand-2 name_{{ $key }}"> {{ $value[0] }}</span></p>
+                      <ul class="list-options">
+                        @foreach($value as $valuekey => $option)
+                        <li class="{{ $valuekey == 0 ? 'active' : '' }}" title="{{ $option }}" data-key="{{ $key }}" >{{ $option }}</li>
+                        @endforeach
+                      </ul>
+                    </div>
+                    @endforeach
+                  </div>
+                </div>
+                <div class="buy-product mt-30">
+                  <p class="font-sm mb-20">Quantity</p>
+                  <div class="box-quantity">
+                    <div class="input-quantity">
+                      <input class="font-xl color-brand-3" type="text" name="quantity" value="1">
+                      <span class="minus-cart"></span>
+                      <span class="plus-cart"></span>
+                    </div>
+                    <div class="button-buy">
+                      <button type="submit" class="btn btn-cart">Add to cart</button>
+                      <button id="direct_buy_now" class="btn btn-buy">Buy now</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="info-product mt-40">
+                  <div class="row align-items-end">
+                    <div class="col-lg-4 col-md-4 mb-20">
+                     <span class="color-gray-500 product-sku-span">{{$defaultVariant ? $defaultVariant->sku : ''}}</span>
+                      <br>Tags:<span class="color-gray-500">Blue, Smartphone</span></span>
+                    </div>
+                    <div class="col-lg-4 col-md-4 mb-20"><span class="font-sm font-medium color-gray-900">Free Delivery<br><span class="color-gray-500">Available for all locations.</span><br><span class="color-gray-500">Delivery Options & Info</span></span></div>
+                    <div class="col-lg-4 col-md-4 mb-20 text-start text-md-end">
+                      <div class="d-inline-block">
+                        <div class="share-link"><span class="font-md-bold color-brand-3 mr-15">Share</span><a class="facebook hover-up" href="#"></a><a class="printest hover-up" href="#"></a><a class="twitter hover-up" href="#"></a><a class="instagram hover-up" href="#"></a></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
             </div>
           </div>
           <div class="border-bottom pt-30 mb-40"></div>
@@ -1326,8 +1339,8 @@
                   </div>
                   <div class="border-bottom pt-10 mb-20"></div>
                   <div class="box-product-price">
-                    <h3 class="color-brand-3 price-main d-inline-block mr-10">$2856.3</h3><span
-                      class="color-gray-500 price-line font-xl line-througt">$3225.6</span>
+                    <h3 class="color-brand-3 price-main d-inline-block mr-10">${{ $defaultVariant ? number_format($defaultVariant->sale_price, 2) : '0.00' }}</h3><span
+                      class="color-gray-500 price-line font-xl line-througt">${{ $defaultVariant ? number_format($defaultVariant->price, 2) : '0.00' }}</span>
                   </div>
                   <div class="product-description mt-10 color-gray-900">
                     <ul class="list-dot">
@@ -1391,4 +1404,50 @@
       </div>
     </div>
   </main>
+  <script>
+    window.addEventListener('load', function() {
+        const variants = @json($contentMain->variants);
+
+        function updatePrice() {
+            let selectedAttributes = {};
+            $('ul.list-options').each(function() {
+                let activeLi = $(this).find('li.active');
+                if (activeLi.length) {
+                    let key = activeLi.attr('data-key');
+                    let val = activeLi.attr('title');
+                    if (key && val) {
+                        selectedAttributes[key] = val;
+                    }
+                }
+            });
+
+            let matchedVariant = variants.find(function(variant) {
+                if (!variant.attributes) return false;
+                for (let key in selectedAttributes) {
+                    if (variant.attributes[key] !== selectedAttributes[key]) {
+                        return false;
+                    }
+                }
+                return true;
+            });
+
+            if (matchedVariant) {
+                let salePriceFormatted = '₹' + parseFloat(matchedVariant.sale_price).toFixed(2);
+                let originalPriceFormatted = '₹' + parseFloat(matchedVariant.price).toFixed(2);
+
+                $('.box-product-price .price-main').text(salePriceFormatted);
+                $('.box-product-price .price-line').text(originalPriceFormatted);
+                $('input[name="variant_id"]').val(matchedVariant.id);
+                $('.product-sku-span').text(matchedVariant.sku);
+            }
+        }
+
+        $(document).on('click', 'ul.list-options li', function() {
+            setTimeout(updatePrice, 0);
+        });
+
+        // Run once initially to ensure we are aligned
+        updatePrice();
+    });
+  </script>
 </x-guest-layout>

@@ -30,7 +30,37 @@ class ProductController extends Controller
             $options[$key] = array_values(array_unique($values));
         }
 
-        return view('product.show', compact('contentMain', 'options'));
+        $defaultVariant = null;
+        if ($contentMain->variants && $contentMain->variants->count() > 0) {
+            $defaultAttributes = [];
+            foreach ($options as $key => $values) {
+                if (!empty($values)) {
+                    $defaultAttributes[$key] = $values[0];
+                }
+            }
+            foreach ($contentMain->variants as $variant) {
+                $match = true;
+                if ($variant->attributes) {
+                    foreach ($defaultAttributes as $k => $v) {
+                        if (!isset($variant->attributes[$k]) || $variant->attributes[$k] !== $v) {
+                            $match = false;
+                            break;
+                        }
+                    }
+                } else {
+                    $match = false;
+                }
+                if ($match) {
+                    $defaultVariant = $variant;
+                    break;
+                }
+            }
+            if (!$defaultVariant) {
+                $defaultVariant = $contentMain->variants->first();
+            }
+        }
+
+        return view('product.show', compact('contentMain', 'options', 'defaultVariant'));
     }
 
     /**

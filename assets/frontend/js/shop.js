@@ -222,6 +222,113 @@
         $(".list-color li a").removeClass("active");
         $(this).addClass("active");
     });
+
+    function showNotification(message, type) {
+        let container = $('#notification-container');
+        if (container.length === 0) {
+            container = $('<div id="notification-container" style="position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;"></div>');
+            $('body').append(container);
+        }
+
+        let bg = type === 'success' ? '#4caf50' : '#f44336';
+        let notification = $(`
+            <div style="background: ${bg}; color: #fff; padding: 15px 25px; border-radius: 8px; font-family: sans-serif; font-size: 14px; font-weight: 500; box-shadow: 0 4px 12px rgba(0,0,0,0.15); min-width: 250px; opacity: 0; transform: translateY(-20px); transition: all 0.3s ease;">
+                ${message}
+            </div>
+        `);
+
+        container.append(notification);
+
+        setTimeout(function() {
+            notification.css({
+                'opacity': '1',
+                'transform': 'translateY(0)'
+            });
+        }, 10);
+
+        setTimeout(function() {
+            notification.css({
+                'opacity': '0',
+                'transform': 'translateY(-20px)'
+            });
+            setTimeout(function() {
+                notification.remove();
+            }, 300);
+        }, 3000);
+    }
+
+    $('#add_to_cart_form').validate({
+        rules: {
+            quantity: {
+                required: true,
+                number: true,
+                min: 1,
+            },
+        },
+        messages: {
+            quantity: {
+                required: "Please enter quantity",
+                number: "Please enter a valid number",
+                min: "Please enter at least 1",
+            },
+        },
+        errorElement: "span",
+        errorPlacement: function (error, element) {
+            error.addClass("text-danger");
+            if (element.closest(".input-quantity").length) {
+                element.closest(".box-quantity").after(error);
+            } else if (element.closest(".form-group").length) {
+                element.closest(".form-group").append(error);
+            } else {
+                element.after(error);
+            }
+        },
+        highlight: function (element, errorClass, validClass) {
+            $(element).addClass("is-invalid");
+        },
+        unhighlight: function (element, errorClass, validClass) {
+            $(element).removeClass("is-invalid");
+        },
+        submitHandler: function (form, event) {
+            event.preventDefault();
+            var actionUrl = $(form).attr('action');
+            var formData = $(form).serialize();
+            
+            var submitBtn = $(form).find('button[type="submit"]');
+            var originalBtnText = submitBtn.text();
+            submitBtn.prop('disabled', true).text('Adding...');
+
+            $.ajax({
+                type: 'POST',
+                url: actionUrl,
+                data: formData,
+                success: function (response) {
+                    submitBtn.prop('disabled', false).text(originalBtnText);
+                    
+                    try {
+                        let cartItems = typeof response === 'string' ? JSON.parse(response) : response;
+                        let cartCount = Object.keys(cartItems).length;
+                        $('.icon-cart .number-item').text(cartCount);
+                    } catch (e) {
+                        console.error('Failed to parse cart items count', e);
+                    }
+
+                    showNotification('Product added to cart successfully!', 'success');
+                },
+                error: function (xhr) {
+                    submitBtn.prop('disabled', false).text(originalBtnText);
+                    
+                    let errorMsg = 'Failed to add product to cart. Please try again.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMsg = xhr.responseJSON.message;
+                    }
+                    showNotification(errorMsg, 'error');
+                }
+            });
+            return false;
+        }
+    });
+
 })(jQuery);
 $slick_slider_1 = $(".product-image-slider-2");
 $slick_slider_2 = $(".slider-nav-thumbnails-2");
