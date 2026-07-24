@@ -339,8 +339,8 @@
 
         var productId = form.find("input[name='product_id']").val();
         var variation = {};
-        
-        form.find(".option_value:checked").each(function() {
+
+        form.find(".option_value:checked").each(function () {
             var name = $(this).attr("name");
             var value = $(this).val();
             var match = name.match(/variation\[(.*?)\]/);
@@ -361,7 +361,7 @@
                 product_id: productId,
                 variation: variation
             },
-            success: function(response) {
+            success: function (response) {
                 var submitBtn = form.find('button[type="submit"]');
                 var buyBtn = $("#direct_buy_now");
 
@@ -369,16 +369,16 @@
                     var variant = response.variant;
                     submitBtn.prop('disabled', false).text('Add to cart');
                     buyBtn.prop('disabled', false).text('Buy now');
-                    
+
                     form.find("input[name='variant_id']").val(variant.id);
-                    
+
                     if (variant.sale_price) {
                         $(".box-product-price .price-main").text("₹" + parseFloat(variant.sale_price).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
                     }
                     if (variant.price) {
                         $(".box-product-price .price-line").text("₹" + parseFloat(variant.price).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
                     }
-                    
+
                     if (variant.sku) {
                         $(".product-sku-span").text(variant.sku);
                     }
@@ -391,7 +391,7 @@
                     form.find("input[name='variant_id']").val("");
                 }
             },
-            error: function(xhr) {
+            error: function (xhr) {
                 var submitBtn = form.find('button[type="submit"]');
                 var buyBtn = $("#direct_buy_now");
                 submitBtn.prop('disabled', true).text('Unavailable');

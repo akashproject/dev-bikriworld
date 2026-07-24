@@ -14,12 +14,16 @@ use View;
 
 class AppServiceProvider extends ServiceProvider
 {
+    private $cartItems = [];
     /**
      * Register any application services.
      */
     public function register(): void
     {
         //
+        App::singleton('cartItems', function () {
+            return $this->cartItems;
+        });
     }
 
     /**
@@ -35,6 +39,9 @@ class AppServiceProvider extends ServiceProvider
 
             $media = Media::orderBy('created_at', 'desc')->get();
             $view->with('media', $media);
+
+            $this->cartItems = (Cookie::get('cartItems')) ? json_decode(Cookie::get('cartItems'), true) : [];
+            $view->with('cartItems', $this->cartItems);
         });
     }
 }

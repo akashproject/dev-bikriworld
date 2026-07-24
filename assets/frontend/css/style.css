@@ -1338,17 +1338,17 @@ a.text-brand-3:hover {
   line-height: 20px;
   font-weight: bold;
   color: #ffffff;
-  border: 1px solid #8C9EC5;
+  border: 1px solid #38fdbd;
   width: 100%;
   text-align: center;
   padding: 7px 22px;
-  background-color: #425A8B;
+  background-color: #14b580;
 }
 
 .btn.btn-buy:hover {
-  border: 1px solid #425A8B;
+  border: 1px solid #14b580;
   background-color: #ffffff;
-  color: #425A8B;
+  color: #14b580;
 }
 
 .btn.btn-trend {
