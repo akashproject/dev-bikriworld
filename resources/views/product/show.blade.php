@@ -35,7 +35,7 @@
               </div>
             </div>
             <div class="col-lg-7">
-              <form action="{{ route('add-to-cart') }}" method="post" id="add_to_cart_form">
+              <form action="{{ route('add-to-cart') }}" method="post" id="add_to_cart_form" data-variant-route="{{ route('get-variant') }}">
                 @csrf
                 <input type="hidden" name="product_id" value="{{ $contentMain->id }}">
                 <input type="hidden" name="variant_id" value="{{ $defaultVariant ? $defaultVariant->id : '' }}">
@@ -72,10 +72,19 @@
                   <div class="row">
                     @foreach($options as $key => $value)
                     <div class="col-lg-6 col-md-6 mb-20 box-product-style-size">
-                      <p class="font-sm color-gray-900">{{ $key }}:<span class="color-brand-2 name_{{ $key }}"> {{ $value[0] }}</span></p>
+                      <p class="font-sm color-gray-900">{{ $key }}:<span class="color-brand-2 name_{{ $key }}"> {{ ($defaultVariant && isset($defaultVariant->attributes[$key])) ? $defaultVariant->attributes[$key] : $value[0] }}</span></p>
                       <ul class="list-options">
                         @foreach($value as $valuekey => $option)
-                        <li class="{{ $valuekey == 0 ? 'active' : '' }}" title="{{ $option }}" data-key="{{ $key }}" >{{ $option }}</li>
+                        @php
+                            $isSelected = false;
+                            if ($defaultVariant && isset($defaultVariant->attributes[$key])) {
+                                $isSelected = ($defaultVariant->attributes[$key] == $option);
+                            } else {
+                                $isSelected = ($valuekey == 0);
+                            }
+                        @endphp
+                        <input type="radio" style="visibility: hidden;" id="variation_{{ Str::slug($key) }}_{{ Str::slug($option) }}"  name="variation[{{ $key }}]" value="{{ $option }}" {{ $isSelected ? 'checked' : '' }} class="option_value">
+                        <label for="variation_{{ Str::slug($key) }}_{{ Str::slug($option) }}" title="{{ $option }}" class="{{ $isSelected ? 'active' : '' }}" data-key="{{ $key }}" >{{ $option }}</label>
                         @endforeach
                       </ul>
                     </div>
@@ -1404,50 +1413,5 @@
       </div>
     </div>
   </main>
-  <script>
-    window.addEventListener('load', function() {
-        const variants = @json($contentMain->variants);
 
-        function updatePrice() {
-            let selectedAttributes = {};
-            $('ul.list-options').each(function() {
-                let activeLi = $(this).find('li.active');
-                if (activeLi.length) {
-                    let key = activeLi.attr('data-key');
-                    let val = activeLi.attr('title');
-                    if (key && val) {
-                        selectedAttributes[key] = val;
-                    }
-                }
-            });
-
-            let matchedVariant = variants.find(function(variant) {
-                if (!variant.attributes) return false;
-                for (let key in selectedAttributes) {
-                    if (variant.attributes[key] !== selectedAttributes[key]) {
-                        return false;
-                    }
-                }
-                return true;
-            });
-
-            if (matchedVariant) {
-                let salePriceFormatted = '₹' + parseFloat(matchedVariant.sale_price).toFixed(2);
-                let originalPriceFormatted = '₹' + parseFloat(matchedVariant.price).toFixed(2);
-
-                $('.box-product-price .price-main').text(salePriceFormatted);
-                $('.box-product-price .price-line').text(originalPriceFormatted);
-                $('input[name="variant_id"]').val(matchedVariant.id);
-                $('.product-sku-span').text(matchedVariant.sku);
-            }
-        }
-
-        $(document).on('click', 'ul.list-options li', function() {
-            setTimeout(updatePrice, 0);
-        });
-
-        // Run once initially to ensure we are aligned
-        updatePrice();
-    });
-  </script>
 </x-guest-layout>

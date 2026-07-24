@@ -8955,7 +8955,7 @@ a:hover span {
   margin-top: 10px;
 }
 
-.list-options li {
+.list-options label {
   display: inline-block;
   border: 1px solid #8C9EC5;
   padding: 5px 8px;
@@ -8965,21 +8965,21 @@ a:hover span {
   margin-bottom: 8px;
 }
 
-.list-options li.active,
-.list-options li:hover {
+.list-options label.active,
+.list-options label:hover {
   color: #FD9636;
   font-weight: bold;
   background-color: #F0F3F8;
   border-color: #FD9636;
 }
 
-.list-options li.disabled {
+.list-options label.disabled {
   border-style: dashed;
   border-color: #B2C2E1;
   color: #8C9EC5;
 }
 
-.list-options li.disabled:hover {
+.list-options label.disabled:hover {
   color: #8C9EC5;
   font-weight: 400;
   background-color: #ffffff;

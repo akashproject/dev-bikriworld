@@ -13,7 +13,7 @@ class CartController extends Controller
         try {
             $data = $request->all();      
             $carts = ($request->cookie('cartItems'))?json_decode($request->cookie('cartItems'),true):[];
-            $carts[$data['product_id']] = $data['variant_id'];
+            $carts[$data['product_id']] = $data;
             $carts = json_encode($carts);
             return response($carts)->cookie('cartItems', $carts, 600000);
         } catch (\Illuminate\Database\QueryException $e) {

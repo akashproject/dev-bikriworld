@@ -63,6 +63,67 @@ class ProductController extends Controller
         return view('product.show', compact('contentMain', 'options', 'defaultVariant'));
     }
 
+    public function getVariant(Request $request)
+    {
+        $request->validate([
+            'product_id' => 'required|exists:products,id',
+            'variation' => 'required|array'
+        ]);
+
+        try {
+            $productId = $request->input('product_id');
+            $requestedVariation = $request->input('variation'); // e.g., ['Color' => 'Blue', 'Storage' => '128GB']
+
+            $product = Product::with(['variants' => function ($query) {
+                $query->where('status', '1');
+            }])->findOrFail($productId);
+
+            $matchedVariant = null;
+            foreach ($product->variants as $variant) {
+                $match = true;
+                if ($variant->attributes) {
+                    foreach ($requestedVariation as $k => $v) {
+                        if (!isset($variant->attributes[$k]) || $variant->attributes[$k] !== $v) {
+                            $match = false;
+                            break;
+                        }
+                    }
+                } else {
+                    $match = false;
+                }
+                if ($match) {
+                    $matchedVariant = $variant;
+                    break;
+                }
+            }
+
+            if ($matchedVariant) {
+                return response()->json([
+                    'success' => true,
+                    'variant' => [
+                        'id' => $matchedVariant->id,
+                        'price' => $matchedVariant->price,
+                        'sale_price' => $matchedVariant->sale_price,
+                        'formatted_price' => number_format($matchedVariant->price, 2),
+                        'formatted_sale_price' => number_format($matchedVariant->sale_price, 2),
+                        'sku' => $matchedVariant->sku,
+                        'stock' => $matchedVariant->stock,
+                    ]
+                ]);
+            }
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Variant not found.',
+            ], 444);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Error retrieving variant details.',
+            ], 422);
+        }
+    }
     /**
      * Add a product variant to the session-based cart.
      */

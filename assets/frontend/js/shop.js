@@ -64,14 +64,16 @@
         _currentInput.val(_number);
     });
 
-    $("ul.list-options li").on("click", function () {
+    $("ul.list-options label").on("click", function () {
         if (!$(this).hasClass("disabled")) {
             var _title = $(this).attr("title");
+            console.log(_title);
+
             var _parent = $(this).parents(".box-product-style-size");
             let dataKey = $(this).attr("data-key");
             _parent.find(".name_" + dataKey).text(_title);
 
-            _parent.find("ul.list-options li").removeClass("active");
+            _parent.find("ul.list-options label").removeClass("active");
             $(this).addClass("active");
         }
     });
@@ -239,19 +241,19 @@
 
         container.append(notification);
 
-        setTimeout(function() {
+        setTimeout(function () {
             notification.css({
                 'opacity': '1',
                 'transform': 'translateY(0)'
             });
         }, 10);
 
-        setTimeout(function() {
+        setTimeout(function () {
             notification.css({
                 'opacity': '0',
                 'transform': 'translateY(-20px)'
             });
-            setTimeout(function() {
+            setTimeout(function () {
                 notification.remove();
             }, 300);
         }, 3000);
@@ -293,10 +295,11 @@
             event.preventDefault();
             var actionUrl = $(form).attr('action');
             var formData = $(form).serialize();
-            
+
             var submitBtn = $(form).find('button[type="submit"]');
             var originalBtnText = submitBtn.text();
             submitBtn.prop('disabled', true).text('Adding...');
+            console.log(formData);
 
             $.ajax({
                 type: 'POST',
@@ -304,7 +307,7 @@
                 data: formData,
                 success: function (response) {
                     submitBtn.prop('disabled', false).text(originalBtnText);
-                    
+
                     try {
                         let cartItems = typeof response === 'string' ? JSON.parse(response) : response;
                         let cartCount = Object.keys(cartItems).length;
@@ -312,12 +315,12 @@
                     } catch (e) {
                         console.error('Failed to parse cart items count', e);
                     }
-
+                    submitBtn.prop('disabled', false).text('Added to cart ...');
                     showNotification('Product added to cart successfully!', 'success');
                 },
                 error: function (xhr) {
                     submitBtn.prop('disabled', false).text(originalBtnText);
-                    
+
                     let errorMsg = 'Failed to add product to cart. Please try again.';
                     if (xhr.responseJSON && xhr.responseJSON.message) {
                         errorMsg = xhr.responseJSON.message;
@@ -329,7 +332,84 @@
         }
     });
 
+    function updateProductVariant() {
+        var form = $("#add_to_cart_form");
+        var variantRoute = form.attr("data-variant-route");
+        if (!variantRoute) return;
+
+        var productId = form.find("input[name='product_id']").val();
+        var variation = {};
+        
+        form.find(".option_value:checked").each(function() {
+            var name = $(this).attr("name");
+            var value = $(this).val();
+            var match = name.match(/variation\[(.*?)\]/);
+            if (match && match[1]) {
+                variation[match[1]] = value;
+            }
+        });
+
+        if (!productId || $.isEmptyObject(variation)) {
+            return;
+        }
+
+        $.ajax({
+            url: variantRoute,
+            type: "POST",
+            data: {
+                _token: form.find("input[name='_token']").val(),
+                product_id: productId,
+                variation: variation
+            },
+            success: function(response) {
+                var submitBtn = form.find('button[type="submit"]');
+                var buyBtn = $("#direct_buy_now");
+
+                if (response.success && response.variant) {
+                    var variant = response.variant;
+                    submitBtn.prop('disabled', false).text('Add to cart');
+                    buyBtn.prop('disabled', false).text('Buy now');
+                    
+                    form.find("input[name='variant_id']").val(variant.id);
+                    
+                    if (variant.sale_price) {
+                        $(".box-product-price .price-main").text("₹" + parseFloat(variant.sale_price).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+                    }
+                    if (variant.price) {
+                        $(".box-product-price .price-line").text("₹" + parseFloat(variant.price).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+                    }
+                    
+                    if (variant.sku) {
+                        $(".product-sku-span").text(variant.sku);
+                    }
+                } else {
+                    submitBtn.prop('disabled', true).text('Unavailable');
+                    buyBtn.prop('disabled', true).text('Unavailable');
+                    $(".box-product-price .price-main").text("Not Available");
+                    $(".box-product-price .price-line").text("");
+                    $(".product-sku-span").text("N/A");
+                    form.find("input[name='variant_id']").val("");
+                }
+            },
+            error: function(xhr) {
+                var submitBtn = form.find('button[type="submit"]');
+                var buyBtn = $("#direct_buy_now");
+                submitBtn.prop('disabled', true).text('Unavailable');
+                buyBtn.prop('disabled', true).text('Unavailable');
+                $(".box-product-price .price-main").text("Not Available");
+                $(".box-product-price .price-line").text("");
+                $(".product-sku-span").text("N/A");
+                form.find("input[name='variant_id']").val("");
+            }
+        });
+    }
+
+    $(".option_value").on("change", function () {
+        updateProductVariant();
+    });
+
 })(jQuery);
+
 $slick_slider_1 = $(".product-image-slider-2");
 $slick_slider_2 = $(".slider-nav-thumbnails-2");
 function initSlickQuickview() {

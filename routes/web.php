@@ -243,6 +243,7 @@ Route::get('/buy-refurbished-items/{slug}/brands', [App\Http\Controllers\Categor
 
 
 Route::get('/buy-refurbished-product/{slug}', [App\Http\Controllers\ProductController::class, 'show'])->name('product');
+Route::post('/get-variant', [App\Http\Controllers\ProductController::class, 'getVariant'])->name('get-variant');
 Route::post('/cart/add', [App\Http\Controllers\CartController::class, 'addToCart'])->name('add-to-cart');
 Route::get('/cart', [App\Http\Controllers\CartController::class, 'viewCart'])->name('cart.view');
 Route::post('/cart/remove', [App\Http\Controllers\CartController::class, 'removeFromCart'])->name('cart.remove');
