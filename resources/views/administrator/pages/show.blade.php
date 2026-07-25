@@ -8,9 +8,10 @@
 
 	<div class="card">
 
-		<form class="form-horizontal" method="post" action="{{ url('administrator/save-page') }}" enctype="multipart/form-data">
+		<form class="form-horizontal" method="post" action="{{ route('admin-update-page') }}" >
 
 			@csrf
+			@method('put')
 
 			<div class="card-body">
 
@@ -275,62 +276,21 @@
 							<div class="col-sm-9">
 
 							<input type="text" class="form-control" name="canonical" id="canonical" placeholder="Enter Center Pincode Here" value="{{ $page->canonical }}">
-
 							</div>
-
 						</div>
-
 					</div>
-
-					
-
 				</div>
-
 			</div>
-
-
-
 			<div class="border-top">
-
 				<div class="card-body">
-
 					<button type="submit" class="btn btn-primary">Submit</button>
-
-					<input type="hidden" name="page_id" id="page_id" value="{{ $page->id }}" >
-
+					<input type="hidden" name="uuid" id="uuid" value="{{ $page->uuid }}" >
 				</div>
-
 			</div>
-
 		</form>
-
-
-
 	</div>
-
-
-
 </div>              
-
-
-
 @endsection
-
-
-
 @section('script')
-
-
-
-<!-- ============================================================== -->
-
-
-
-<!-- CHARTS -->
-
-
-
 @endsection
-
-
 

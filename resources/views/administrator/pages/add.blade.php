@@ -4,7 +4,7 @@
 
 	<div class="card">
 
-		<form class="form-horizontal" method="post" action="{{ url('administrator/save-page') }}" enctype="multipart/form-data">
+		<form class="form-horizontal" method="post" action="{{ route('admin-create-page') }}">
 			@csrf
 			<div class="card-body">
 				<h4 class="card-title"> Add Page </h4>
