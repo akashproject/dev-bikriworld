@@ -309,3 +309,48 @@ const deleteAllConfigurations = () => {
     document.getElementById('delete-all-configurations-form').submit();
   }
 }
+
+// Helper function to generate slug from title
+function slugify(text) {
+  if (!text) return '';
+  return text
+    .toString()
+    .toLowerCase()
+    .trim()
+    .replace(/[\s\_\-]+/g, '-')           // Replace spaces, underscores, and hyphens with a single hyphen
+    .replace(/[^\w\-]+/g, '')             // Remove all non-word chars except hyphen
+    .replace(/\-\-+/g, '-')               // Replace multiple hyphens with single hyphen
+    .replace(/^-+/, '')                   // Trim hyphens from start
+    .replace(/-+$/, '');                  // Trim hyphens from end
+}
+
+$(document).ready(function () {
+  // Auto-fill slug, meta_title, and meta_description on title input change
+  $(document).on('input change', '#title', function () {
+    var titleVal = $(this).val();
+    $('#slug').val(slugify(titleVal));
+    $('#meta_title').val(titleVal);
+    $('#meta_description').val(titleVal);
+  });
+
+  // Initialize Select2 searchable dropdown for Item selection if available
+  if ($('#item_id').length && $.fn.select2) {
+    $('#item_id').select2({
+      placeholder: "Select Item",
+      allowClear: true,
+      width: '100%'
+    });
+  }
+
+  // Handle item selection to auto-fill title
+  $(document).on('change select2:select', '#item_id', function () {
+    var selectedItemId = $(this).val();
+    var selectedItemText = $(this).find("option:selected").text().trim();
+
+    if (selectedItemId && $('#title').length) {
+      if ($('#title').val() === '') {
+        $('#title').val(selectedItemText).trigger('input');
+      }
+    }
+  });
+});

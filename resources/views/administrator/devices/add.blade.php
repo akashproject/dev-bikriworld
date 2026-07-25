@@ -82,9 +82,9 @@
 				<div class="row">
 					<div class="col-md-7" >
 						<div class="form-group row mb-2">
-							<x-label for="title" value="{{ __('Meta Title') }}" />
+							<x-label for="meta_title" value="{{ __('Meta Title') }}" />
 							<div class="col-sm-9">
-								<x-input type="text" name="title" id="title" placeholder="Enter Meta Title Here" :value="old('meta_title')" autofocus autocomplete="meta_title" />
+								<x-input type="text" name="meta_title" id="meta_title" placeholder="Enter Meta Title Here" :value="old('meta_title')" autofocus autocomplete="meta_title" />
 							</div>
 						</div>
 

@@ -91,9 +91,9 @@
 				<div class="row">
 					<div class="col-md-7" >
 						<div class="form-group row mb-2">
-							<x-label for="title" value="{{ __('Title') }}" />
+							<x-label for="meta_title" value="{{ __('Meta Title') }}" />
 							<div class="col-sm-9">
-								<x-input type="text" name="title" id="title" placeholder="Enter Title Here" :value="old('title')" autofocus autocomplete="title" />
+								<x-input type="text" name="meta_title" id="meta_title" placeholder="Enter Meta Title Here" :value="old('meta_title')" autofocus autocomplete="meta_title" />
 							</div>
 						</div>
 
@@ -157,33 +157,4 @@
 			</div>
 		</form>
 	</div>
-
-	@section('script')
-	<script>
-		$(document).ready(function() {
-			// Initialize Select2 searchable dropdown for Item selection
-			$('#item_id').select2({
-				placeholder: "Select Item",
-				allowClear: true,
-				width: '100%'
-			});
-
-			// Trigger event/functionality on item selection
-			$('#item_id').on('change select2:select', function(e) {
-				var selectedItemId = $(this).val();
-				var selectedItemText = $(this).find("option:selected").text().trim();
-				
-				if (selectedItemId) {
-					console.log("Item Selected ID:", selectedItemId);
-					console.log("Item Selected Name:", selectedItemText);
-
-					// Example: Auto-fill Title if empty when item is selected
-					if ($('#title').val() === '') {
-						$('#title').val(selectedItemText);
-					}
-				}
-			});
-		});
-	</script>
-	@endsection
 </x-admin-layout>
