@@ -36,6 +36,13 @@
          </a>
       </li>
       <li class="menu-item">
+         <a href="{{ route('admin-orders') }}" class="menu-link">
+            <i class="menu-icon tf-icons bx bx-shopping-bag"></i>
+            <div data-i18n="globe">Orders</div>
+         </a>
+      </li>
+
+      <li class="menu-item">
          <a href="{{ route('admin-adpages') }}" class="menu-link">
             <i class="menu-icon tf-icons bx bx-file"></i>
             <div data-i18n="globe">Ad Page</div>

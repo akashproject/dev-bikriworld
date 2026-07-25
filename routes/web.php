@@ -199,6 +199,11 @@ Route::group(['prefix' => 'administrator'], function () {
         Route::put('/restore-answer', [App\Http\Controllers\Administrator\AnswerController::class, 'restore'])->name('admin-restore-answer');
         Route::put('/restore-all-answers', [App\Http\Controllers\Administrator\AnswerController::class, 'restoreAll'])->name('admin-restore-all-answers');
 
+        //Orders
+        Route::get('/orders', [App\Http\Controllers\Administrator\OrderController::class, 'index'])->name('admin-orders');
+        Route::get('/orders/{status}', [App\Http\Controllers\Administrator\OrderController::class, 'filterOrder'])->name('admin-orders-filter');
+        Route::get('/order/{uuid}', [App\Http\Controllers\Administrator\OrderController::class, 'show'])->name('admin-order-detail');
+
         // Custom Fields (Groups)
         Route::get('/custom-fields', [App\Http\Controllers\Administrator\CustomFieldGroupsController::class, 'index'])->name('admin-custom-fields');
         Route::get('/add-custom-field', [App\Http\Controllers\Administrator\CustomFieldGroupsController::class, 'add'])->name('admin-add-custom-field');
