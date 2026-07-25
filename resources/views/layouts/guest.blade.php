@@ -12,7 +12,8 @@
     <meta name="keywords" content="index, page">
     <meta name="author" content="">
     <link rel="shortcut icon" type="image/x-icon" href="assets/imgs/template/favicon.svg">
-    <link href="{{ url('assets/frontend/css/style.css') }}" rel="stylesheet">
+    <link href="{{ url('/assets/frontend/css/style.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url('/assets/frontend/css/plugins/magnific-popup.css') }}">
     <title>{{ config('app.name', 'Laravel') }}</title>
 </head>
 

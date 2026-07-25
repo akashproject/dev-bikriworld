@@ -1,264 +1,336 @@
-<!-- Magnific Popup Modal: 2-Step Login & Registration with OTP -->
-<div id="open-login-register-modal" class="white-popup mfp-hide">
-  <div class="otp-modal-card">
-    <!-- Header -->
-    <div class="otp-modal-header text-center">
-      <div class="otp-icon-wrap">
-        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="otp-header-icon"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg>
+<!-- Modal 2-Step Login with OTP (Exact Design Structure from Template) -->
+<div id="open-login-register-modal" class="modal-otp-wrapper mfp-hide">
+  <div class="modal-otp-content">
+    <button title="Close (Esc)" type="button" class="mfp-close">&times;</button>
+    
+    <!-- Modal Header -->
+    <div class="modal-otp-header text-center">
+      <div class="modal-otp-brand-icon mb-15">
+        <span class="icon-shape"><img src="{{ url('assets/logo.webp') }}" alt="Bikri World" style="max-height:36px;"></span>
       </div>
-      <h3 class="otp-modal-title" id="otp-modal-heading">Login / Register</h3>
-      <p class="otp-modal-subtitle" id="otp-modal-subheading">Enter your mobile number to get started</p>
+      <h4 class="modal-otp-title color-brand-3 mb-5" id="modal-otp-main-title">Two-Step Verification Login</h4>
+      <p class="font-sm color-gray-500 mb-20" id="modal-otp-main-desc">Secure account login with fast OTP code verification</p>
+
+      <!-- Stepper Progress Indicator -->
+      <div class="otp-stepper">
+        <div class="stepper-step step-1 active" id="stepper-1">
+          <div class="stepper-bubble"><span class="step-num">1</span><i class="fi-rs-check step-check"></i></div>
+          <span class="stepper-label">Account Details</span>
+        </div>
+        <div class="stepper-line" id="stepper-line"></div>
+        <div class="stepper-step step-2" id="stepper-2">
+          <div class="stepper-bubble"><span class="step-num">2</span><i class="fi-rs-check step-check"></i></div>
+          <span class="stepper-label">OTP Verification</span>
+        </div>
+      </div>
     </div>
 
-    <!-- Alert / Notification message -->
-    <div id="otp-modal-alert" class="otp-alert d-none" role="alert"></div>
+    <!-- Alert / Message Container -->
+    <div id="otp-modal-alert" class="alert d-none py-2 px-3 mb-15 font-xs text-center" role="alert"></div>
 
-    <!-- Form -->
-    <form id="otp-login-form" autocomplete="off" onsubmit="return false;">
-      @csrf
-
-      <!-- STEP 1: Mobile & Name -->
-      <div id="otp-step-1" class="otp-step-container">
-        <!-- Mobile Input -->
+    <!-- Step 1: Login Credentials -->
+    <div class="modal-otp-step-body" id="otp-step-1">
+      <form id="form-step-1" onsubmit="return false;">
+        @csrf
         <div class="form-group mb-20">
-          <label class="font-sm color-gray-900 font-bold mb-5" for="modal_mobile">Mobile Number <span class="text-danger">*</span></label>
-          <div class="input-mobile-group">
-            <span class="mobile-prefix">+91</span>
-            <input type="tel" class="form-control input-styled" id="modal_mobile" name="mobile" placeholder="Enter 10-digit mobile number" maxlength="10" autocomplete="tel">
+          <label class="form-label font-sm font-bold color-gray-900 mb-5" for="user-login-input">Mobile Number *</label>
+          <div class="input-with-icon">
+            <span class="input-icon"><i class="fi-rs-mobile font-lg"></i></span>
+            <input class="form-control form-control-otp" id="user-login-input" name="mobile" type="text" placeholder="Enter 10-digit mobile number" maxlength="10" required>
           </div>
         </div>
 
         <!-- Full Name Input (Initially Hidden, Appears if Mobile does NOT exist) -->
         <div class="form-group mb-20 d-none" id="modal_name_group">
-          <label class="font-sm color-gray-900 font-bold mb-5" for="modal_name">Full Name <span class="text-danger">*</span></label>
-          <div class="input-icon-group">
-            <input type="text" class="form-control input-styled" id="modal_name" name="name" placeholder="Enter your full name" autocomplete="name">
+          <label class="form-label font-sm font-bold color-gray-900 mb-5" for="user-name-input">Full Name *</label>
+          <div class="input-with-icon">
+            <span class="input-icon"><i class="fi-rs-user font-lg"></i></span>
+            <input class="form-control form-control-otp" id="user-name-input" name="name" type="text" placeholder="Enter your full name">
           </div>
-          <small class="text-muted mt-5 d-block font-xs"><i class="fa fa-info-circle"></i> Mobile number not found. Please provide your full name to create an account.</small>
+          <small class="text-muted mt-5 d-block font-xs"><i class="fi-rs-info"></i> Mobile number not registered. Please enter your full name to continue.</small>
         </div>
 
-        <!-- Next Button -->
-        <div class="form-group mt-25 mb-10">
-          <button type="button" id="btn-otp-next" class="btn btn-brand-1 w-100 btn-otp-action">
-            <span class="btn-text">Next</span>
+        <div class="form-group mb-15">
+          <button type="button" class="btn btn-buy w-100 btn-send-otp-code" id="btn-request-otp">
+            <span class="btn-text">Send OTP Verification Code</span>
             <span class="btn-spinner d-none"><i class="fa fa-spinner fa-spin"></i> Processing...</span>
+            <i class="fi-rs-arrow-small-right font-lg ml-5 btn-icon"></i>
           </button>
         </div>
-      </div>
+      </form>
+    </div>
 
-      <!-- STEP 2: OTP Field & Designer -->
-      <div id="otp-step-2" class="otp-step-container d-none">
-        <!-- Mobile Summary Badge -->
-        <div class="mobile-summary-badge mb-20">
-          <div>
-            <span class="font-xs text-muted d-block">OTP sent to</span>
-            <strong class="font-sm color-brand-3" id="display-otp-mobile">+91 ----------</strong>
+    <!-- Step 2: OTP Verification & OTP Designer Form -->
+    <div class="modal-otp-step-body d-none" id="otp-step-2">
+      <div class="otp-verification-card text-center">
+        <div class="otp-sent-info mb-20">
+          <div class="otp-icon-badge mb-10">
+            <i class="fi-rs-lock font-xl color-brand-1"></i>
           </div>
-          <button type="button" id="btn-change-mobile" class="btn-link-edit font-xs">Change</button>
+          <p class="font-sm color-gray-600">Enter the 4-digit OTP code sent to:</p>
+          <h6 class="font-md-bold color-gray-900" id="otp-target-display">+91 ----------</h6>
+          <button type="button" class="btn-link font-xs color-brand-1 border-0 bg-transparent" id="btn-edit-contact"><i class="fi-rs-edit mr-3"></i>Change Number</button>
         </div>
 
-        <!-- OTP Designer UI (4 Box Inputs) -->
-        <div class="form-group mb-20 text-center">
-          <label class="font-sm color-gray-900 font-bold mb-10 d-block">Enter 4-Digit OTP Code</label>
-          <div class="otp-designer-wrap">
-            <input type="text" class="otp-digit-box" maxlength="1" pattern="\d*" inputmode="numeric" data-index="0" autofocus>
-            <input type="text" class="otp-digit-box" maxlength="1" pattern="\d*" inputmode="numeric" data-index="1">
-            <input type="text" class="otp-digit-box" maxlength="1" pattern="\d*" inputmode="numeric" data-index="2">
-            <input type="text" class="otp-digit-box" maxlength="1" pattern="\d*" inputmode="numeric" data-index="3">
+        <!-- OTP Designer Box Inputs -->
+        <div class="otp-designer-container mb-20">
+          <div class="otp-inputs-wrapper d-flex justify-content-center" id="otp-digit-inputs">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-field" data-index="0" autocomplete="off" placeholder="•">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-field" data-index="1" autocomplete="off" placeholder="•">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-field" data-index="2" autocomplete="off" placeholder="•">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-field" data-index="3" autocomplete="off" placeholder="•">
           </div>
-          <!-- Hidden input for jQuery Validator & form data -->
-          <input type="hidden" id="modal_otp" name="otp" value="">
-          <p class="font-xs text-muted mt-10">Default OTP for testing: <strong class="color-brand-1">1234</strong></p>
+          <input type="hidden" id="modal_otp_val" name="otp" value="">
+          <p class="font-xs color-gray-500 mt-10 mb-0">Default OTP for testing: <strong class="color-brand-1">1234</strong></p>
         </div>
 
-        <!-- Submit Button -->
-        <div class="form-group mt-25 mb-10">
-          <button type="button" id="btn-otp-submit" class="btn btn-brand-1 w-100 btn-otp-action">
-            <span class="btn-text">Submit & Verify</span>
-            <span class="btn-spinner d-none"><i class="fa fa-spinner fa-spin"></i> Verifying...</span>
+        <!-- Countdown Timer & Resend Button -->
+        <div class="otp-timer-resend-row d-flex align-items-center justify-content-between mb-25 p-3 rounded-3 bg-light">
+          <span class="font-xs color-gray-600">
+            <i class="fi-rs-clock mr-5 color-brand-1"></i>
+            Resend in: <strong class="color-brand-1 font-sm-bold" id="otp-timer-counter">00:30</strong>
+          </span>
+          <button type="button" class="btn-resend-code font-xs font-bold border-0 bg-transparent" id="btn-trigger-resend" disabled>
+            Resend OTP
           </button>
         </div>
 
-        <!-- Resend Link -->
-        <div class="text-center mt-15">
-          <button type="button" id="btn-resend-otp" class="btn-link-resend font-xs color-brand-2">Resend OTP</button>
-        </div>
+        <!-- Buttons -->
+        <button type="button" class="btn btn-buy w-100 btn-submit-verify" id="btn-verify-otp">
+          <span class="btn-text">Verify &amp; Sign In</span>
+          <span class="btn-spinner d-none"><i class="fa fa-spinner fa-spin"></i> Verifying...</span>
+          <i class="fi-rs-check font-lg ml-5 btn-icon"></i>
+        </button>
+        <button type="button" class="btn btn-link font-xs color-gray-500 w-100 mt-10" id="btn-back-to-step-1">
+          <i class="fi-rs-arrow-small-left mr-5"></i> Back to Step 1
+        </button>
       </div>
-    </form>
+    </div>
   </div>
 </div>
 
-<!-- Modal Custom Styles -->
+<!-- Modal Corresponding CSS (Directly from Template style.css) -->
 <style>
-  .white-popup {
-    position: relative;
-    background: #ffffff;
-    padding: 32px 28px;
-    width: 100%;
-    max-width: 440px;
-    margin: 40px auto;
-    border-radius: 24px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-    transition: all 0.3s ease;
-  }
-  .otp-modal-card {
-    display: flex;
-    flex-direction: column;
-  }
-  .otp-icon-wrap {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
-    color: #0284c7;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 16px;
-    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
-  }
-  .otp-modal-title {
-    font-size: 22px;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 6px;
-  }
-  .otp-modal-subtitle {
-    font-size: 14px;
-    color: #64748b;
-    margin-bottom: 20px;
-  }
-  .input-mobile-group {
-    display: flex;
-    align-items: center;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 12px;
-    overflow: hidden;
-    transition: border-color 0.2s ease;
-  }
-  .input-mobile-group:focus-within {
-    border-color: #0284c7;
-    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
-  }
-  .mobile-prefix {
-    background: #f8fafc;
-    color: #334155;
-    font-weight: 600;
-    font-size: 14px;
-    padding: 12px 14px;
-    border-right: 1.5px solid #cbd5e1;
-  }
-  .input-styled {
-    border: none !important;
-    padding: 12px 16px !important;
-    font-size: 15px !important;
-    color: #0f172a !important;
-    width: 100%;
-    outline: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-  #modal_name_group .input-styled {
-    border: 1.5px solid #cbd5e1 !important;
-    border-radius: 12px !important;
-  }
-  #modal_name_group .input-styled:focus {
-    border-color: #0284c7 !important;
-    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1) !important;
-  }
-  .btn-brand-1 {
-    background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%) !important;
-    color: #ffffff !important;
-    font-weight: 600 !important;
-    border-radius: 12px !important;
-    padding: 13px !important;
-    font-size: 15px !important;
-    border: none !important;
-    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
-  }
-  .btn-brand-1:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25) !important;
-  }
-  .otp-alert {
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-size: 13px;
-    margin-bottom: 16px;
-    text-align: center;
-  }
-  .otp-alert-danger {
-    background-color: #fef2f2;
-    color: #991b1b;
-    border: 1px solid #fecaca;
-  }
-  .otp-alert-success {
-    background-color: #f0fdf4;
-    color: #166534;
-    border: 1px solid #bbf7d0;
-  }
-  .otp-alert-info {
-    background-color: #f0f9ff;
-    color: #075985;
-    border: 1px solid #bae6fd;
-  }
-  .mobile-summary-badge {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    padding: 10px 16px;
-    border-radius: 12px;
-  }
-  .btn-link-edit {
-    background: none;
-    border: none;
-    color: #0284c7;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: underline;
-  }
-  .btn-link-resend {
-    background: none;
-    border: none;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: underline;
-  }
-  /* OTP Designer Box inputs */
-  .otp-designer-wrap {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    margin: 12px 0;
-  }
-  .otp-digit-box {
-    width: 52px;
-    height: 58px;
-    font-size: 24px;
-    font-weight: 700;
-    text-align: center;
-    color: #0f172a;
-    border: 2px solid #cbd5e1;
-    border-radius: 12px;
-    background: #f8fafc;
-    outline: none;
-    transition: all 0.2s ease;
-  }
-  .otp-digit-box:focus {
-    border-color: #0284c7;
-    background: #ffffff;
-    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
-    transform: scale(1.04);
-  }
-  label.error {
-    color: #dc2626 !important;
-    font-size: 12px !important;
-    margin-top: 5px !important;
-    display: block !important;
-    font-weight: 500 !important;
-  }
+.modal-otp-wrapper {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 35px 30px;
+  max-width: 480px;
+  margin: 40px auto;
+  position: relative;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+  overflow: hidden;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.modal-otp-wrapper button.mfp-close {
+  top: 15px;
+  right: 15px;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 20px;
+  opacity: 1;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+.modal-otp-wrapper button.mfp-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+  transform: rotate(90deg);
+}
+
+.modal-otp-brand-icon .icon-shape {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, rgba(7, 109, 255, 0.1) 0%, rgba(0, 196, 255, 0.1) 100%);
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(7, 109, 255, 0.15);
+}
+
+/* Stepper Progress Bar */
+.otp-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  max-width: 280px;
+  margin: 0 auto 10px auto;
+}
+.stepper-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+.stepper-bubble {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+.stepper-bubble .step-check {
+  display: none;
+  font-size: 12px;
+}
+.stepper-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-top: 5px;
+  transition: all 0.3s ease;
+}
+.stepper-line {
+  flex-grow: 1;
+  height: 2px;
+  background: #e2e8f0;
+  margin: 0 10px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+/* Active / Completed Stepper States */
+.stepper-step.active .stepper-bubble {
+  background: #fdc040;
+  color: #0f172a;
+  border-color: #fdc040;
+  box-shadow: 0 0 0 4px rgba(253, 192, 64, 0.2);
+}
+.stepper-step.active .stepper-label {
+  color: #0f172a;
+}
+.stepper-step.completed .stepper-bubble {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+}
+.stepper-step.completed .stepper-bubble .step-num {
+  display: none;
+}
+.stepper-step.completed .stepper-bubble .step-check {
+  display: inline-block;
+}
+.stepper-line.active {
+  background: #10b981;
+}
+
+/* Input with icon */
+.input-with-icon {
+  position: relative;
+}
+.input-with-icon .input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+.form-control-otp {
+  padding-left: 45px !important;
+  height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+.form-control-otp:focus {
+  border-color: #fdc040;
+  box-shadow: 0 0 0 3px rgba(253, 192, 64, 0.15);
+  background: #ffffff;
+}
+
+/* OTP Designer Input Fields */
+.otp-designer-container {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 20px 15px;
+  border: 1px solid #f1f5f9;
+}
+.otp-inputs-wrapper {
+  gap: 10px;
+  align-items: center;
+}
+.otp-digit-field {
+  width: 52px;
+  height: 58px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  text-align: center;
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+.otp-digit-field:focus {
+  border-color: #fdc040;
+  box-shadow: 0 0 0 4px rgba(253, 192, 64, 0.25);
+  transform: translateY(-2px);
+}
+.otp-digit-field.filled {
+  border-color: #10b981;
+  background: #f0fdf4;
+  color: #065f46;
+}
+.otp-digit-field.error {
+  border-color: #ef4444;
+  background: #fef2f2;
+  color: #991b1b;
+  animation: shakeOTP 0.4s ease;
+}
+
+@keyframes shakeOTP {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+/* Timer and Resend */
+.btn-resend-code {
+  color: #fdc040;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-resend-code:hover:not(:disabled) {
+  text-decoration: underline;
+  color: #e5a720;
+}
+.btn-resend-code:disabled {
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+label.error {
+  color: #dc2626 !important;
+  font-size: 12px !important;
+  margin-top: 5px !important;
+  display: block !important;
+  font-weight: 500 !important;
+}
 </style>
 
 <!-- Modal JavaScript Logic -->
@@ -266,24 +338,27 @@
   document.addEventListener('DOMContentLoaded', function() {
     if (typeof jQuery === 'undefined') return;
     var $ = jQuery;
+    var timerInterval = null;
 
-    // 1. Initialize Magnific Popup for Login/Register triggers
+    // 1. Magnific Popup initialization
     $('.open-login-register-modal').magnificPopup({
       type: 'inline',
       preloader: false,
-      focus: '#modal_mobile',
+      focus: '#user-login-input',
       callbacks: {
         open: function() {
-          resetOtpForm();
+          resetOtpModal();
+        },
+        close: function() {
+          clearInterval(timerInterval);
         }
       }
     });
 
-    // Helper: Show Alert inside modal
     function showAlert(msg, type) {
       var $alert = $('#otp-modal-alert');
-      $alert.removeClass('d-none otp-alert-danger otp-alert-success otp-alert-info')
-            .addClass('otp-alert-' + type)
+      $alert.removeClass('d-none alert-danger alert-success alert-info')
+            .addClass('alert-' + type)
             .html(msg);
     }
 
@@ -291,30 +366,61 @@
       $('#otp-modal-alert').addClass('d-none').html('');
     }
 
-    // Helper: Reset Form state
-    function resetOtpForm() {
+    function resetOtpModal() {
       hideAlert();
+      clearInterval(timerInterval);
+
+      // Reset Step visibility
       $('#otp-step-1').removeClass('d-none');
       $('#otp-step-2').addClass('d-none');
+
+      // Reset Stepper states
+      $('#stepper-1').attr('class', 'stepper-step step-1 active');
+      $('#stepper-line').attr('class', 'stepper-line');
+      $('#stepper-2').attr('class', 'stepper-step step-2');
+
+      // Reset Fields
       $('#modal_name_group').addClass('d-none');
-      $('#modal_name').val('');
-      $('#modal_mobile').val('');
-      $('.otp-digit-box').val('');
-      $('#modal_otp').val('');
-      $('#otp-modal-heading').text('Login / Register');
-      $('#otp-modal-subheading').text('Enter your mobile number to get started');
-      if ($('#otp-login-form').validate) {
-        $('#otp-login-form').validate().resetForm();
+      $('#user-name-input').val('');
+      $('#user-login-input').val('');
+      $('.otp-digit-field').val('').removeClass('filled error');
+      $('#modal_otp_val').val('');
+
+      if ($('#form-step-1').validate) {
+        $('#form-step-1').validate().resetForm();
       }
     }
 
-    // Custom 10-digit validation rule for jQuery validator if available
+    // Timer logic for Resend OTP
+    function startResendTimer() {
+      clearInterval(timerInterval);
+      var timeLeft = 30;
+      var $timerDisplay = $('#otp-timer-counter');
+      var $btnResend = $('#btn-trigger-resend');
+
+      $btnResend.prop('disabled', true);
+      $timerDisplay.text('00:30');
+
+      timerInterval = setInterval(function() {
+        timeLeft--;
+        var secStr = timeLeft < 10 ? '0' + timeLeft : timeLeft;
+        $timerDisplay.text('00:' + secStr);
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          $timerDisplay.text('00:00');
+          $btnResend.prop('disabled', false);
+        }
+      }, 1000);
+    }
+
+    // jQuery Validator
     if ($.validator) {
       $.validator.addMethod("mobileIN", function(value, element) {
         return this.optional(element) || /^[6-9]\d{9}$/.test(value);
       }, "Please enter a valid 10-digit mobile number.");
 
-      $('#otp-login-form').validate({
+      $('#form-step-1').validate({
         rules: {
           mobile: {
             required: true,
@@ -326,53 +432,32 @@
               return !$('#modal_name_group').hasClass('d-none');
             },
             minlength: 2
-          },
-          otp: {
-            required: function() {
-              return !$('#otp-step-2').hasClass('d-none');
-            },
-            digits: true,
-            minlength: 4,
-            maxlength: 4
           }
         },
         messages: {
           mobile: {
             required: "Mobile number is required.",
-            digits: "Please enter digits only."
+            digits: "Please enter 10 digits."
           },
           name: {
             required: "Full name is required for registration.",
             minlength: "Name must be at least 2 characters."
-          },
-          otp: {
-            required: "Please enter the 4-digit OTP.",
-            minlength: "OTP must be 4 digits.",
-            maxlength: "OTP must be 4 digits."
-          }
-        },
-        errorPlacement: function(error, element) {
-          if (element.attr("name") === "mobile") {
-            error.insertAfter(element.closest('.input-mobile-group'));
-          } else {
-            error.insertAfter(element);
           }
         }
       });
     }
 
-    // 2. STEP 1: Click Next Button Logic
-    $('#btn-otp-next').on('click', function(e) {
+    // STEP 1: Click Send OTP
+    $('#btn-request-otp').on('click', function(e) {
       e.preventDefault();
       hideAlert();
 
-      // Run jQuery validator check on Step 1 fields
-      if ($.validator && !$('#otp-login-form').valid()) {
+      if ($.validator && !$('#form-step-1').valid()) {
         return false;
       }
 
-      var mobileVal = $('#modal_mobile').val().trim();
-      var nameVal = $('#modal_name').val().trim();
+      var mobileVal = $('#user-login-input').val().trim();
+      var nameVal = $('#user-name-input').val().trim();
 
       if (!mobileVal || mobileVal.length !== 10) {
         showAlert('Please enter a valid 10-digit mobile number.', 'danger');
@@ -381,9 +466,9 @@
 
       var $btn = $(this);
       $btn.prop('disabled', true).find('.btn-text').addClass('d-none');
+      $btn.find('.btn-icon').addClass('d-none');
       $btn.find('.btn-spinner').removeClass('d-none');
 
-      // AJAX call to sendOtp
       $.ajax({
         url: "{{ route('send-otp') }}",
         type: 'POST',
@@ -395,38 +480,44 @@
         dataType: 'json',
         success: function(res) {
           $btn.prop('disabled', false).find('.btn-text').removeClass('d-none');
+          $btn.find('.btn-icon').removeClass('d-none');
           $btn.find('.btn-spinner').addClass('d-none');
 
           if (res.success) {
-            // Case A: Mobile does NOT exist and Name is not provided yet
+            // Mobile does not exist & Name not filled yet
             if (res.exists === false && !nameVal) {
               $('#modal_name_group').removeClass('d-none').hide().slideDown(200);
-              $('#modal_name').focus();
-              showAlert('Mobile number not found. Please enter your Full Name to register.', 'info');
+              $('#user-name-input').focus();
+              showAlert('Mobile number not registered. Please enter your Full Name to continue.', 'info');
               return;
             }
 
-            // Case B: Mobile exists OR Name is provided -> Go to Step 2
-            $('#display-otp-mobile').text('+91 ' + mobileVal);
+            // Mobile exists OR Name filled -> Advance to Step 2
+            $('#otp-target-display').text('+91 ' + mobileVal);
             $('#otp-step-1').addClass('d-none');
             $('#otp-step-2').removeClass('d-none');
-            $('#otp-modal-heading').text('Verify OTP');
-            $('#otp-modal-subheading').text('Enter the verification code sent to your mobile');
-            showAlert(res.message || 'OTP sent! Use default OTP: 1234', 'success');
 
-            // Focus first OTP box
+            // Update Stepper
+            $('#stepper-1').attr('class', 'stepper-step step-1 completed');
+            $('#stepper-line').attr('class', 'stepper-line active');
+            $('#stepper-2').attr('class', 'stepper-step step-2 active');
+
+            showAlert(res.message || 'OTP sent! Default OTP: 1234', 'success');
+            startResendTimer();
+
             setTimeout(function() {
-              $('.otp-digit-box').first().focus();
+              $('.otp-digit-field').first().focus();
             }, 200);
           } else {
-            showAlert(res.message || 'An error occurred. Please try again.', 'danger');
+            showAlert(res.message || 'An error occurred.', 'danger');
           }
         },
         error: function(xhr) {
           $btn.prop('disabled', false).find('.btn-text').removeClass('d-none');
+          $btn.find('.btn-icon').removeClass('d-none');
           $btn.find('.btn-spinner').addClass('d-none');
 
-          var msg = 'Failed to send OTP. Please check your inputs.';
+          var msg = 'Failed to send OTP. Please try again.';
           if (xhr.responseJSON && xhr.responseJSON.message) {
             msg = xhr.responseJSON.message;
           }
@@ -435,89 +526,100 @@
       });
     });
 
-    // 3. OTP Designer Inputs Functionality (Auto-tabbing, Backspace & Paste handling)
-    $('.otp-digit-box').on('keyup input', function(e) {
+    // STEP 2: OTP Designer Box inputs (Auto-tab, Backspace, Paste)
+    $('.otp-digit-field').on('keyup input', function(e) {
       var $this = $(this);
       var val = $this.val().replace(/[^0-9]/g, '');
       $this.val(val);
 
-      var index = parseInt($this.data('index'));
-
-      if (val.length === 1 && index < 3) {
-        $('.otp-digit-box').eq(index + 1).focus();
+      if (val.length === 1) {
+        $this.addClass('filled');
+        var index = parseInt($this.data('index'));
+        if (index < 3) {
+          $('.otp-digit-field').eq(index + 1).focus();
+        }
+      } else {
+        $this.removeClass('filled');
       }
 
       updateCombinedOtp();
     });
 
-    $('.otp-digit-box').on('keydown', function(e) {
+    $('.otp-digit-field').on('keydown', function(e) {
       var $this = $(this);
       var index = parseInt($this.data('index'));
 
       if (e.key === 'Backspace' && $this.val() === '' && index > 0) {
-        $('.otp-digit-box').eq(index - 1).focus();
+        $('.otp-digit-field').eq(index - 1).focus();
       }
     });
 
-    // Paste handling for 4-digit code
-    $('.otp-digit-box').first().on('paste', function(e) {
+    $('.otp-digit-field').first().on('paste', function(e) {
       var clipboardData = (e.originalEvent || e).clipboardData.getData('text');
       if (clipboardData) {
         var digits = clipboardData.replace(/[^0-9]/g, '').substr(0, 4).split('');
         if (digits.length > 0) {
           e.preventDefault();
-          $('.otp-digit-box').each(function(i) {
+          $('.otp-digit-field').each(function(i) {
             if (digits[i]) {
-              $(this).val(digits[i]);
+              $(this).val(digits[i]).addClass('filled');
             }
           });
           updateCombinedOtp();
-          $('.otp-digit-box').eq(Math.min(digits.length, 3)).focus();
+          $('.otp-digit-field').eq(Math.min(digits.length, 3)).focus();
         }
       }
     });
 
     function updateCombinedOtp() {
       var combined = '';
-      $('.otp-digit-box').each(function() {
+      $('.otp-digit-field').each(function() {
         combined += $(this).val();
       });
-      $('#modal_otp').val(combined);
+      $('#modal_otp_val').val(combined);
     }
 
-    // 4. Change Mobile button (Return to Step 1)
-    $('#btn-change-mobile').on('click', function() {
+    // Back to Step 1
+    $('#btn-back-to-step-1, #btn-edit-contact').on('click', function() {
       hideAlert();
       $('#otp-step-2').addClass('d-none');
       $('#otp-step-1').removeClass('d-none');
-      $('#otp-modal-heading').text('Login / Register');
-      $('#otp-modal-subheading').text('Enter your mobile number to get started');
-      $('#modal_mobile').focus();
+
+      $('#stepper-1').attr('class', 'stepper-step step-1 active');
+      $('#stepper-line').attr('class', 'stepper-line');
+      $('#stepper-2').attr('class', 'stepper-step step-2');
+
+      $('#user-login-input').focus();
     });
 
-    // 5. Resend OTP button
-    $('#btn-resend-otp').on('click', function(e) {
+    // Trigger Resend
+    $('#btn-trigger-resend').on('click', function(e) {
       e.preventDefault();
-      $('#btn-otp-next').trigger('click');
+      $('#btn-request-otp').trigger('click');
     });
 
-    // 6. STEP 2: Submit & Verify OTP Button
-    $('#btn-otp-submit').on('click', function(e) {
+    // STEP 2: Verify OTP
+    $('#btn-verify-otp').on('click', function(e) {
       e.preventDefault();
       hideAlert();
 
       updateCombinedOtp();
-      var otpVal = $('#modal_otp').val().trim();
-      var mobileVal = $('#modal_mobile').val().trim();
-      var nameVal = $('#modal_name').val().trim();
+      var otpVal = $('#modal_otp_val').val().trim();
+      var mobileVal = $('#user-login-input').val().trim();
+      var nameVal = $('#user-name-input').val().trim();
 
       if (otpVal.length !== 4) {
-        showAlert('Please enter complete 4-digit OTP.', 'danger');
+        $('.otp-digit-field').addClass('error');
+        setTimeout(function() {
+          $('.otp-digit-field').removeClass('error');
+        }, 500);
+        showAlert('Please enter complete 4-digit OTP code.', 'danger');
         return false;
       }
 
       var $btn = $(this);
       $btn.prop('disabled', true).find('.btn-text').addClass('d-none');
+      $btn.find('.btn-icon').addClass('d-none');
       $btn.find('.btn-spinner').removeClass('d-none');
 
       $.ajax({
@@ -532,6 +634,7 @@
         dataType: 'json',
         success: function(res) {
           $btn.prop('disabled', false).find('.btn-text').removeClass('d-none');
+          $btn.find('.btn-icon').removeClass('d-none');
           $btn.find('.btn-spinner').addClass('d-none');
 
           if (res.success) {
@@ -540,14 +643,19 @@
               window.location.href = res.redirect_url || "{{ route('website') }}";
             }, 800);
           } else {
-            showAlert(res.message || 'Invalid OTP code. Please enter 1234.', 'danger');
+            $('.otp-digit-field').addClass('error');
+            setTimeout(function() {
+              $('.otp-digit-field').removeClass('error');
+            }, 500);
+            showAlert(res.message || 'Invalid OTP code. Use 1234.', 'danger');
           }
         },
         error: function(xhr) {
           $btn.prop('disabled', false).find('.btn-text').removeClass('d-none');
+          $btn.find('.btn-icon').removeClass('d-none');
           $btn.find('.btn-spinner').addClass('d-none');
 
-          var msg = 'Invalid OTP. Please check and enter 1234.';
+          var msg = 'Invalid OTP. Please enter 1234.';
           if (xhr.responseJSON && xhr.responseJSON.message) {
             msg = xhr.responseJSON.message;
           }
