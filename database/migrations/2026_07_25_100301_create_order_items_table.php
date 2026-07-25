@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('order_items', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->unique();
-            $table->foreignId('order_id');
-            $table->foreignId('item_id');
-            $table->foreignId('variation_id')->nullable();
+            $table->foreignId('order_id')->constrained('orders')->cascadeOnDelete();
+            $table->foreignId('product_id')->constrained('products')->cascadeOnDelete();
+            $table->integer('variation_id')->nullable();
             $table->integer('quantity');
             $table->integer('price');
             $table->integer('discount')->default(0);
