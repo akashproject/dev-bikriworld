@@ -78,7 +78,13 @@
                   </div>
                 </div>
               </div>
-              <div class="d-inline-block box-dropdown-cart"><span class="font-lg icon-list icon-account"><span>Account</span></span>
+              @if(!Auth::user())
+              <a class="btn btn-success btn-small open-login-register-modal mr-10" href="#open-login-register-modal">Login</a>
+              @else
+              <div class="d-inline-block box-dropdown-cart">
+                <span class="font-lg icon-list icon-account">
+                  <span>{{ Auth::user()->name }}</span>
+                </span>
                 <div class="dropdown-account">
                   <ul>
                     <li><a href="page-account.html">My Account</a></li>
@@ -86,11 +92,17 @@
                     <li><a href="page-account.html">My Orders</a></li>
                     <li><a href="page-account.html">My Wishlist</a></li>
                     <li><a href="page-account.html">Setting</a></li>
-                    <li><a href="page-login.html">Sign out</a></li>
+                    <li>
+                      <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                        Sign out</a>
+                      <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                        @csrf
+                      </form>
+                    </li>
                   </ul>
                 </div>
               </div>
-              
+              @endif
             </div>
           </div>
         </div>

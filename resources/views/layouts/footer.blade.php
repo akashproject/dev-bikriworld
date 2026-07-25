@@ -118,3 +118,5 @@
     </div>
   </div>
 </footer>
+
+@include('auth.otp-login-modal')

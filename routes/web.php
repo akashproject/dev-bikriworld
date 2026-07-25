@@ -248,3 +248,9 @@ Route::post('/cart/add', [App\Http\Controllers\CartController::class, 'addToCart
 Route::get('/cart', [App\Http\Controllers\CartController::class, 'viewCart'])->name('cart.view');
 Route::post('/cart/remove', [App\Http\Controllers\CartController::class, 'removeFromCart'])->name('cart.remove');
 Route::post('/cart/update', [App\Http\Controllers\CartController::class, 'updateCart'])->name('cart.update');
+
+Route::post('/cart/checkout', [App\Http\Controllers\CheckoutController::class, 'checkout'])->name('cart.checkout');
+
+// OTP Auth Routes
+Route::post('/send-otp', [App\Http\Controllers\IndexController::class, 'sendOtp'])->name('send-otp');
+Route::post('/verify-otp', [App\Http\Controllers\IndexController::class, 'verifyOtp'])->name('verify-otp');
