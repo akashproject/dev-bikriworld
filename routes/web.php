@@ -251,10 +251,10 @@ Route::get('/buy-refurbished-product/{slug}', [App\Http\Controllers\ProductContr
 Route::post('/get-variant', [App\Http\Controllers\ProductController::class, 'getVariant'])->name('get-variant');
 Route::post('/cart/add', [App\Http\Controllers\CartController::class, 'addToCart'])->name('add-to-cart');
 Route::get('/cart', [App\Http\Controllers\CartController::class, 'viewCart'])->name('cart.view');
-Route::post('/cart/remove', [App\Http\Controllers\CartController::class, 'removeFromCart'])->name('cart.remove');
+Route::post('/remove-from-cart', [App\Http\Controllers\CartController::class, 'removeFromCart'])->name('remove-from-cart');
 Route::post('/cart/update', [App\Http\Controllers\CartController::class, 'updateCart'])->name('cart.update');
 
-Route::post('/cart/checkout', [App\Http\Controllers\CheckoutController::class, 'checkout'])->name('cart.checkout');
+Route::post('/cart/checkout', [App\Http\Controllers\CheckoutController::class, 'checkout'])->name('checkout');
 
 // OTP Auth Routes
 Route::post('/send-otp', [App\Http\Controllers\IndexController::class, 'sendOtp'])->name('send-otp');

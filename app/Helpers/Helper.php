@@ -162,6 +162,12 @@ if (! function_exists('products')) {
     }
 }
 
+if (! function_exists('getProduct')) {
+    function getProduct($key, $value) {
+       return $product = Product::where($key,$value)->first();
+    }
+}
+
 if (! function_exists('getVariationsByConfigId')) {
     function getVariationsByConfigId($config_id = null){
         $variations = Variation::where('attribute_id',$config_id)->get();

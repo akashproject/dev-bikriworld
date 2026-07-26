@@ -53,18 +53,16 @@
             <div class="header-shop">
               <div class="d-inline-block box-dropdown-cart"><span class="font-lg icon-list icon-cart"><span>Cart</span><span class="number-item font-xs">2</span></span>
                 <div class="dropdown-cart">
+                  @foreach ($cartItems as $key => $item)
                   <div class="item-cart mb-20">
                     <div class="cart-image"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp5.png') }}" alt="Ecom"></div>
-                    <div class="cart-info"><a class="font-sm-bold color-brand-3" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
+                    <div class="cart-info"><a class="font-sm-bold color-brand-3" href="shop-single-product.html">
+                      {{ $item['product']->title }}
+                    </a>
                       <p><span class="color-brand-2 font-sm-bold">1 x $2856.4</span></p>
                     </div>
                   </div>
-                  <div class="item-cart mb-20">
-                    <div class="cart-image"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp4.png') }}" alt="Ecom"></div>
-                    <div class="cart-info"><a class="font-sm-bold color-brand-3" href="shop-single-product-2.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                      <p><span class="color-brand-2 font-sm-bold">1 x $2856.4</span></p>
-                    </div>
-                  </div>
+                  @endforeach
                   <div class="border-bottom pt-0 mb-15"></div>
                   <div class="cart-total">
                     <div class="row">
@@ -72,12 +70,13 @@
                       <div class="col-6"><span class="font-md-bold color-brand-1">$2586.3</span></div>
                     </div>
                     <div class="row mt-15">
-                      <div class="col-6 text-start"><a class="btn btn-cart w-auto" href="shop-cart.html">View cart</a></div>
+                      <div class="col-6 text-start"><a class="btn btn-cart w-auto" href="{{ route('page','cart') }}">View cart</a></div>
                       <div class="col-6"><a class="btn btn-buy w-auto" href="shop-checkout.html">Checkout</a></div>
                     </div>
                   </div>
                 </div>
               </div>
+              
               @if(!Auth::user())
               <a class="btn btn-success btn-small open-login-register-modal mr-10" href="#open-login-register-modal">Login</a>
               @else

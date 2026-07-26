@@ -11,6 +11,7 @@
           </div>
         </div>
       </div>
+      @if(count($cartItems) > 0)
       <section class="section-box shop-template">
         <div class="container">
           <div class="row">
@@ -29,34 +30,42 @@
                   </div>
                 </div>
                 <div class="content-wishlist mb-20">
-                    @foreach ($cartItems as $item)
+                  @foreach ($cartItems as $key => $item)
                     <div class="item-wishlist">
                         <div class="wishlist-cb">
-                        <input class="cb-layout cb-select" type="checkbox">
+                          <input class="cb-layout cb-select" type="checkbox">
                         </div>
                         <div class="wishlist-product">
-                        <div class="product-wishlist">
-                            <div class="product-image"><a href="shop-single-product.html"><img src="{{ url('/assets/frontend/images/page/product/img-sub.png') }}" alt="Ecom"></a></div>
-                            <div class="product-info"><a href="shop-single-product.html">
-                                <h6 class="color-brand-3">Dell Optiplex 9020 Small Form Business Desktop Tower PC</h6></a>
-                            <div class="rating"><img src="{{ url('/assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('/assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('/assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('/assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('/assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
+                          <div class="product-wishlist">
+                            <div class="product-image"><a href="{{ route('product',$item['product']->slug) }}">
+                              <img src="{{ ( $item['variant']->featured_image )?$item['variant']->featured_image:$item['product']->item->featured_image }}" alt="{{$item['product']->title}}"></a>
                             </div>
-                        </div>
-                        </div>
+                            <div class="product-info"><a href="{{ route('product',$item['product']->slug) }}">
+                              <h6 class="color-brand-3">{{ $item['product']->title }}</h6></a>
+                              <div class="rating">
+                                <img src="{{ url('/assets/frontend/images/template/icons/star.svg') }}" alt="Ecom">
+                                <img src="{{ url('/assets/frontend/images/template/icons/star.svg') }}" alt="Ecom">
+                                <img src="{{ url('/assets/frontend/images/template/icons/star.svg') }}" alt="Ecom">
+                                <img src="{{ url('/assets/frontend/images/template/icons/star.svg') }}" alt="Ecom">
+                                <img src="{{ url('/assets/frontend/images/template/icons/star.svg') }}" alt="Ecom">
+                                <span class="font-xs color-gray-500"> (65)</span></div>
+                              </div>
+                            </div>
+                          </div>
                         <div class="wishlist-price">
-                        <h4 class="color-brand-3">$2.51</h4>
+                          <h4 class="color-brand-3">₹{{ number_format($item['variant']->sale_price) }}</h4>
                         </div>
                         <div class="wishlist-status">
-                        <div class="box-quantity">
+                          <div class="box-quantity">
                             <div class="input-quantity">
-                            <input class="font-xl color-brand-3" type="text" value="1"><span class="minus-cart"></span><span class="plus-cart"></span>
+                              <input class="font-xl color-brand-3" type="text" value="1"><span class="minus-cart"></span><span class="plus-cart"></span>
                             </div>
-                        </div>
+                          </div>
                         </div>
                         <div class="wishlist-action">
-                        <h4 class="color-brand-3">$2.51</h4>
+                          <h4 class="color-brand-3">₹{{ number_format($item['variant']->sale_price*$item['quantity']) }}</h4>
                         </div>
-                        <div class="wishlist-remove"><a class="btn btn-delete" href="#"></a></div>
+                        <div class="wishlist-remove"><a class="btn btn-delete" href="javascript:void(0)" onclick="remove_form_cart({{$item['product_id']}})"></a></div>
                     </div>
                   @endforeach
                 </div>
@@ -66,13 +75,7 @@
                 </div>
                 <div class="row mb-50">
                   <div class="col-lg-6 col-md-6">
-                    <div class="box-cart-right p-20">
-                      <h5 class="font-md-bold mb-10">Apply Coupon</h5><span class="font-sm-bold mb-5 d-inline-block color-gray-500">Using A Promo Code?</span>
-                      <div class="form-group d-flex">
-                        <input class="form-control mr-15" placeholder="Enter Your Coupon">
-                        <button class="btn btn-buy w-auto">Apply</button>
-                      </div>
-                    </div>
+                    
                   </div>
                 </div>
               </div>
@@ -112,6 +115,13 @@
                   </div>
                 </div>
                 <div class="box-button"><a class="btn btn-buy" href="shop-checkout.html">Proceed To CheckOut</a></div>
+              </div>
+              <div class="box-cart-right p-20">
+                <h5 class="font-md-bold mb-10">Apply Coupon</h5><span class="font-sm-bold mb-5 d-inline-block color-gray-500">Using A Promo Code?</span>
+                <div class="form-group d-flex">
+                  <input class="form-control mr-15" placeholder="Enter Your Coupon">
+                  <button class="btn btn-buy w-auto">Apply</button>
+                </div>
               </div>
             </div>
           </div>
@@ -243,6 +253,11 @@
           </div>
         </div>
       </section>
+      @else
+        <div class="empy-cart">
+            <i class=" fas fa-cart"></i>
+        </div>
+      @endif
       <section class="section-box mt-90 mb-50">
         <div class="container">
           <ul class="list-col-5">
