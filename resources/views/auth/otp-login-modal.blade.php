@@ -339,8 +339,31 @@ label.error {
     if (typeof jQuery === 'undefined') return;
     var $ = jQuery;
     var timerInterval = null;
+    var isLoggedIn = {{ Auth::check() ? 'true' : 'false' }};
 
-    // 1. Magnific Popup initialization
+    function openNonCloseableLoginModal() {
+      $.magnificPopup.open({
+        items: {
+          src: '#open-login-register-modal',
+          type: 'inline'
+        },
+        modal: true,
+        closeOnBgClick: false,
+        enableEscapeKey: false,
+        showCloseBtn: false,
+        callbacks: {
+          open: function() {
+            resetOtpModal();
+            this.content.find('.mfp-close').hide();
+          },
+          close: function() {
+            clearInterval(timerInterval);
+          }
+        }
+      });
+    }
+
+    // 1. Magnific Popup initialization (Standard closeable)
     $('.open-login-register-modal').magnificPopup({
       type: 'inline',
       preloader: false,
@@ -351,6 +374,26 @@ label.error {
         },
         close: function() {
           clearInterval(timerInterval);
+        }
+      }
+    });
+
+    // 2. Direct hit to cart page (without login)
+    if (!isLoggedIn && (window.location.pathname.endsWith('/cart') || window.location.pathname.includes('/cart'))) {
+      sessionStorage.setItem('post_login_redirect', window.location.href);
+      openNonCloseableLoginModal();
+    }
+
+    // 3. Click interceptor for cart links
+    $(document).on('click', 'a', function(e) {
+      if (!isLoggedIn) {
+        var href = $(this).attr('href');
+        if (href && (href.indexOf('cart') !== -1 || href.indexOf('/cart') !== -1)) {
+          if (href.indexOf('javascript:') === -1 && href !== '#') {
+            e.preventDefault();
+            sessionStorage.setItem('post_login_redirect', this.href);
+            openNonCloseableLoginModal();
+          }
         }
       }
     });
@@ -640,7 +683,13 @@ label.error {
           if (res.success) {
             showAlert(res.message || 'Verification successful! Logging in...', 'success');
             setTimeout(function() {
-              window.location.href = res.redirect_url || "{{ route('website') }}";
+              var redirectUrl = sessionStorage.getItem('post_login_redirect');
+              if (redirectUrl) {
+                sessionStorage.removeItem('post_login_redirect');
+                window.location.href = redirectUrl;
+              } else {
+                window.location.reload();
+              }
             }, 800);
           } else {
             $('.otp-digit-field').addClass('error');

@@ -38,4 +38,19 @@ class CartController extends Controller
             //throw $th;
         }
     }
+
+    public function updateCart(Request $request)
+    {
+        try {
+            $data = $request->all();
+            $carts = ($request->cookie('cartItems')) ? json_decode($request->cookie('cartItems'), true) : [];
+            if (isset($carts[$data['product_id']])) {
+                $carts[$data['product_id']]['quantity'] = (int)$data['quantity'];
+            }
+            $carts = json_encode($carts);
+            return response($carts)->cookie('cartItems', $carts, 600000);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false], 500);
+        }
+    }
 }

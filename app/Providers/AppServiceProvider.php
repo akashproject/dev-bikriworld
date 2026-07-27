@@ -40,7 +40,32 @@ class AppServiceProvider extends ServiceProvider
             $media = Media::orderBy('created_at', 'desc')->get();
             $view->with('media', $media);
 
-            $this->cartItems = (Cookie::get('cartItems')) ? json_decode(Cookie::get('cartItems'), true) : [];
+            $rawCart = Cookie::get('cartItems') ? json_decode(Cookie::get('cartItems'), true) : [];
+            $enrichedCart = [];
+
+            if (is_array($rawCart)) {
+                foreach ($rawCart as $key => $item) {
+                    if (is_array($item)) {
+                        $productId = $item['product_id'] ?? $key;
+                        $variantId = $item['variant_id'] ?? null;
+                        
+                        $product = \App\Models\Product::find($productId);
+                        $variant = $variantId ? \App\Models\Variant::find($variantId) : ($product ? $product->variants()->first() : null);
+                        
+                        if ($product) {
+                            $enrichedCart[$key] = [
+                                'product_id' => $productId,
+                                'variant_id' => $variantId,
+                                'product' => $product,
+                                'variant' => $variant,
+                                'quantity' => $item['quantity'] ?? 1,
+                            ];
+                        }
+                    }
+                }
+            }
+
+            $this->cartItems = $enrichedCart;
             $view->with('cartItems', $this->cartItems);
         });
     }

@@ -408,6 +408,7 @@
         updateProductVariant();
     });
 
+
 })(jQuery);
 
 $slick_slider_1 = $(".product-image-slider-2");
@@ -464,4 +465,5 @@ function initSlickQuickview() {
             zoomWindowFadeOut: 750
         });
     }
+
 }

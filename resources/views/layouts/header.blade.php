@@ -51,7 +51,10 @@
               <div class="burger-icon burger-icon-white"><span class="burger-icon-top"></span><span class="burger-icon-mid"></span><span class="burger-icon-bottom"></span></div>
             </div>
             <div class="header-shop">
-              <div class="d-inline-block box-dropdown-cart"><span class="font-lg icon-list icon-cart"><span>Cart</span><span class="number-item font-xs">2</span></span>
+              <div class="d-inline-block box-dropdown-cart"><span class="font-lg icon-list icon-cart"><span>  </span>
+              <a class="number-item font-xs" href="{{ route('page','cart') }}" >
+                {{ ($cartItems != null)?count($cartItems):'' }}
+              </a></span>
                 <div class="dropdown-cart">
                   @foreach ($cartItems as $key => $item)
                   <div class="item-cart mb-20">
@@ -59,7 +62,7 @@
                     <div class="cart-info"><a class="font-sm-bold color-brand-3" href="shop-single-product.html">
                       {{ $item['product']->title }}
                     </a>
-                      <p><span class="color-brand-2 font-sm-bold">1 x $2856.4</span></p>
+                      <p><span class="color-brand-2 font-sm-bold">{{ $item['quantity'] }} x ₹{{ number_format($item['variant']->sale_price) }}</span></p>
                     </div>
                   </div>
                   @endforeach
