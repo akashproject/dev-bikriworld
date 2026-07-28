@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Variant;
+use App\Models\Cart;
+use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
@@ -125,7 +127,7 @@ class ProductController extends Controller
         }
     }
     /**
-     * Add a product variant to the session-based cart.
+     * Add a product variant to the DB cart.
      */
     public function addToCart(Request $request)
     {
@@ -150,39 +152,45 @@ class ProductController extends Controller
             ], 422);
         }
 
-        $cart = session()->get('cart', []);
+        $userId = Auth::id();
+        $sessionId = session()->getId();
 
-        // If variant already in cart, update quantity
-        if (isset($cart[$variant->id])) {
-            $newQuantity = $cart[$variant->id]['quantity'] + $request->quantity;
+        $cartItem = Cart::where('product_id', $variant->product_id)
+            ->where(function($q) use ($variant) {
+                $q->where('variant_id', $variant->id)->orWhere('variation_id', $variant->id);
+            })
+            ->when($userId, fn($q) => $q->where('user_id', $userId))
+            ->when(!$userId, fn($q) => $q->where('session_id', $sessionId)->whereNull('user_id'))
+            ->first();
+
+        if ($cartItem) {
+            $newQuantity = $cartItem->quantity + $request->quantity;
             if ($newQuantity > $variant->stock) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Total requested quantity exceeds available stock (' . $variant->stock . ' left).'
                 ], 422);
             }
-            $cart[$variant->id]['quantity'] = $newQuantity;
+            $cartItem->quantity = $newQuantity;
+            $cartItem->save();
         } else {
-            $cart[$variant->id] = [
-                'id' => $variant->id,
-                'sku' => $variant->sku,
-                'attributes' => $variant->attributes,
-                'price' => $variant->price,
-                'sale_price' => $variant->sale_price,
-                'stock' => $variant->stock,
-                'featured_image' => $variant->featured_image ?? $variant->product->featured_image,
-                'product_title' => $variant->product->title,
-                'product_slug' => $variant->product->slug,
+            Cart::create([
+                'user_id' => $userId,
+                'session_id' => $sessionId,
+                'product_id' => $variant->product_id,
+                'variant_id' => $variant->id,
+                'variation_id' => $variant->id,
                 'quantity' => (int) $request->quantity,
-            ];
+                'price' => $variant->sale_price ?? $variant->price,
+            ]);
         }
 
-        session()->put('cart', $cart);
+        $enrichedCart = Cart::getEnrichedCart();
 
         return response()->json([
             'success' => true,
             'message' => 'Product added to cart successfully!',
-            'cart_count' => array_sum(array_column($cart, 'quantity')),
+            'cart_count' => count($enrichedCart),
         ]);
     }
 
@@ -191,8 +199,8 @@ class ProductController extends Controller
      */
     public function viewCart()
     {
-        $cart = session()->get('cart', []);
-        return view('cart.index', compact('cart'));
+        $cartItems = Cart::getEnrichedCart();
+        return view('pages.cart', compact('cartItems'));
     }
 
     /**
@@ -204,18 +212,25 @@ class ProductController extends Controller
             'variant_id' => 'required',
         ]);
 
-        $cart = session()->get('cart', []);
+        $userId = Auth::id();
+        $sessionId = session()->getId();
 
-        if (isset($cart[$request->variant_id])) {
-            unset($cart[$request->variant_id]);
-            session()->put('cart', $cart);
-        }
+        Cart::where(function($q) use ($request) {
+                $q->where('variant_id', $request->variant_id)
+                  ->orWhere('variation_id', $request->variant_id)
+                  ->orWhere('product_id', $request->variant_id);
+            })
+            ->when($userId, fn($q) => $q->where('user_id', $userId))
+            ->when(!$userId, fn($q) => $q->where('session_id', $sessionId)->whereNull('user_id'))
+            ->delete();
+
+        $enrichedCart = Cart::getEnrichedCart();
 
         if ($request->wantsJson()) {
             return response()->json([
                 'success' => true,
                 'message' => 'Item removed from cart.',
-                'cart_count' => array_sum(array_column($cart, 'quantity')),
+                'cart_count' => count($enrichedCart),
             ]);
         }
 
@@ -244,18 +259,29 @@ class ProductController extends Controller
             return redirect()->back()->withErrors(['quantity' => 'Only ' . $variant->stock . ' items in stock.']);
         }
 
-        $cart = session()->get('cart', []);
+        $userId = Auth::id();
+        $sessionId = session()->getId();
 
-        if (isset($cart[$request->variant_id])) {
-            $cart[$request->variant_id]['quantity'] = (int) $request->quantity;
-            session()->put('cart', $cart);
+        $cartItem = Cart::where(function($q) use ($request) {
+                $q->where('variant_id', $request->variant_id)
+                  ->orWhere('variation_id', $request->variant_id);
+            })
+            ->when($userId, fn($q) => $q->where('user_id', $userId))
+            ->when(!$userId, fn($q) => $q->where('session_id', $sessionId)->whereNull('user_id'))
+            ->first();
+
+        if ($cartItem) {
+            $cartItem->quantity = (int) $request->quantity;
+            $cartItem->save();
         }
+
+        $enrichedCart = Cart::getEnrichedCart();
 
         if ($request->wantsJson()) {
             return response()->json([
                 'success' => true,
                 'message' => 'Cart updated.',
-                'cart_count' => array_sum(array_column($cart, 'quantity')),
+                'cart_count' => count($enrichedCart),
             ]);
         }
 

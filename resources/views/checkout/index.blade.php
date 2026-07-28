@@ -14,65 +14,27 @@
       <section class="section-box shop-template">
         <div class="container">
           <div class="row">
-            <div class="col-lg-6">
-              <form class="box-border" method="post" action="{{ route('add-new-address') }}">
-                @csrf
-                <div class="row">
-                  <div class="col-lg-12">
-                    @if(session()->has('message'))
-                      <div class="alert alert-success">{{ session('message') }}</div>
-                    @endif
-                    @if(session()->has('error'))
-                      <div class="alert alert-danger">{{ session('error') }}</div>
-                    @endif
-                    @if($errors->any())
-                      <div class="alert alert-danger">
-                        <ul class="mb-0" style="list-style-type: disc; padding-left: 20px;">
-                          @foreach($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                          @endforeach
-                        </ul>
-                      </div>
-                    @endif
-                    <h5 class="font-md-bold color-brand-3 mt-15 mb-20">Shipping address</h5>
-                  </div>
-                  <div class="col-lg-6">
-                    <div class="form-group">
-                      <input class="form-control font-sm" type="text" placeholder="Name*" name="name" required>
-                    </div>
-                  </div>
-                  <div class="col-lg-6">
-                    <div class="form-group">
-                      <input class="form-control font-sm" type="text" placeholder="mobile*" name="mobile" required>
-                    </div>
-                  </div>
-                  <div class="col-lg-12">
-                    <div class="form-group">
-                      <input class="form-control font-sm" type="text" placeholder="Floor/Building/Appartment*" name="address" required>
-                    </div>
-                  </div>
-                  <div class="col-lg-6">
-                    <div class="form-group">
-                      <input class="form-control font-sm" type="text" placeholder="City*" name="city" required>
-                    </div>
-                  </div>
-                  <div class="col-lg-6">
-                    <div class="form-group">
-                      <input class="form-control font-sm" type="text" placeholder="PostCode / ZIP*" name="zipcode" required>
-                    </div>
-                  </div>
-                  <div class="col-lg-6">
-                    <button type="submit" class="btn btn-dark" > Add Address </button>
-                  </div>
-                </div>
-              </form>
-              <div class="row mt-20">
-                <div class="col-lg-6 col-7 mb-20 text-end"><a class="btn btn-buy w-auto arrow-next" href="shop-checkout.html">Place  Order</a></div>
-              </div>
-            </div>
-            <div class="col-lg-6">
+            <div class="col-lg-12 mb-2">
               <div class="box-border">
                 <h5 class="font-md-bold mb-20">Your Order</h5>
+                @php
+                  $checkoutSubtotal = 0;
+                  if (isset($cartItems) && is_iterable($cartItems)) {
+                      foreach ($cartItems as $item) {
+                          $qty = $item['quantity'] ?? 1;
+                          $itemPrice = 0;
+                          if (isset($item['variant']) && !empty($item['variant'])) {
+                              $itemPrice = $item['variant']->sale_price ?? $item['variant']->price ?? 0;
+                          } elseif (isset($item['product']) && !empty($item['product'])) {
+                              $itemPrice = $item['product']->sale_price ?? $item['product']->price ?? 0;
+                          } else {
+                              $itemPrice = $item['price'] ?? 0;
+                          }
+                          $checkoutSubtotal += ($itemPrice * $qty);
+                      }
+                  }
+                  $checkoutTotal = $checkoutSubtotal;
+                @endphp
                 <div class="listCheckout">
                 @foreach ($cartItems as $key => $item)
                   <div class="item-wishlist">
@@ -91,7 +53,7 @@
                       <h5 class="color-gray-500">x{{ $item['quantity'] ?? 1 }}</h5>
                     </div>
                     <div class="wishlist-price">
-                      <h4 class="color-brand-3 font-lg-bold">₹{{ $item['variant']->sale_price }}</h4>
+                      <h4 class="color-brand-3 font-lg-bold">₹{{ number_format($item['variant']->sale_price ?? $item['variant']->price ?? $item['price'] ?? 0) }}</h4>
                     </div>
                   </div>
                 @endforeach
@@ -103,21 +65,136 @@
                 <div class="form-group mb-0">
                   <div class="row mb-10">
                     <div class="col-lg-6 col-6"><span class="font-md-bold color-brand-3">Subtotal</span></div>
-                    <div class="col-lg-6 col-6 text-end"><span class="font-lg-bold color-brand-3">$6.51</span></div>
+                    <div class="col-lg-6 col-6 text-end"><span class="font-lg-bold color-brand-3">₹{{ number_format($checkoutSubtotal) }}</span></div>
                   </div>
                   <div class="border-bottom mb-10 pb-5">
                     <div class="row">
-                      <div class="col-lg-6 col-6"><span class="font-md-bold color-brand-3">Shipping</span></div>
-                      <div class="col-lg-6 col-6 text-end"><span class="font-lg-bold color-brand-3">-</span></div>
+                      <div class="col-lg-6 col-6"><span class="font-md-bold color-brand-3">Delivery Fee</span></div>
+                      <div class="col-lg-6 col-6 text-end"><span class="font-lg-bold color-brand-3">Free</span></div>
                     </div>
                   </div>
                   <div class="row">
                     <div class="col-lg-6 col-6"><span class="font-md-bold color-brand-3">Total</span></div>
-                    <div class="col-lg-6 col-6 text-end"><span class="font-lg-bold color-brand-3">$6.51</span></div>
+                    <div class="col-lg-6 col-6 text-end"><span class="font-lg-bold color-brand-3">₹{{ number_format($checkoutTotal) }}</span></div>
                   </div>
                 </div>
               </div>
             </div>
+            <div class="col-lg-6">
+              <form method="post" action="{{ route('payment.initiate') }}" id="checkout_place_order_form">
+                @csrf
+                <div class="box-border">
+                  @if(session()->has('message'))
+                    <div class="alert alert-success mb-20">{{ session('message') }}</div>
+                  @endif
+                  @if(session()->has('error'))
+                    <div class="alert alert-danger mb-20">{{ session('error') }}</div>
+                  @endif
+                  @if($errors->any())
+                    <div class="alert alert-danger mb-20">
+                      <ul class="mb-0" style="list-style-type: disc; padding-left: 20px;">
+                        @foreach($errors->all() as $error)
+                          <li>{{ $error }}</li>
+                        @endforeach
+                      </ul>
+                    </div>
+                  @endif
+
+                  <h5 class="font-md-bold color-brand-3 mb-20">Select Shipping Address</h5>
+
+                  <!-- Address Cards Selection Grid -->
+                  <div class="address-selection-container mb-25">
+                    <div class="row g-3">
+                      @if(isset($addresses) && count($addresses) > 0)
+                        @foreach($addresses as $index => $addr)
+                          <div class="col-md-6 col-12 mb-15">
+                            <label class="address-card {{ $index === 0 ? 'active' : '' }}" for="address_{{ $addr->id }}">
+                              <div class="card-radio-header">
+                                <input type="radio" name="selected_address_id" id="address_{{ $addr->id }}" value="{{ $addr->id }}" class="address-radio-input" {{ $index === 0 ? 'checked' : '' }}>
+                                <span class="card-title-name">{{ $addr->name }}</span>
+                                @if($index === 0)
+                                  <span class="badge bg-primary ms-auto font-xs">Default</span>
+                                @endif
+                              </div>
+                              <div class="card-mobile-text">
+                                Phone: {{ $addr->mobile }}
+                              </div>
+                              <div class="card-address-text">
+                                {{ $addr->address }}, {{ $addr->city }}{{ $addr->state ? ', '.$addr->state : '' }} - <strong>{{ $addr->zipcode }}</strong>
+                              </div>
+                            </label>
+                          </div>
+                        @endforeach
+                      @endif
+
+                      <!-- Add New Address Option Card -->
+                      <div class="col-md-6 col-12 mb-15">
+                        <label class="address-card new-address-card {{ (!isset($addresses) || count($addresses) === 0) ? 'active' : '' }}" for="address_new">
+                          <div class="card-radio-header w-100 justify-content-center">
+                            <input type="radio" name="selected_address_id" id="address_new" value="new" class="address-radio-input" {{ (!isset($addresses) || count($addresses) === 0) ? 'checked' : '' }}>
+                            <span class="new-address-icon">+</span>
+                            <span class="font-md-bold color-brand-1">Add New Address</span>
+                          </div>
+                          <p class="font-xs color-gray-500 text-center mt-5 mb-0">Enter a new delivery address</p>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- New Address Form Fields (Visible only when Add New Address is selected) -->
+                  <div id="new-address-form-wrapper" style="{{ (isset($addresses) && count($addresses) > 0) ? 'display: none;' : '' }}">
+                    <div class="border-top pt-20 mt-10">
+                      <h6 class="font-md-bold color-brand-3 mb-15">New Address Details</h6>
+                      <div class="row">
+                        <div class="col-lg-6 col-md-6 col-12">
+                          <div class="form-group">
+                            <label class="font-xs color-gray-700 fw-bold mb-5">Full Name *</label>
+                            <input class="form-control font-sm new-addr-input" type="text" placeholder="Full Name" name="name" {{ (!isset($addresses) || count($addresses) === 0) ? 'required' : '' }}>
+                          </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                          <div class="form-group">
+                            <label class="font-xs color-gray-700 fw-bold mb-5">Mobile Number *</label>
+                            <input class="form-control font-sm new-addr-input" type="text" placeholder="10-digit mobile number" name="mobile" {{ (!isset($addresses) || count($addresses) === 0) ? 'required' : '' }}>
+                          </div>
+                        </div>
+                        <div class="col-lg-12 col-12">
+                          <div class="form-group">
+                            <label class="font-xs color-gray-700 fw-bold mb-5">Street / Building / House No. *</label>
+                            <input class="form-control font-sm new-addr-input" type="text" placeholder="Floor / Building / Apartment" name="address" {{ (!isset($addresses) || count($addresses) === 0) ? 'required' : '' }}>
+                          </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                          <div class="form-group">
+                            <label class="font-xs color-gray-700 fw-bold mb-5">City *</label>
+                            <input class="form-control font-sm new-addr-input" type="text" placeholder="City" name="city" {{ (!isset($addresses) || count($addresses) === 0) ? 'required' : '' }}>
+                          </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                          <div class="form-group">
+                            <label class="font-xs color-gray-700 fw-bold mb-5">PostCode / ZIP *</label>
+                            <input class="form-control font-sm new-addr-input" type="text" placeholder="PostCode / ZIP" name="zipcode" {{ (!isset($addresses) || count($addresses) === 0) ? 'required' : '' }}>
+                          </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                          <div class="form-group">
+                            <label class="font-xs color-gray-700 fw-bold mb-5">State (Optional)</label>
+                            <input class="form-control font-sm" type="text" placeholder="State" name="state">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row mt-20">
+                  <div class="col-lg-12 mb-20 text-end">
+                    <button type="submit" class="btn btn-buy w-auto px-4 py-3 arrow-next">Place Order</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+            
           </div>
        </div>
       </section>

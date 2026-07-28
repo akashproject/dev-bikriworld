@@ -72,6 +72,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function addresses()
+    {
+        return $this->hasMany(Address::class);
+    }
+
     public function uniqueIds(): array
     {
         return ['uuid']; // Tells Laravel to auto-generate a UUID for this column

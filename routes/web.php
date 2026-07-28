@@ -256,6 +256,12 @@ Route::post('/cart/update', [App\Http\Controllers\CartController::class, 'update
 
 Route::get('/cart/checkout', [App\Http\Controllers\CheckoutController::class, 'checkout'])->name('checkout');
 
+// PayU Payment Gateway Routes
+Route::post('/payment/initiate', [App\Http\Controllers\PaymentController::class, 'initiatePayment'])->name('payment.initiate');
+Route::post('/payment/success', [App\Http\Controllers\PaymentController::class, 'paymentSuccess'])->name('payment.success');
+Route::post('/payment/failure', [App\Http\Controllers\PaymentController::class, 'paymentFailure'])->name('payment.failure');
+Route::get('/order/success/{uuid}', [App\Http\Controllers\PaymentController::class, 'orderSuccess'])->name('order.success');
+
 // OTP Auth Routes
 Route::post('/send-otp', [App\Http\Controllers\IndexController::class, 'sendOtp'])->name('send-otp');
 Route::post('/verify-otp', [App\Http\Controllers\IndexController::class, 'verifyOtp'])->name('verify-otp');

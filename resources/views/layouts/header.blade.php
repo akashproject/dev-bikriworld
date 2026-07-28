@@ -17,7 +17,7 @@
         <div class="main-header">
           <div class="header-left">
             <div class="header-logo">
-              <a class="d-flex" href="{{ route('website') }}"><img alt="Bikri World" src="{{ url('assets/logo.webp') }}"></a>
+              <a class="d-flex" href="{{ route('website') }}"><img alt="Bikri World" src="{{ url('assets/logo1.webp') }}"></a>
             </div>
             <div class="header-search">
               <div class="box-header-search">
@@ -51,35 +51,16 @@
               <div class="burger-icon burger-icon-white"><span class="burger-icon-top"></span><span class="burger-icon-mid"></span><span class="burger-icon-bottom"></span></div>
             </div>
             <div class="header-shop">
-              <div class="d-inline-block box-dropdown-cart"><span class="font-lg icon-list icon-cart"><span>  </span>
-              <a class="number-item font-xs" href="{{ route('page','cart') }}" >
-                {{ ($cartItems != null)?count($cartItems):'' }}
-              </a></span>
-                <div class="dropdown-cart">
-                  @foreach ($cartItems as $key => $item)
-                  <div class="item-cart mb-20">
-                    <div class="cart-image"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp5.png') }}" alt="Ecom"></div>
-                    <div class="cart-info"><a class="font-sm-bold color-brand-3" href="shop-single-product.html">
-                      {{ $item['product']->title }}
-                    </a>
-                      <p><span class="color-brand-2 font-sm-bold">{{ $item['quantity'] }} x ₹{{ number_format($item['variant']->sale_price) }}</span></p>
-                    </div>
-                  </div>
-                  @endforeach
-                  <div class="border-bottom pt-0 mb-15"></div>
-                  <div class="cart-total">
-                    <div class="row">
-                      <div class="col-6 text-start"><span class="font-md-bold color-brand-3">Total</span></div>
-                      <div class="col-6"><span class="font-md-bold color-brand-1">$2586.3</span></div>
-                    </div>
-                    <div class="row mt-15">
-                      <div class="col-6 text-start"><a class="btn btn-cart w-auto" href="{{ route('page','cart') }}">View cart</a></div>
-                      <div class="col-6"><a class="btn btn-buy w-auto" href="shop-checkout.html">Checkout</a></div>
-                    </div>
-                  </div>
-                </div>
+              <div class="d-inline-block box-dropdown-cart">
+                <a class="font-lg icon-list icon-cart" href="{{ route('page','cart') }}">
+                  <span>  </span>
+                  @if($cartItems != null)
+                  <span class="number-item font-xs" >
+                    {{ count($cartItems) }}
+                  </span>
+                  @endif
+                </a>
               </div>
-              
               @if(!Auth::user())
               <a class="btn btn-success btn-small open-login-register-modal mr-10" href="#open-login-register-modal">Login</a>
               @else

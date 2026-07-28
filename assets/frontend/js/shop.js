@@ -466,4 +466,26 @@ function initSlickQuickview() {
         });
     }
 
+    /* Address Card Selection Toggle */
+    $(document).on("change", ".address-radio-input", function () {
+        var selectedVal = $(this).val();
+        $(".address-radio-input").each(function () {
+            var card = $(this).closest(".address-card");
+            if (card.length) {
+                if (this.checked) {
+                    card.addClass("active");
+                } else {
+                    card.removeClass("active");
+                }
+            }
+        });
+
+        if (selectedVal === "new") {
+            $("#new-address-form-wrapper").slideDown(200);
+            $(".new-addr-input").attr("required", "required");
+        } else {
+            $("#new-address-form-wrapper").slideUp(200);
+            $(".new-addr-input").removeAttr("required");
+        }
+    });
 }
