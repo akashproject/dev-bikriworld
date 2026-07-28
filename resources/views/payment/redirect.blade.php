@@ -75,6 +75,11 @@
             <input type="hidden" name="furl" value="{{ $payData['furl'] }}" />
             <input type="hidden" name="hash" value="{{ $payData['hash'] }}" />
             <input type="hidden" name="service_provider" value="{{ $payData['service_provider'] }}" />
+            <input type="hidden" name="udf1" value="{{ $payData['udf1'] ?? '' }}" />
+            <input type="hidden" name="udf2" value="{{ $payData['udf2'] ?? '' }}" />
+            <input type="hidden" name="udf3" value="{{ $payData['udf3'] ?? '' }}" />
+            <input type="hidden" name="udf4" value="{{ $payData['udf4'] ?? '' }}" />
+            <input type="hidden" name="udf5" value="{{ $payData['udf5'] ?? '' }}" />
 
             <noscript>
                 <button type="submit" class="btn-submit">Click here if not redirected automatically</button>

@@ -125,8 +125,8 @@ class PaymentController extends Controller
         }
 
         // PayU Gateway Parameters
-        $merchantKey = config('payu.merchant_key', 'JPbcuh');
-        $salt = config('payu.salt', 'qB3sv123');
+        $merchantKey = config('payu.merchant_key', 'nQFVLU');
+        $salt = config('payu.salt', '7SAHgQflu1TMasjQJxWqI8SBQtphXuqo');
         $actionUrl = config('payu.action_url', 'https://test.payu.in/_payment');
 
         $amountFormatted = number_format($totalAmount, 2, '.', '');
@@ -141,8 +141,14 @@ class PaymentController extends Controller
         $surl = route('payment.success');
         $furl = route('payment.failure');
 
+        $udf1 = '';
+        $udf2 = '';
+        $udf3 = '';
+        $udf4 = '';
+        $udf5 = '';
+
         // PayU Hash Sequence: key|txnid|amount|productinfo|firstname|email|udf1|udf2|udf3|udf4|udf5||||||SALT
-        $hashSequence = "{$merchantKey}|{$orderTxnId}|{$amountFormatted}|{$productInfo}|{$firstName}|{$email}||||||||||{$salt}";
+        $hashSequence = "{$merchantKey}|{$orderTxnId}|{$amountFormatted}|{$productInfo}|{$firstName}|{$email}|{$udf1}|{$udf2}|{$udf3}|{$udf4}|{$udf5}||||||{$salt}";
         $hash = strtolower(hash('sha512', $hashSequence));
 
         $payData = [
@@ -158,6 +164,11 @@ class PaymentController extends Controller
             'hash' => $hash,
             'service_provider' => 'payu_paisa',
             'action_url' => $actionUrl,
+            'udf1' => $udf1,
+            'udf2' => $udf2,
+            'udf3' => $udf3,
+            'udf4' => $udf4,
+            'udf5' => $udf5,
         ];
 
         return view('payment.redirect', compact('payData'));
