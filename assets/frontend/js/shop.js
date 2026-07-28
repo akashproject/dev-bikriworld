@@ -49,19 +49,45 @@
         var _parent = $(this).parents(".input-quantity");
         var _currentInput = _parent.find("input");
         var _number = parseInt(_currentInput.val());
-        if (_number > 1) {
+        if (isNaN(_number)) _number = 1;
+        var _min = parseInt(_currentInput.attr("min")) || 1;
+        if (_number > _min) {
             _number = _number - 1;
         }
         _currentInput.val(_number);
+        _currentInput.trigger('change');
     });
     $(".plus-cart").on("click", function () {
         var _parent = $(this).parents(".input-quantity");
         var _currentInput = _parent.find("input");
         var _number = parseInt(_currentInput.val());
-        if (_number >= 0) {
-            _number = _number + 1;
+        if (isNaN(_number)) _number = 0;
+        var _max = parseInt(_currentInput.attr("max"));
+        if (!isNaN(_max)) {
+            if (_number < _max) {
+                _number = _number + 1;
+            } else {
+                showNotification('Only ' + _max + ' items in stock.', 'error');
+            }
+        } else {
+            if (_number >= 0) {
+                _number = _number + 1;
+            }
         }
         _currentInput.val(_number);
+        _currentInput.trigger('change');
+    });
+
+    $(document).on("change input", ".input-quantity input", function() {
+        var val = parseInt($(this).val());
+        var max = parseInt($(this).attr("max"));
+        var min = parseInt($(this).attr("min")) || 1;
+        if (isNaN(val) || val < min) {
+            $(this).val(min);
+        } else if (!isNaN(max) && val > max) {
+            $(this).val(max);
+            showNotification('Only ' + max + ' items in stock.', 'error');
+        }
     });
 
     $("ul.list-options label").on("click", function () {
@@ -364,12 +390,10 @@
             success: function (response) {
                 var submitBtn = form.find('button[type="submit"]');
                 var buyBtn = $("#direct_buy_now");
+                var notifyBtn = $("#notify_me_btn");
 
                 if (response.success && response.variant) {
                     var variant = response.variant;
-                    submitBtn.prop('disabled', false).text('Add to cart');
-                    buyBtn.prop('disabled', false).text('Buy now');
-
                     form.find("input[name='variant_id']").val(variant.id);
 
                     if (variant.sale_price) {
@@ -382,9 +406,33 @@
                     if (variant.sku) {
                         $(".product-sku-span").text(variant.sku);
                     }
+
+                    // Enforce quantity max set to variant stock
+                    var qtyInput = form.find("input[name='quantity']");
+                    var maxStock = parseInt(variant.stock) || 0;
+                    qtyInput.attr("max", maxStock);
+                    
+                    var currentQty = parseInt(qtyInput.val()) || 1;
+                    if (currentQty > maxStock && maxStock > 0) {
+                        qtyInput.val(maxStock);
+                    } else if (maxStock === 0) {
+                        qtyInput.val(1);
+                    }
+
+                    // Stock check button visibility
+                    if (maxStock > 0) {
+                        submitBtn.removeClass("d-none").prop('disabled', false).text('Add to cart');
+                        buyBtn.removeClass("d-none").prop('disabled', false).text('Buy now');
+                        notifyBtn.addClass("d-none");
+                    } else {
+                        submitBtn.addClass("d-none");
+                        buyBtn.addClass("d-none");
+                        notifyBtn.removeClass("d-none");
+                    }
                 } else {
-                    submitBtn.prop('disabled', true).text('Unavailable');
-                    buyBtn.prop('disabled', true).text('Unavailable');
+                    submitBtn.addClass("d-none");
+                    buyBtn.addClass("d-none");
+                    notifyBtn.addClass("d-none");
                     $(".box-product-price .price-main").text("Not Available");
                     $(".box-product-price .price-line").text("");
                     $(".product-sku-span").text("N/A");
@@ -394,8 +442,10 @@
             error: function (xhr) {
                 var submitBtn = form.find('button[type="submit"]');
                 var buyBtn = $("#direct_buy_now");
-                submitBtn.prop('disabled', true).text('Unavailable');
-                buyBtn.prop('disabled', true).text('Unavailable');
+                var notifyBtn = $("#notify_me_btn");
+                submitBtn.addClass("d-none");
+                buyBtn.addClass("d-none");
+                notifyBtn.addClass("d-none");
                 $(".box-product-price .price-main").text("Not Available");
                 $(".box-product-price .price-line").text("");
                 $(".product-sku-span").text("N/A");
@@ -408,6 +458,40 @@
         updateProductVariant();
     });
 
+    $(document).on('click', '#direct_buy_now', function(e) {
+        e.preventDefault();
+        var form = $("#add_to_cart_form");
+        if (!form.valid()) return;
+
+        var actionUrl = form.attr('action');
+        var formData = form.serialize();
+
+        var buyBtn = $(this);
+        var originalBtnText = buyBtn.text();
+        buyBtn.prop('disabled', true).text('Processing...');
+
+        $.ajax({
+            type: 'POST',
+            url: actionUrl,
+            data: formData,
+            success: function (response) {
+                window.location.href = "/cart/checkout";
+            },
+            error: function (xhr) {
+                buyBtn.prop('disabled', false).text(originalBtnText);
+                let errorMsg = 'Failed to process purchase. Please try again.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMsg = xhr.responseJSON.message;
+                }
+                showNotification(errorMsg, 'error');
+            }
+        });
+    });
+
+    $(document).on('click', '#notify_me_btn', function(e) {
+        e.preventDefault();
+        showNotification('You will be notified when this variant is back in stock!', 'success');
+    });
 
 })(jQuery);
 

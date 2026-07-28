@@ -1158,7 +1158,6 @@
                     <strong class="font-lg-bold color-brand-3 price-main">₹{{ $value->getLowestPrice() }}</strong>
                     <span class="color-gray-500 price-line">₹{{ $value->mrp }}</span>
                   </div>
-                  <div class="mt-20 box-add-cart"><a class="btn btn-cart" href="">Add To Cart</a></div>
                 </div>
               </div>
             </div>

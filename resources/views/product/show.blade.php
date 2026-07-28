@@ -95,13 +95,20 @@
                   <p class="font-sm mb-20">Quantity</p>
                   <div class="box-quantity">
                     <div class="input-quantity">
-                      <input class="font-xl color-brand-3" type="text" name="quantity" value="1">
+                      <input class="font-xl color-brand-3" type="text" name="quantity" value="1" min="1" max="{{ $defaultVariant ? $defaultVariant->stock : 1 }}">
                       <span class="minus-cart"></span>
                       <span class="plus-cart"></span>
                     </div>
                     <div class="button-buy">
-                      <button type="submit" class="btn btn-cart">Add to cart</button>
-                      <button id="direct_buy_now" class="btn btn-buy">Buy now</button>
+                      @if($defaultVariant && $defaultVariant->stock > 0)
+                        <button type="submit" class="btn btn-cart">Add to cart</button>
+                        <button id="direct_buy_now" class="btn btn-buy" type="button">Buy now</button>
+                        <button id="notify_me_btn" class="btn btn-buy d-none" type="button">Notify Me</button>
+                      @else
+                        <button type="submit" class="btn btn-cart d-none" disabled>Add to cart</button>
+                        <button id="direct_buy_now" class="btn btn-buy d-none" type="button" disabled>Buy now</button>
+                        <button id="notify_me_btn" class="btn btn-buy" type="button">Notify Me</button>
+                      @endif
                     </div>
                   </div>
                 </div>

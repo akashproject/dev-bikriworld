@@ -13,9 +13,8 @@
       </div>
       <section class="section-box shop-template">
         <div class="container">
-          <div class="row">
-            <div class="col-lg-12 mb-2">
-              <div class="box-border">
+          <div class="row box-border">
+            <div class="col-lg-8 mb-2">
                 <h5 class="font-md-bold mb-20">Your Order</h5>
                 @php
                   $checkoutSubtotal = 0;
@@ -58,7 +57,9 @@
                   </div>
                 @endforeach
                 </div>
-                <div class="form-group d-flex mt-15">
+            </div>
+            <div class="col-lg-4">
+              <div class="form-group d-flex mt-15">
                   <input class="form-control mr-15" placeholder="Enter Your Coupon">
                   <button class="btn btn-buy w-auto">Apply</button>
                 </div>
@@ -78,9 +79,10 @@
                     <div class="col-lg-6 col-6 text-end"><span class="font-lg-bold color-brand-3">₹{{ number_format($checkoutTotal) }}</span></div>
                   </div>
                 </div>
-              </div>
             </div>
-            <div class="col-lg-6">
+          </div>
+          <div class="row">
+            <div class="col-12">
               <form method="post" action="{{ route('payment.initiate') }}" id="checkout_place_order_form">
                 @csrf
                 <div class="box-border">
@@ -194,7 +196,6 @@
                 </div>
               </form>
             </div>
-            
           </div>
        </div>
       </section>
