@@ -5,9 +5,40 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use App\Models\Address;
+use App\Models\Order;
 
 class UserController extends Controller
 {
+    public function dashboard() {
+        try {
+            $user = auth()->user();
+            if (!$user) {
+                return redirect()->route('login');
+            }
+            
+            $orders = Order::with(['orderItems.product', 'address'])
+                ->where('user_id', $user->id)
+                ->orderBy('created_at', 'desc')
+                ->get();
+                
+            $addresses = Address::where('user_id', $user->id)
+                ->orderBy('created_at', 'desc')
+                ->get();
+
+            return view('customer.dashboard', compact('user', 'orders', 'addresses'));
+        } catch(\Illuminate\Database\QueryException $e){
+            var_dump($e->getMessage());
+        }
+    }
+
+    public function orders() {
+        return redirect()->route('dashboard', ['tab' => 'orders']);
+    }
+
+    public function addresses() {
+        return redirect()->route('dashboard', ['tab' => 'addresses']);
+    }
+
     public function addAddress(Request $request) {
         $request->validate([
             'name' => 'required|string|max:255',
@@ -40,3 +71,4 @@ class UserController extends Controller
         }
     }
 }
+ 

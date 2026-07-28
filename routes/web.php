@@ -1,7 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+Route::get('aa/migrate', function() {
+    Artisan::call('migrate');
+    $output = Artisan::output();
+    dd($output);
+});
 Route::group(['prefix' => 'administrator'], function () {
     Route::group(['middleware' => ['auth:sanctum', config('jetstream.auth_session'), 'verified', 'role:super-admin|admin']], function () {
         Route::get('/', [App\Http\Controllers\Administrator\IndexController::class, 'dashboard'])->name('admin-dashboard');
@@ -233,10 +237,12 @@ Route::group(['prefix' => 'administrator'], function () {
 Route::get('/', [App\Http\Controllers\IndexController::class, 'index'])->name('website');
 Route::get('/{slug}', [App\Http\Controllers\PageController::class, 'index'])->where('slug', '([A-Za-z0-9\-]+)')->name('page');
 
-Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified'])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+Route::group(['prefix' => 'profile'], function () {
+    Route::group(['auth:sanctum', config('jetstream.auth_session'), 'verified'], function () {
+        Route::get('/dashboard', [App\Http\Controllers\UserController::class, 'dashboard'])->name('dashboard');
+        Route::get('/orders', [App\Http\Controllers\UserController::class, 'orders'])->name('orders');
+        Route::get('/addresses', [App\Http\Controllers\UserController::class, 'addresses'])->name('addresses');
+    });
 });
 
 Route::get('/brand/{slug}', [App\Http\Controllers\CategoryController::class, 'view'])->name('brand');
