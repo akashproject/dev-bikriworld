@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Variant;
 use App\Models\Cart;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Category;
 
 class ProductController extends Controller
 {
@@ -63,6 +64,19 @@ class ProductController extends Controller
         }
 
         return view('product.show', compact('contentMain', 'options', 'defaultVariant'));
+    }
+
+    public function listByCategory($slug)
+    {   
+        $category = Category::where('slug', $slug)->first();
+        $products = Product::where('status', '1');
+        if ($category->id) {
+            $products = $products->whereHas('item', function ($query) use ($category) {
+                $query->where('category_id', $category->id);
+            });
+        }
+        $products = $products->paginate(50);
+        return view('product.list', compact('products'));
     }
 
     public function getVariant(Request $request)

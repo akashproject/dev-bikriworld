@@ -252,9 +252,12 @@ Route::get('/buy-old-used-product', [App\Http\Controllers\CategoryController::cl
 //Devices
 Route::get('/buy-refurbished-items/{slug}/brands', [App\Http\Controllers\CategoryController::class, 'view'])->name('view-category-brands');
 
-
+//Product
+Route::get('/refurbished-product-category/{slug}', [App\Http\Controllers\ProductController::class, 'listByCategory'])->name('refurbished-product-category');
 Route::get('/buy-refurbished-product/{slug}', [App\Http\Controllers\ProductController::class, 'show'])->name('product');
 Route::post('/get-variant', [App\Http\Controllers\ProductController::class, 'getVariant'])->name('get-variant');
+
+//Carts
 Route::post('/cart/add', [App\Http\Controllers\CartController::class, 'addToCart'])->name('add-to-cart');
 Route::get('/cart', [App\Http\Controllers\CartController::class, 'viewCart'])->name('cart.view');
 Route::post('/remove-from-cart', [App\Http\Controllers\CartController::class, 'removeFromCart'])->name('remove-from-cart');

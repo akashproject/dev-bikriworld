@@ -2531,6 +2531,11 @@ a.text-brand-3:hover {
   display: block;
 }
 
+.card-grid-style-3 .card-grid-inner .product-title {
+  display: block;
+
+}
+
 .card-grid-style-3.hover-hide-show-cart .box-progress-small {
   display: block;
   padding: 19px 0px 0px 0px;
