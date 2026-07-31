@@ -8,6 +8,7 @@ use App\Models\Setting;
 use App\Models\Variation;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\Brand;
 
 if (! function_exists('check_device')) {
     function check_device($param = null){
@@ -179,6 +180,15 @@ if (! function_exists('getVariationsByAttributeId')) {
     function getVariationsByAttributeId($attribute_id = null){
         $variations = Variation::where('attribute_id',$attribute_id)->get();
         return $variations;
+    }
+}
+
+if(!function_exists('getBrands')) {
+    function getBrands($category_id = null){
+        $brand = Brand::select();
+        if($category_id != null) {
+            
+        }
     }
 }
 

@@ -158,28 +158,10 @@
                 </div>
                 <div class="sidebar-content">
                   <ul class="list-nav-arrow">
-                    <li><a href="shop-grid.html">Computers &amp; Laptop<span class="number">09</span></a></li>
-                    <li><a href="shop-grid.html">Electric accessories<span class="number">12</span></a></li>
-                    <li><a href="shop-grid.html">Mainboard &amp; CPU<span class="number">24</span></a></li>
-                    <li><a href="shop-grid.html">Bluetooth devices<span class="number">34</span></a></li>
-                    <li><a href="shop-grid.html">Mouse &amp; Keyboard<span class="number">65</span></a></li>
-                    <li><a href="shop-grid.html">Wired Headphone<span class="number">15</span></a></li>
-                    <li><a href="shop-grid.html">Gaming Gatgets<span class="number">76</span></a></li>
-                    <li><a href="shop-grid.html">Smart watches<span class="number">89</span></a></li>
-                    <li><a href="shop-grid.html">Cell Phones<span class="number">23</span></a></li>
-                    <li><a href="shop-grid.html">Headphone<span class="number">98</span></a></li>
+                    @foreach(getCategories() as $category) 
+                        <li><a href="">{{ $category->name }}</span></a></li>
+                    @endforeach
                   </ul>
-                  <div>
-                    <div class="collapse" id="moreMenu">
-                      <ul class="list-nav-arrow">
-                        <li><a href="shop-grid.html">Home theater<span class="number">98</span></a></li>
-                        <li><a href="shop-grid.html">Cameras & drones<span class="number">124</span></a></li>
-                        <li><a href="shop-grid.html">PC gaming<span class="number">56</span></a></li>
-                        <li><a href="shop-grid.html">Smart home<span class="number">87</span></a></li>
-                        <li><a href="shop-grid.html">Networking<span class="number">36</span></a></li>
-                      </ul>
-                    </div><a class="link-see-more mt-5" data-bs-toggle="collapse" href="#moreMenu" role="button" aria-expanded="false" aria-controls="moreMenu">See More</a>
-                  </div>
                 </div>
               </div>
               <div class="sidebar-border mb-40">
