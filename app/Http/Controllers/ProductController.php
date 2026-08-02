@@ -8,6 +8,7 @@ use App\Models\Variant;
 use App\Models\Cart;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Category;
+use App\Models\Variation;
 
 class ProductController extends Controller
 {
@@ -66,17 +67,66 @@ class ProductController extends Controller
         return view('product.show', compact('contentMain', 'options', 'defaultVariant'));
     }
 
-    public function listByCategory($slug)
+    public function listByCategory(Request $request, $slug)
     {   
         $category = Category::where('slug', $slug)->first();
-        $products = Product::where('status', '1');
+        
+        // 1. Base query for active products in this category
+        $productsQuery = Product::where('status', '1');
         if ($category->id) {
-            $products = $products->whereHas('item', function ($query) use ($category) {
+            $productsQuery = $productsQuery->whereHas('item', function ($query) use ($category) {
                 $query->where('category_id', $category->id);
             });
         }
-        $products = $products->paginate(50);
-        return view('product.list', compact('products'));
+
+        // 2. Fetch unfiltered products to determine all available attributes and variations for this category
+        $unfilteredProducts = $productsQuery->get();
+        $availableOptions = [];
+        foreach ($unfilteredProducts as $product) {
+            foreach ($product->variants()->where('status', '1')->get() as $variant) {
+                if ($variant->attributes) {
+                    foreach ($variant->attributes as $attrName => $varName) {
+                        $availableOptions[$attrName][] = $varName;
+                    }
+                }
+            }
+        }
+        foreach ($availableOptions as $attrName => $values) {
+            $availableOptions[$attrName] = array_values(array_unique($values));
+        }
+
+        // 3. Filter by selected brands if checked
+        if ($request->filled('brands')) {
+            $brandSlugs = $request->input('brands');
+            if (is_array($brandSlugs)) {
+                $productsQuery = $productsQuery->whereHas('item.brand', function ($query) use ($brandSlugs) {
+                    $query->whereIn('slug', $brandSlugs);
+                });
+            }
+        }
+
+        // 4. Filter by attributes dynamically
+        foreach ($availableOptions as $attrName => $values) {
+            $inputKey = str_replace(' ', '_', $attrName);
+            $variationIds = $request->input($attrName) ?? $request->input($inputKey);
+            if ($variationIds && is_array($variationIds)) {
+                $variationNames = Variation::whereIn('id', $variationIds)->pluck('name')->toArray();
+                if (!empty($variationNames)) {
+                    $productsQuery = $productsQuery->whereHas('variants', function ($query) use ($attrName, $variationNames) {
+                        $query->where('status', '1')
+                              ->where(function($q) use ($attrName, $variationNames) {
+                                  foreach ($variationNames as $name) {
+                                      $q->orWhere('attributes->' . $attrName, $name);
+                                  }
+                              });
+                    });
+                }
+            }
+        }
+
+        // 5. Paginate final filtered results
+        $products = $productsQuery->paginate(50)->withQueryString();
+        return view('product.list', compact('products', 'category', 'availableOptions'));
     }
 
     public function getVariant(Request $request)

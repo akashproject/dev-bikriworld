@@ -5,6 +5,7 @@ use Jenssegers\Agent\Facades\Agent;
 use Illuminate\Support\Facades\Cache;
 use Spatie\Permission\Models\Permission;
 use App\Models\Setting;
+use App\Models\Attribute;
 use App\Models\Variation;
 use App\Models\Category;
 use App\Models\Product;
@@ -168,7 +169,12 @@ if (! function_exists('getProduct')) {
        return $product = Product::where($key,$value)->first();
     }
 }
-
+if (! function_exists('getAttributes')) {
+    function getAttributes(){
+        $attributes = Attribute::all();
+        return $attributes;
+    }
+}
 if (! function_exists('getVariationsByConfigId')) {
     function getVariationsByConfigId($config_id = null){
         $variations = Variation::where('attribute_id',$config_id)->get();
@@ -185,10 +191,16 @@ if (! function_exists('getVariationsByAttributeId')) {
 
 if(!function_exists('getBrands')) {
     function getBrands($category_id = null){
-        $brand = Brand::select();
-        if($category_id != null) {
-            
+        $brand = Brand::where('status', '1');
+        if($category_id){
+            $brand = $brand->where(function($query) use ($category_id) {
+                $query->where('category_id', $category_id)
+                      ->orWhereJsonContains('category_id', (string) $category_id)
+                      ->orWhereJsonContains('category_id', (int) $category_id)
+                      ->orWhere('category_id', 'like', '%"' . $category_id . '"%');
+            });
         }
+        return $brand->get();
     }
 }
 
@@ -229,6 +241,7 @@ if (! function_exists('randomString')) {
         return $randomString;
     }
 }
+
 if (!function_exists('menu')) {
     function menu($machine_name, $view = 'components.menu')
     {

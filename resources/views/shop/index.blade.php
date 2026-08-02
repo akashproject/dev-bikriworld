@@ -788,31 +788,13 @@
                   </ul>
                   <h6 class="color-gray-900 mt-20 mb-10">Brands</h6>
                   <ul class="list-checkbox">
+                    @foreach(getBrands() as $brand)
                     <li>
                       <label class="cb-container">
-                        <input type="checkbox" checked="checked"><span class="text-small">Apple</span><span class="checkmark"></span>
-                      </label><span class="number-item">12</span>
+                        <input type="checkbox" name="brands[]" value="{{ $brand->slug }}"><span class="text-small">{{ $brand->name }}</span><span class="checkmark"></span>
+                      </label>
                     </li>
-                    <li>
-                      <label class="cb-container">
-                        <input type="checkbox"><span class="text-small">Sony</span><span class="checkmark"></span>
-                      </label><span class="number-item">34</span>
-                    </li>
-                    <li>
-                      <label class="cb-container">
-                        <input type="checkbox"><span class="text-small">Toshiba</span><span class="checkmark"></span>
-                      </label><span class="number-item">56</span>
-                    </li>
-                    <li>
-                      <label class="cb-container">
-                        <input type="checkbox"><span class="text-small">Assus</span><span class="checkmark"></span>
-                      </label><span class="number-item">78</span>
-                    </li>
-                    <li>
-                      <label class="cb-container">
-                        <input type="checkbox"><span class="text-small">Samsung</span><span class="checkmark"></span>
-                      </label><span class="number-item">23</span>
-                    </li>
+                    @endforeach
                   </ul>
                   <h6 class="color-gray-900 mt-20 mb-10">Color</h6>
                   <ul class="list-color">

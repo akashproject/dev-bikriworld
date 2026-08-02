@@ -56,6 +56,52 @@ class Product extends Model
         return $this->variants()->whereNotNull('price')->min('price');
     }
 
+    /**
+     * Get the list of unique attributes from the product's available (status = 1) variants.
+     *
+     * @return array
+     */
+    public function getAvailableAttributes()
+    {
+        $attributes = [];
+        $availableVariants = $this->variants()->where('status', '1')->get();
+        
+        foreach ($availableVariants as $variant) {
+            if ($variant->attributes) {
+                foreach ($variant->attributes as $key => $value) {
+                    $attributes[] = $key;
+                }
+            }
+        }
+
+        return array_values(array_unique($attributes));
+    }
+
+    /**
+     * Get the mapped options (attribute names to unique values) from the product's available (status = 1) variants.
+     *
+     * @return array
+     */
+    public function getAvailableOptions()
+    {
+        $options = [];
+        $availableVariants = $this->variants()->where('status', '1')->get();
+
+        foreach ($availableVariants as $variant) {
+            if ($variant->attributes) {
+                foreach ($variant->attributes as $key => $value) {
+                    $options[$key][] = $value;
+                }
+            }
+        }
+
+        foreach ($options as $key => $values) {
+            $options[$key] = array_values(array_unique($values));
+        }
+
+        return $options;
+    }
+
     protected static function boot()
     {
         parent::boot();

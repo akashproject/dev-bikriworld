@@ -573,3 +573,10 @@ function initSlickQuickview() {
         }
     });
 }
+
+/* Auto-submit product filter form on checkbox change */
+$(document).ready(function() {
+    $('#filter-form').find('input[type="checkbox"]').on('change', function() {
+        $('#filter-form').submit();
+    });
+});

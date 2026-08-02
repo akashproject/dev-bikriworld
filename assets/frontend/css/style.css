@@ -12211,4 +12211,30 @@ a:hover span {
   margin-right: 6px;
 }
 
+
+/* Sticky & scrollable product filters */
+#filter-form .sidebar-border {
+    position: sticky;
+    top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #fd963d #f5f5f5;
+    padding-right: 10px;
+}
+#filter-form .sidebar-border::-webkit-scrollbar {
+    width: 6px;
+}
+#filter-form .sidebar-border::-webkit-scrollbar-track {
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+#filter-form .sidebar-border::-webkit-scrollbar-thumb {
+    background: #fd963d;
+    border-radius: 10px;
+}
+#filter-form .sidebar-border::-webkit-scrollbar-thumb:hover {
+    background: #e08230;
+}
+
 /*# sourceMappingURL=style.css.map */
