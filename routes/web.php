@@ -234,9 +234,6 @@ Route::group(['prefix' => 'administrator'], function () {
     });
 });
 
-Route::get('/', [App\Http\Controllers\IndexController::class, 'index'])->name('website');
-Route::get('/{slug}', [App\Http\Controllers\PageController::class, 'index'])->where('slug', '([A-Za-z0-9\-]+)')->name('page');
-
 Route::group(['prefix' => 'profile'], function () {
     Route::group(['auth:sanctum', config('jetstream.auth_session'), 'verified'], function () {
         Route::get('/dashboard', [App\Http\Controllers\UserController::class, 'dashboard'])->name('dashboard');
@@ -244,14 +241,15 @@ Route::group(['prefix' => 'profile'], function () {
         Route::get('/addresses', [App\Http\Controllers\UserController::class, 'addresses'])->name('addresses');
     });
 });
+Route::get('/', [App\Http\Controllers\IndexController::class, 'index'])->name('website');
+Route::get('/{slug}', [App\Http\Controllers\PageController::class, 'index'])->where('slug', '([A-Za-z0-9\-]+)')->name('page');
 
-Route::get('/brand/{slug}', [App\Http\Controllers\CategoryController::class, 'view'])->name('brand');
-Route::get('/sell-old-used-product', [App\Http\Controllers\CategoryController::class, 'sell'])->name('selling-category');
-Route::get('/buy-old-used-product', [App\Http\Controllers\CategoryController::class, 'buy'])->name('buying-category');
+// OTP Auth Routes
+Route::post('/send-otp', [App\Http\Controllers\IndexController::class, 'sendOtp'])->name('send-otp');
+Route::post('/verify-otp', [App\Http\Controllers\IndexController::class, 'verifyOtp'])->name('verify-otp');
+Route::post('/add-new-address', [App\Http\Controllers\UserController::class, 'addAddress'])->name('add-new-address');
 
-//Devices
-Route::get('/buy-refurbished-items/{slug}/brands', [App\Http\Controllers\CategoryController::class, 'view'])->name('view-category-brands');
-
+//BUY Section
 //Product
 Route::get('/refurbished-product-category/{slug}', [App\Http\Controllers\ProductController::class, 'listByCategory'])->name('refurbished-product-category');
 Route::get('/buy-refurbished-product/{slug}', [App\Http\Controllers\ProductController::class, 'show'])->name('product');
@@ -262,7 +260,6 @@ Route::post('/cart/add', [App\Http\Controllers\CartController::class, 'addToCart
 Route::get('/cart', [App\Http\Controllers\CartController::class, 'viewCart'])->name('cart.view');
 Route::post('/remove-from-cart', [App\Http\Controllers\CartController::class, 'removeFromCart'])->name('remove-from-cart');
 Route::post('/cart/update', [App\Http\Controllers\CartController::class, 'updateCart'])->name('cart.update');
-
 Route::get('/cart/checkout', [App\Http\Controllers\CheckoutController::class, 'checkout'])->name('checkout');
 
 // PayU Payment Gateway Routes
@@ -271,7 +268,17 @@ Route::post('/payment/success', [App\Http\Controllers\PaymentController::class, 
 Route::post('/payment/failure', [App\Http\Controllers\PaymentController::class, 'paymentFailure'])->name('payment.failure');
 Route::get('/order/success/{uuid}', [App\Http\Controllers\PaymentController::class, 'orderSuccess'])->name('order.success');
 
-// OTP Auth Routes
-Route::post('/send-otp', [App\Http\Controllers\IndexController::class, 'sendOtp'])->name('send-otp');
-Route::post('/verify-otp', [App\Http\Controllers\IndexController::class, 'verifyOtp'])->name('verify-otp');
-Route::post('/add-new-address', [App\Http\Controllers\UserController::class, 'addAddress'])->name('add-new-address');
+
+Route::get('/brand/{slug}', [App\Http\Controllers\CategoryController::class, 'view'])->name('brand');
+Route::get('/sell-old-used-product', [App\Http\Controllers\CategoryController::class, 'sell'])->name('selling-category');
+Route::get('/buy-old-used-product', [App\Http\Controllers\CategoryController::class, 'buy'])->name('buying-category');
+
+//SELL SEFCTION
+//Select Brands
+Route::get('/sell-used-device/{slug}/brands', [App\Http\Controllers\CategoryController::class, 'sellBrands'])->name('sell-select-brands');
+
+
+
+
+
+

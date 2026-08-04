@@ -225,8 +225,13 @@
                   @foreach(getCategories() as $category)
                   <li>
                     <div class="box-category hover-up">
-                      <div class="image"><a href="{{ route('view-category-brands', $category->slug) }}"><img src="{{ url('/public/categories/'.$category->icon.'.png') }}" alt="Ecom"></a></div>
-                      <div class="text-info"><a class="font-sm color-gray-900 font-bold" href="{{ route('view-category-brands', $category->slug) }}">{{ $category->name }}</a>
+                      <div class="image">
+                        <a href="{{ route('refurbished-product-category', $category->slug) }}">
+                          <img src="{{ url('/public/categories/'.$category->icon.'.png') }}" alt="Ecom">
+                        </a>
+                      </div>
+                      <div class="text-info">
+                        <a class="font-sm color-gray-900 font-bold" href="{{ route('refurbished-product-category', $category->slug) }}">{{ $category->name }}</a>
                         <p class="font-xs color-gray-500">1025 items</p>
                       </div>
                     </div>
