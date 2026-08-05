@@ -12,7 +12,7 @@
             <div class="brand-grid-container">
                 @foreach($brands as $brand)
                 <div class="brand-grids">
-                    <a href=""> 
+                    <a href="{{ route('sell-devices', ['brand' => $brand->slug]) }}"> 
                        <img src="{{ ($brand->featured_image != null) ? url($brand->featured_image) : 'https://dummyimage.com/150x150?text=Add%20Image' }}" alt="">
                        <div  class="title-content text-center">
                             <h3> {{ $brand->name }} </h3>
