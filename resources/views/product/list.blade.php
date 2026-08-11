@@ -146,7 +146,7 @@
               @endif
             </div>
             <div class="col-lg-3 order-last order-lg-first">
-                          <form id="filter-form" method="GET" action="{{ url()->current() }}">
+              <form id="filter-form" method="GET" action="{{ url()->current() }}">
                 <div class="sidebar-border mb-40">
                   <div class="sidebar-head">
                     <h6 class="color-gray-900">Products Filter</h6>
