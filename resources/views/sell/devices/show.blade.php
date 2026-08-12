@@ -33,6 +33,16 @@
                             <h5 class="color-gray-500 font-xs font-medium"> Get UPTO </h5>
                             <h3 class="color-brand-3 price-main d-inline-block mr-10">₹{{ $contentMain->max_price }}</h3>
                         </div>
+                        <div class="attributes config-radio-container mt-20">
+                            @foreach($contentMain->configurations as $configuration)
+                                <label class="config-radio-label">
+                                    <input type="radio" value="{{ $configuration->id }}" name="configurations" class="config-radio-input" required> 
+                                    <span class="config-radio-text">
+                                        {{ is_array($configuration->attributes) ? implode(' | ', $configuration->attributes) : $configuration->attributes }}
+                                    </span>
+                                </label>
+                            @endforeach
+                        </div>
                         <div class="buy-product mt-30">
                             <div class="box-quantity">
                                 <div class="button-buy">

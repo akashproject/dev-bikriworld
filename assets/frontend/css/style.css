@@ -12263,3 +12263,60 @@ a:hover span {
   font-size: 12px;
   display: block;
 }
+
+/* Device Configuration Radio Buttons */
+.config-radio-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.config-radio-label {
+  cursor: pointer;
+  position: relative;
+}
+
+.config-radio-input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.config-radio-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  background-color: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #4b5563;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.config-radio-label:hover .config-radio-text {
+  border-color: #d1d5db;
+  background-color: #f9fafb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.config-radio-input:checked+.config-radio-text {
+  border-color: #4f46e5;
+  background-color: #e0e7ff;
+  color: #4338ca;
+  font-weight: 600;
+  box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2), 0 2px 4px -1px rgba(79, 70, 229, 0.1);
+  transform: translateY(-2px);
+}
+
+.config-radio-input:focus+.config-radio-text {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}

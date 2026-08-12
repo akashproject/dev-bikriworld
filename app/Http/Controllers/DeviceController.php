@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Brand;
 use App\Models\Device;
+use App\Models\Configuration;
 
 class DeviceController extends Controller
 {
