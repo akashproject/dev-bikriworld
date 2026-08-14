@@ -25,7 +25,7 @@ class CategoryController extends Controller
 
     public function sellBrands($slug){
         try {
-            $contentMain = Category::select()->where('slug',$slug)->first();
+            $contentMain = Category::where('slug',$slug)->first();
             $brands = Brand::where('status', '1')->orWhere('category_id', 'like', '%"' . $contentMain->id . '"%')->get();
             return view('sell.brands.index', compact('contentMain','brands'));
         } catch (\Illuminate\Database\QueryException $e) {

@@ -1,4 +1,4 @@
-(function($) {
+(function ($) {
     ("use strict");
     // Page loading
     $(window).on("load", function () {
@@ -291,12 +291,12 @@
             }
         });
     });
-    $(".js-swiper-9 .swiper-slide").each(function(){
+    $(".js-swiper-9 .swiper-slide").each(function () {
         var _this = $(this);
         var width_height = _this.width();
         _this.find(".inner-image").css("width", width_height);
         _this.find(".inner-image").css("height", width_height);
-        _this.find(".inner-image").css("line-height", width_height+'px');
+        _this.find(".inner-image").css("line-height", width_height + 'px');
     });
     $(".swiper-group-7").each(function () {
         var swiper_7_items = new Swiper(this, {
@@ -987,6 +987,13 @@
         }
     });
 
+    $('.config-radio-input').on('change', function () {
+        var price = $(this).data('price');
+        if (price !== undefined && price !== '') {
+            $('.device_price').text('₹' + price);
+        }
+    });
+
     //Mobile left sideba
     function mobileLeftSidebar() {
         var width = $(window).width();
@@ -1009,16 +1016,16 @@
         }
     });
 
-    $(window).scroll(function(){
+    $(window).scroll(function () {
         if ($(".box-notify").length > 0) {
             var boxNotify = $(".box-notify");
             var height = boxNotify.outerHeight() - 3;
-            $(".sidebar-left").css("top",height+"px");
+            $(".sidebar-left").css("top", height + "px");
         }
     }).scroll();
     // hide notify
-    $(".btn-close").on("click", function(){
-        $(".box-notify").hide(function(){
+    $(".btn-close").on("click", function () {
+        $(".box-notify").hide(function () {
             $(".sidebar-left").css("top", "");
         });
     });

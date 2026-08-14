@@ -31,12 +31,12 @@
                         <div class="border-bottom pt-10 mb-20"></div>
                         <div class="box-product-price">
                             <h5 class="color-gray-500 font-xs font-medium"> Get UPTO </h5>
-                            <h3 class="color-brand-3 price-main d-inline-block mr-10">₹{{ $contentMain->max_price }}</h3>
+                            <h3 class="color-brand-3 price-main d-inline-block mr-10 device_price">₹{{ $contentMain->max_price }}</h3>
                         </div>
                         <div class="attributes config-radio-container mt-20">
                             @foreach($contentMain->configurations as $configuration)
                                 <label class="config-radio-label">
-                                    <input type="radio" value="{{ $configuration->id }}" name="configurations" class="config-radio-input" required> 
+                                    <input type="radio" value="{{ $configuration->id }}" name="configurations" class="config-radio-input" data-price="{{ $configuration->price }}" required> 
                                     <span class="config-radio-text">
                                         {{ is_array($configuration->attributes) ? implode(' | ', $configuration->attributes) : $configuration->attributes }}
                                     </span>

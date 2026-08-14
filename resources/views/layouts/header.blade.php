@@ -45,7 +45,24 @@
             <div class="header-nav">
               <nav class="nav-main-menu d-none d-xl-block">
                 <ul class="main-menu">
-                  {!! menu('primary') !!}
+                  <li class="has-children"> 
+                    <a href="javascript:void(0)"> Sell Mobile </a>
+                    <ul class="sub-menu two-col">
+                      @foreach(getBrands(1,5) as $brand)
+                      <li> <a href="{{ route('devices',$brand->slug) }}"> {{ $brand->name }}</a></li>
+                      @endforeach
+                      <li> <a href="{{ route('sell-select-brands','mobile') }}"> More </a></li>
+                    </ul>
+                  </li>
+                  <li class="has-children" > 
+                    <a href="javascript:void(0)"> Sell Devices </a>
+                    <ul class="sub-menu two-col">
+                      @foreach(getCategories() as $category)
+                      <li> <a href="{{ route('sell-select-brands',$category->slug) }}"> {{ $category->name }} </a> </li>
+                      @endforeach
+                    </ul>
+                  </li>
+                  <li> <a href=""> Buy Gadget</a></li>
                 </ul>
               </nav>
               <div class="burger-icon burger-icon-white"><span class="burger-icon-top"></span><span class="burger-icon-mid"></span><span class="burger-icon-bottom"></span></div>

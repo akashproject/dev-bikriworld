@@ -190,7 +190,7 @@ if (! function_exists('getVariationsByAttributeId')) {
 }
 
 if(!function_exists('getBrands')) {
-    function getBrands($category_id = null){
+    function getBrands($category_id = null,$limit=10){
         $brand = Brand::where('status', '1');
         if($category_id){
             $brand = $brand->where(function($query) use ($category_id) {
@@ -200,7 +200,7 @@ if(!function_exists('getBrands')) {
                       ->orWhere('category_id', 'like', '%"' . $category_id . '"%');
             });
         }
-        return $brand->get();
+        return $brand->limit($limit)->orderBy('name','asc')->get();
     }
 }
 
