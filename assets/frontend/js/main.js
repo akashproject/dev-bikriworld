@@ -989,9 +989,40 @@
 
     $('.config-radio-input').on('change', function () {
         var price = $(this).data('price');
+        var configId = $(this).val();
+        $('.config_input').val(configId);
         if (price !== undefined && price !== '') {
             $('.device_price').text('₹' + price);
         }
+    });
+
+    $('.sell_device').on('submit', function (e) {
+        e.preventDefault();
+        var form = $(this);
+        var submitBtn = form.find('.get_exact_value');
+        var originalText = submitBtn.html();
+
+        submitBtn.prop('disabled', true);
+        submitBtn.html('<span class="spinner-loader"></span> Loading...');
+
+        $.ajax({
+            url: form.attr('action'),
+            type: 'POST',
+            data: form.serialize(),
+            dataType: 'json',
+            success: function (response) {
+                if (response.success) {
+                    window.location.href = '/sell/device-calculation';
+                } else {
+                    alert(response.message || 'Something went wrong. Please try again.');
+                    submitBtn.prop('disabled', false).html(originalText);
+                }
+            },
+            error: function (xhr, status, error) {
+                alert('An error occurred: ' + error);
+                submitBtn.prop('disabled', false).html(originalText);
+            }
+        });
     });
 
     //Mobile left sideba
@@ -1107,3 +1138,263 @@ function initSwiperTopDeal(idx) {
 if ($(".mobile-header-wrapper-inner").length) {
     const ps = new PerfectScrollbar(".mobile-header-wrapper-inner");
 }
+
+/* Device Valuation Form Multi-Step Javascript Logic */
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof jQuery === 'undefined') return;
+    var $ = jQuery;
+
+    // FAQ Accordion Toggle
+    $('.faq-item-question').on('click', function() {
+        var card = $(this).closest('.faq-item-card');
+        var answer = card.find('.faq-item-answer');
+        
+        $('.faq-item-card').not(card).removeClass('active').find('.faq-item-answer').slideUp(250);
+        card.toggleClass('active');
+        answer.slideToggle(250);
+    });
+
+    var form = $('#multi-step-questions-form');
+    if (form.length === 0) return; // Exit if not on calculation page
+
+    var steps = $('.question-step');
+    var totalSteps = steps.length;
+    var currentStepIndex = 0;
+
+    var saveUrl = form.data('save-url');
+    var exactUrl = form.data('exact-url');
+    var isLoggedIn = form.data('logged-in') === true || form.data('logged-in') === 'true';
+    var csrfToken = form.data('csrf');
+    var hasError = form.data('has-error') === true || form.data('has-error') === 'true';
+
+    // Initialize the progress and show the first step
+    updateStepView(0);
+
+    // Auto-open login modal if user was redirected back with an auth error
+    if (!isLoggedIn && hasError) {
+        setTimeout(function() {
+            handleFinalSubmit();
+        }, 300);
+    }
+
+    // Handle Option Card selection enhancement
+    $('.option-card').on('click', function(e) {
+        var input = $(this).find('input');
+        var type = input.attr('type');
+        
+        if (type === 'radio') {
+            // Uncheck other options of the same question
+            var qName = input.attr('name');
+            $('input[name="' + qName + '"]').not(input).next('.option-inner').removeClass('selected');
+            input.next('.option-inner').addClass('selected');
+        } else {
+            input.next('.option-inner').toggleClass('selected');
+        }
+    });
+
+    // Back Button Click
+    $('.btn-back').on('click', function() {
+        if (currentStepIndex > 0) {
+            currentStepIndex--;
+            updateStepView(currentStepIndex);
+        }
+    });
+
+    // Next / Get Exact Value Button Click
+    $('.btn-next').on('click', function() {
+        var currentStep = $(steps[currentStepIndex]);
+        
+        var questionIds = [];
+        var answersGrouped = {};
+        var isValid = true;
+        var invalidQuestionName = "";
+
+        // Collect and group selected options by question
+        currentStep.find('.single-question-wrapper').each(function() {
+            var qId = $(this).data('question-id');
+            var qType = $(this).data('question-type');
+            var qName = $(this).find('h5').text().trim();
+            questionIds.push(qId);
+
+            var selected = [];
+            $(this).find('input:checked').each(function() {
+                selected.push($(this).val());
+            });
+
+            // Validation: Radio questions must have exactly one answer selected
+            if (qType === 'radio' && selected.length === 0) {
+                isValid = false;
+                if (!invalidQuestionName) {
+                    invalidQuestionName = qName;
+                }
+            }
+
+            answersGrouped[qId] = selected;
+        });
+
+        // Validation check
+        if (!isValid) {
+            $('#step-error-alert').removeClass('d-none').text('Please answer the question: "' + invalidQuestionName + '"');
+            window.scrollTo({ top: $('.questions-card').offset().top - 100, behavior: 'smooth' });
+            return;
+        } else {
+            $('#step-error-alert').addClass('d-none');
+        }
+
+        // Show loading state
+        var nextBtn = $(this);
+        var originalHtml = nextBtn.html();
+        nextBtn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Saving...');
+
+        // Send answers to backend to store in cookie
+        $.ajax({
+            url: saveUrl,
+            type: 'POST',
+            data: {
+                _token: csrfToken,
+                question_ids: questionIds,
+                answers_grouped: answersGrouped
+            },
+            dataType: 'json',
+            success: function(response) {
+                nextBtn.prop('disabled', false).html(originalHtml);
+                if (response.success) {
+                    // If it is the last step, submit form or handle login popup
+                    if (currentStepIndex === totalSteps - 1) {
+                        handleFinalSubmit();
+                    } else {
+                        // Move to next step
+                        currentStepIndex++;
+                        updateStepView(currentStepIndex);
+                    }
+                } else {
+                    alert(response.message || 'Error saving answer. Please try again.');
+                }
+            },
+            error: function(xhr, status, error) {
+                nextBtn.prop('disabled', false).html(originalHtml);
+                alert('An error occurred: ' + error);
+            }
+        });
+    });
+
+    function updateStepView(index) {
+        // Hide all steps
+        steps.addClass('d-none').removeClass('active-step');
+        
+        // Show current step
+        var currentStep = $(steps[index]);
+        currentStep.removeClass('d-none').addClass('active-step');
+
+        // Update Progress metrics
+        var stepNum = index + 1;
+        $('#current-step-num').text(stepNum);
+        var progressPercent = (stepNum / totalSteps) * 100;
+        $('.progress-bar-fill').css('width', progressPercent + '%');
+
+        // Update Back Button visibility
+        if (index === 0) {
+            $('.btn-back').addClass('d-none');
+        } else {
+            $('.btn-back').removeClass('d-none');
+        }
+
+        // Update Next Button Name
+        if (index === totalSteps - 1) {
+            $('.btn-next').html('Get Exact Value <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="btn-icon-right"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>');
+        } else {
+            $('.btn-next').html('Next <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="btn-icon-right"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>');
+        }
+
+        // Hide old alert
+        $('#step-error-alert').addClass('d-none');
+        
+        // Scroll to card top smoothly
+        window.scrollTo({ top: $('.questions-card').offset().top - 80, behavior: 'smooth' });
+    }
+
+    function handleFinalSubmit() {
+        if (isLoggedIn) {
+            // Redirect directly to exact-price calculations page
+            window.location.href = exactUrl;
+        } else {
+            // Set redirect destination after login
+            sessionStorage.setItem('post_login_redirect', exactUrl);
+            
+            // Trigger OTP Login Modal
+            if (typeof $.magnificPopup !== 'undefined') {
+                $.magnificPopup.open({
+                    items: {
+                        src: '#open-login-register-modal',
+                        type: 'inline'
+                    },
+                    modal: true,
+                    closeOnBgClick: false,
+                    enableEscapeKey: false,
+                    showCloseBtn: false,
+                    callbacks: {
+                        open: function() {
+                            if (typeof resetOtpModal === 'function') resetOtpModal();
+                            this.content.find('.mfp-close').hide();
+                        }
+                    }
+                });
+            } else {
+                // Fallback redirect if MagnificPopup is missing
+                window.location.href = exactUrl;
+            }
+        }
+    }
+
+    // Real-time Summary Widget Card Updates
+    function updateSummaryWidget() {
+        var container = $('#widget-conditions-list');
+        if (container.length === 0) return;
+        
+        container.empty();
+
+        var selections = {};
+
+        // Traverses all currently checked hidden options
+        $('input.hidden-input:checked').each(function() {
+            var wrapper = $(this).closest('.single-question-wrapper');
+            var qName = wrapper.find('h5').text().trim();
+            var aName = $(this).closest('.option-card').find('.option-title').text().trim();
+
+            if (!selections[qName]) {
+                selections[qName] = [];
+            }
+            selections[qName].push(aName);
+        });
+
+        var keys = Object.keys(selections);
+        if (keys.length === 0) {
+            container.append('<div class="no-conditions-placeholder text-center py-20 color-gray-500 font-xs">No conditions selected yet.</div>');
+            return;
+        }
+
+        keys.forEach(function(qName) {
+            var answers = selections[qName];
+            var itemHtml = '<div class="widget-condition-item">';
+            itemHtml += '<span class="widget-condition-q">' + qName + '</span>';
+            
+            answers.forEach(function(ans) {
+                itemHtml += '<span class="widget-condition-ans">';
+                itemHtml += '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4" /></svg>';
+                itemHtml += ans;
+                itemHtml += '</span>';
+            });
+            
+            itemHtml += '</div>';
+            container.append(itemHtml);
+        });
+    }
+
+    // Bind change listener for inputs
+    $('input.hidden-input').on('change', function() {
+        updateSummaryWidget();
+    });
+
+    // Initial trigger on load
+    updateSummaryWidget();
+});

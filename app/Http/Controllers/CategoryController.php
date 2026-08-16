@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\Brand;
+use Illuminate\Support\Facades\Cookie;
 
 class CategoryController extends Controller
 {
@@ -26,7 +27,12 @@ class CategoryController extends Controller
     public function sellBrands($slug){
         try {
             $contentMain = Category::where('slug',$slug)->first();
-            $brands = Brand::where('status', '1')->orWhere('category_id', 'like', '%"' . $contentMain->id . '"%')->get();
+
+            $device = json_decode(Cookie::get('device'), true) ?? [];
+            $device['category_id'] = $contentMain->id;
+            Cookie::queue('device', json_encode($device), 43200);
+
+            $brands = Brand::where('status', '1')->where('category_id', 'like', '%"' . $contentMain->id . '"%')->get();
             return view('sell.brands.index', compact('contentMain','brands'));
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);

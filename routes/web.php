@@ -280,6 +280,11 @@ Route::get('/sell-used-device/{slug}/brands', [App\Http\Controllers\CategoryCont
 Route::get('/brands/{slug}/devices', [App\Http\Controllers\DeviceController::class, 'index'])->name('devices');
 Route::get('/devices/{slug}', [App\Http\Controllers\DeviceController::class, 'show'])->name('device');
 
+Route::post('/set-device-configuration', [App\Http\Controllers\DeviceController::class, 'setDeviceConfiguration'])->name('set-device-configuration');
+
+Route::get('/sell/device-calculation', [App\Http\Controllers\QuestionController::class, 'index'])->name('device-calculation');
+Route::post('/sell/device/save-question-answer', [App\Http\Controllers\QuestionController::class, 'saveAnswer'])->name('save-question-answer');
+Route::get('/sell/device/get-exact-price', [App\Http\Controllers\QuestionController::class, 'getExactPrice'])->name('get-exact-price');
 
 
 

@@ -11,7 +11,6 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 class Question extends Model
 {
     use HasFactory, SoftDeletes, HasUuids;
-
     protected $primaryKey = 'id';
 
     protected $fillable = [
