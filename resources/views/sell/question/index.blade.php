@@ -23,7 +23,7 @@
                         <div class="questions-card">
                             <!-- Header with Device & Progress Bar -->
                             <div class="questions-header text-center mb-40">
-                                <h3 class="color-brand-3 mb-10">Assess Your Device</h3>
+                                <h3 class="color-brand-3 mb-10 question_set_title">{{ $questionSets->first()->name ?? 'Assess Your Device' }}</h3>
                                 <p class="font-sm color-gray-500 mb-20">Please answer a few questions about your device to get an exact valuation.</p>
                                 
                                 <div class="step-progress-wrapper">
@@ -56,21 +56,20 @@
                                   data-has-error="{{ session('error') ? 'true' : 'false' }}">
                                 <div class="steps-container">
                                     @foreach($questionSets as $index => $set)
-                                        <div class="question-step d-none" data-step-index="{{ $index }}" data-set-id="{{ $set->id }}">
-                                            <div class="question-info mb-30 border-bottom pb-15">
-                                                <h4 class="color-brand-3 font-lg mb-5">{{ $set->name }}</h4>
-                                                @if($set->description)
+                                        <div class="question-step d-none" data-step-index="{{ $index }}" data-set-id="{{ $set->id }}" data-set-title="{{ $set->name }}">
+                                            <!-- @if($set->description)
+                                                <div class="question-info mb-30 border-bottom pb-15">
                                                     <p class="font-sm color-gray-500">{!! $set->description !!}</p>
-                                                @endif
-                                            </div>
+                                                </div>
+                                            @endif -->
 
                                             <div class="questions-list">
                                                 @foreach($set->questions as $question)
                                                     <div class="single-question-wrapper mb-40" data-question-id="{{ $question->id }}" data-question-type="{{ $question->type }}">
                                                         <h5 class="color-brand-3 font-md mb-15">{{ $question->name }}</h5>
-                                                        @if($question->description)
+                                                        <!-- @if($question->description)
                                                             <p class="font-xs color-gray-500 mb-15">{!! $question->description !!}</p>
-                                                        @endif
+                                                        @endif -->
 
                                                         <div class="options-grid">
                                                             @foreach($question->answers as $answer)

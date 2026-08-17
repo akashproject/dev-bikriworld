@@ -1286,6 +1286,12 @@ document.addEventListener('DOMContentLoaded', function() {
         var currentStep = $(steps[index]);
         currentStep.removeClass('d-none').addClass('active-step');
 
+        // Update Question Set Title in header
+        var setTitle = currentStep.data('set-title');
+        if (setTitle) {
+            $('.question_set_title').text(setTitle);
+        }
+
         // Update Progress metrics
         var stepNum = index + 1;
         $('#current-step-num').text(stepNum);
