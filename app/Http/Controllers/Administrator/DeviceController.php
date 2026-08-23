@@ -331,8 +331,6 @@ class DeviceController extends Controller
                 'device_id' => 'required|exists:devices,id',
                 'question_set_id' => 'required|exists:question_sets,id',
                 'conditions' => 'nullable|array',
-                'conditions.*.operator' => 'nullable|string|in:sum,subtract,substract,multiply,divide,division',
-                'conditions.*.price' => 'nullable|numeric|min:0',
             ]);
 
             $device = Device::where('id', $validatedData['device_id'])->first();

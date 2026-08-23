@@ -41,10 +41,26 @@
                 <input type="hidden" name="variant_id" value="{{ $defaultVariant ? $defaultVariant->id : '' }}">
                 <h3 class="color-brand-3 mb-25">{{ $contentMain->title }}</h3>
                 <div class="row align-items-center">
-                  <div class="col-lg-4 col-md-4 col-sm-3 mb-mobile"><span class="bytext color-gray-500 font-xs font-medium">by</span><a class="byAUthor color-gray-900 font-xs font-medium" href="shop-vendor-single.html"> Ecom Tech</a>
-                    <div class="rating mt-5"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500 font-medium"> (65 reviews)</span></div>
+                  <div class="col-lg-4 col-md-4 col-sm-3 mb-mobile">
+                    <div class="rating mt-5">
+                      <img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom">
+                      <img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom">
+                      <img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom">
+                      <img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom">
+                      <img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom">
+                      <span class="font-xs color-gray-500 font-medium"> (65 reviews)</span>
+                    </div>
                   </div>
-                  <div class="col-lg-8 col-md-8 col-sm-9 text-start text-sm-end"><a class="mr-20" href="shop-wishlist.html"><span class="btn btn-wishlist mr-5 opacity-100 transform-none"></span><span class="font-md color-gray-900">Add to Wish list</span></a><a href="shop-compare.html"><span class="btn btn-compare mr-5 opacity-100 transform-none"></span><span class="font-md color-gray-900">Add to Compare</span></a></div>
+                  <!-- <div class="col-lg-8 col-md-8 col-sm-9 text-start text-sm-end">
+                    <a class="mr-20" href="shop-wishlist.html">
+                      <span class="btn btn-wishlist mr-5 opacity-100 transform-none"></span>
+                      <span class="font-md color-gray-900">Add to Wish list</span>
+                    </a>
+                    <a href="shop-compare.html">
+                      <span class="btn btn-compare mr-5 opacity-100 transform-none"></span>
+                      <span class="font-md color-gray-900">Add to Compare</span>
+                    </a>
+                  </div> -->
                 </div>
                 <div class="border-bottom pt-10 mb-20"></div>
                 <div class="box-product-price">

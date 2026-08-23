@@ -13,6 +13,8 @@ class Condition extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
+        'category_id',
+        'brand_id',
         'device_id',
         'answer_id',
         'operator',
@@ -32,5 +34,15 @@ class Condition extends Model
     public function answer()
     {
         return $this->belongsTo(Answer::class);
+    }
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function brand()
+    {
+        return $this->belongsTo(Brand::class);
     }
 }

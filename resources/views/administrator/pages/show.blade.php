@@ -1,20 +1,11 @@
 @extends('administrator.layouts.admin')
-
-
-
 @section('content')
-
 <div class="col-12">
-
 	<div class="card">
-
 		<form class="form-horizontal" method="post" action="{{ route('admin-update-page') }}" >
-
 			@csrf
 			@method('put')
-
 			<div class="card-body">
-
 				<h4 class="card-title"> General Options </h4>
 
 				@if ($errors->any())
