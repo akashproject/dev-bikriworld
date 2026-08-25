@@ -26,7 +26,7 @@
         <div class="col-lg-3 mb-30">
           <h4 class="mb-30 color-gray-1000">Company</h4>
           <ul class="menu-footer">
-            <li><a href="blog-2.html">About Us</a></li>
+            <li><a href="/about-us">About Us</a></li>
             <li><a href="/privacy-policy">Privacy & Policies</a></li>
             <li><a href="/terms-conditions">Terms & Conditions</a></li>
             <li><a href="#">Cookie Policy</a></li>

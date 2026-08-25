@@ -158,6 +158,9 @@
             </div>
             <div class="list-products-5">
               @foreach(products($category->id) as $value)
+              @php
+                $image = $value->item->featured_image?$value->item->featured_image:'/aassets/frontend/images/500.png';
+              @endphp
               <div class="card-grid-style-3">
                 <div class="card-grid-inner">
                   <div class="tools">
@@ -169,7 +172,7 @@
                   <div class="image-box">
                     <span class="label bg-brand-2">-12%</span>
                     <a href="{{route('product',$value->slug)}}">
-                      <img src="{{ url($value->item->featured_image) }}" alt="{{ $value->title }}">
+                      <img src="{{ url($image) }}" alt="{{ $value->title }}">
                     </a>
                   </div>
                   <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br>

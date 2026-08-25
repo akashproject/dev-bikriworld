@@ -14,6 +14,7 @@
     <link rel="shortcut icon" type="image/x-icon" href="{{ url('/assets/frontend/images/template/favicon.svg') }}">
     <link href="{{ url('/assets/frontend/css/style.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ url('/assets/frontend/css/plugins/magnific-popup.css') }}">
+    @stack('styles')
     <title>{{ config('app.name', 'Laravel') }}</title>
 </head>
 

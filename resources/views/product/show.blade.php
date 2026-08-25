@@ -11,7 +11,9 @@
         </div>
       </div>
     </div>
-    
+    @php
+      $image = $contentMain->item->featured_image?$contentMain->item->featured_image:'/aassets/frontend/images/500.png';
+    @endphp
     <section class="section-box shop-template">
         <div class="container">
           <div class="row">
@@ -22,13 +24,15 @@
                     <label class="label">-17%</label>
                     <div class="product-image-slider">
                       <figure class="border-radius-10">
-                        <img src="{{ url($contentMain->item->featured_image) }}" alt="product image">
+                        <img src="{{ url($image) }}" alt="product image">
                       </figure>
                     </div>
                   </div>
                   <div class="slider-nav-thumbnails">
                     <div>
-                      <div class="item-thumb"><img src="{{ url($contentMain->item->featured_image) }}" alt="product image"></div>
+                      <div class="item-thumb">
+                        <img src="{{ url($image) }}" alt="product image">
+                      </div>
                     </div>
                   </div>
                 </div>
