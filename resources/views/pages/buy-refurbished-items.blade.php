@@ -192,7 +192,6 @@
         </section>
         @endif
       @endforeach
-
       <section class="section-box mt-90 mb-50">
         <div class="container">
           <ul class="list-col-5">

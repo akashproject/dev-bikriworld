@@ -21,9 +21,9 @@
                       <li><a href="index-10.html">Homepage - 10</a></li>
                     </ul>
                   </li>
-                  <li class="has-children"><a href="shop-grid.html">Shop</a>
+                  <li class="has-children"><a href="{{ route('page','products') }}">Shop</a>
                     <ul class="sub-menu">
-                      <li><a href="shop-grid.html">Shop Grid</a></li>
+                      <li><a href="{{ route('page','products') }}">Shop Grid</a></li>
                       <li><a href="shop-grid-2.html">Shop Grid 2</a></li>
                       <li><a href="shop-list.html">Shop List</a></li>
                       <li><a href="shop-list-2.html">Shop List 2</a></li>
@@ -91,7 +91,7 @@
             <div class="mobile-banner">
               <div class="bg-5 block-iphone"><span class="color-brand-3 font-sm-lh32">Starting from $899</span>
                 <h3 class="font-xl mb-10">iPhone 12 Pro 128Gb</h3>
-                <p class="font-base color-brand-3 mb-10">Special Sale</p><a class="btn btn-arrow" href="shop-grid.html">learn more</a>
+                <p class="font-base color-brand-3 mb-10">Special Sale</p><a class="btn btn-arrow" href="{{ route('page','products') }}">learn more</a>
               </div>
             </div>
             <div class="site-copyright color-gray-400 mt-30">Copyright 2022 &copy; Ecom - Marketplace Template.<br>Designed by<a href="http://alithemes.com" target="_blank">&nbsp; AliThemes</a></div>
@@ -121,7 +121,7 @@
                               </ul>
                             </div>
                           </div>
-                          <div class="mt-30"><a class="btn btn-brand-2 btn-gray-1000" href="shop-grid.html">Shop now</a><a class="btn btn-link btn-link-white" href="shop-grid.html">Learn more</a></div>
+                          <div class="mt-30"><a class="btn btn-brand-2 btn-gray-1000" href="{{ route('page','products') }}">Shop now</a><a class="btn btn-link btn-link-white" href="{{ route('page','products') }}">Learn more</a></div>
                         </div>
                       </div>
                       <div class="swiper-slide">
@@ -137,7 +137,7 @@
                               </ul>
                             </div>
                           </div>
-                          <div class="mt-30"><a class="btn btn-brand-2 btn-gray-1000" href="shop-grid.html">Shop now</a><a class="btn btn-link btn-link-white" href="shop-grid.html">Learn more</a></div>
+                          <div class="mt-30"><a class="btn btn-brand-2 btn-gray-1000" href="{{ route('page','products') }}">Shop now</a><a class="btn btn-link btn-link-white" href="{{ route('page','products') }}">Learn more</a></div>
                         </div>
                       </div>
                       <div class="swiper-slide">
@@ -153,7 +153,7 @@
                               </ul>
                             </div>
                           </div>
-                          <div class="mt-30"><a class="btn btn-brand-2 btn-gray-1000" href="shop-grid.html">Shop now</a><a class="btn btn-link btn-link-white" href="shop-grid.html">Learn more</a></div>
+                          <div class="mt-30"><a class="btn btn-brand-2 btn-gray-1000" href="{{ route('page','products') }}">Shop now</a><a class="btn btn-link btn-link-white" href="{{ route('page','products') }}">Learn more</a></div>
                         </div>
                       </div>
                     </div>
@@ -177,7 +177,7 @@
                   <div class="col-lg-6 col-md-6 col-sm-6 col-6">
                     <div class="banner-small banner-apple bg-2 text-center">
                       <h4 class="mb-0 color-gray-1000">Apple Days</h4><span class="color-brand-3 font-md">Hot devices, Latest trending</span>
-                      <div class="mt-0"><a class="btn btn-link-orange" href="shop-grid.html">Shop Now</a></div>
+                      <div class="mt-0"><a class="btn btn-link-orange" href="{{ route('page','products') }}">Shop Now</a></div>
                     </div>
                   </div>
                   <div class="col-lg-6 col-md-6 col-sm-6 col-6">
@@ -197,16 +197,16 @@
             <div class="box-swiper">
               <div class="swiper-container swiper-group-10">
                 <div class="swiper-wrapper">
-                  <div class="swiper-slide"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/slider/logo/microsoft.svg') }}" alt="Ecom"></a></div>
-                  <div class="swiper-slide"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/slider/logo/sony.svg') }}" alt="Ecom"></a></div>
-                  <div class="swiper-slide"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/slider/logo/acer.svg') }}" alt="Ecom"></a></div>
-                  <div class="swiper-slide"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/slider/logo/nokia.svg') }}" alt="Ecom"></a></div>
-                  <div class="swiper-slide"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/slider/logo/assus.svg') }}" alt="Ecom"></a></div>
-                  <div class="swiper-slide"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/slider/logo/casio.svg') }}" alt="Ecom"></a></div>
-                  <div class="swiper-slide"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/slider/logo/dell.svg') }}" alt="Ecom"></a></div>
-                  <div class="swiper-slide"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/slider/logo/panasonic.svg') }}" alt="Ecom"></a></div>
-                  <div class="swiper-slide"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/slider/logo/vaio.svg') }}" alt="Ecom"></a></div>
-                  <div class="swiper-slide"><a href="shop-grid.html"><img src="{{ url('assets/frontend/images/slider/logo/sharp.svg') }}" alt="Ecom"></a></div>
+                  <div class="swiper-slide"><a href="{{ route('page','products') }}"><img src="{{ url('assets/frontend/images/slider/logo/microsoft.svg') }}" alt="Ecom"></a></div>
+                  <div class="swiper-slide"><a href="{{ route('page','products') }}"><img src="{{ url('assets/frontend/images/slider/logo/sony.svg') }}" alt="Ecom"></a></div>
+                  <div class="swiper-slide"><a href="{{ route('page','products') }}"><img src="{{ url('assets/frontend/images/slider/logo/acer.svg') }}" alt="Ecom"></a></div>
+                  <div class="swiper-slide"><a href="{{ route('page','products') }}"><img src="{{ url('assets/frontend/images/slider/logo/nokia.svg') }}" alt="Ecom"></a></div>
+                  <div class="swiper-slide"><a href="{{ route('page','products') }}"><img src="{{ url('assets/frontend/images/slider/logo/assus.svg') }}" alt="Ecom"></a></div>
+                  <div class="swiper-slide"><a href="{{ route('page','products') }}"><img src="{{ url('assets/frontend/images/slider/logo/casio.svg') }}" alt="Ecom"></a></div>
+                  <div class="swiper-slide"><a href="{{ route('page','products') }}"><img src="{{ url('assets/frontend/images/slider/logo/dell.svg') }}" alt="Ecom"></a></div>
+                  <div class="swiper-slide"><a href="{{ route('page','products') }}"><img src="{{ url('assets/frontend/images/slider/logo/panasonic.svg') }}" alt="Ecom"></a></div>
+                  <div class="swiper-slide"><a href="{{ route('page','products') }}"><img src="{{ url('assets/frontend/images/slider/logo/vaio.svg') }}" alt="Ecom"></a></div>
+                  <div class="swiper-slide"><a href="{{ route('page','products') }}"><img src="{{ url('assets/frontend/images/slider/logo/sharp.svg') }}" alt="Ecom"></a></div>
                 </div>
               </div>
             </div>
@@ -242,7 +242,7 @@
           </div>
         </div>
       </section>
-      <section class="section-box pt-50">
+      <!-- <section class="section-box pt-50">
         <div class="container">
           <div class="head-main bd-gray-200">
             <div class="row">
@@ -285,7 +285,7 @@
                           </div>
                         </div>
                         <div class="top-deals-right">
-                          <div class="info-right"></div><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
+                          <div class="info-right"></div><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
                             <h5>2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</h5></a>
                           <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
                           <div class="price-info">
@@ -332,7 +332,7 @@
                           </div>
                         </div>
                         <div class="top-deals-right">
-                          <div class="info-right"></div><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
+                          <div class="info-right"></div><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
                             <h5>Apple MacBook Air with Apple M1 Chip 13-inch, 8GB RAM</h5></a>
                           <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
                           <div class="price-info">
@@ -371,7 +371,7 @@
                       <div class="box-count">
                         <div class="deals-countdown" data-countdown="2023/09/25 00:00:00"></div>
                       </div>
-                      <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="#">HP 22 All-in-One PC, Intel Pentium Silver J5040, 4GB RAM</a>
+                      <div class="info-right"><a class="color-brand-3 font-sm-bold" href="#">HP 22 All-in-One PC, Intel Pentium Silver J5040, 4GB RAM</a>
                         <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
                         <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
                         <div class="box-progress box-progress-small">
@@ -501,7 +501,7 @@
                           </div>
                         </div>
                         <div class="top-deals-right">
-                          <div class="info-right"></div><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
+                          <div class="info-right"></div><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
                             <h5>2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</h5></a>
                           <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
                           <div class="price-info">
@@ -548,7 +548,7 @@
                           </div>
                         </div>
                         <div class="top-deals-right">
-                          <div class="info-right"></div><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
+                          <div class="info-right"></div><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
                             <h5>2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</h5></a>
                           <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
                           <div class="price-info">
@@ -587,7 +587,7 @@
                       <div class="box-count">
                         <div class="deals-countdown" data-countdown="2023/09/25 00:00:00"></div>
                       </div>
-                      <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
+                      <div class="info-right"><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
                         <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
                         <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
                         <div class="box-progress box-progress-small">
@@ -615,7 +615,7 @@
                       <div class="box-count">
                         <div class="deals-countdown" data-countdown="2023/09/25 00:00:00"></div>
                       </div>
-                      <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
+                      <div class="info-right"><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
                         <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
                         <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
                         <div class="box-progress box-progress-small">
@@ -643,7 +643,7 @@
                       <div class="box-count">
                         <div class="deals-countdown" data-countdown="2023/09/25 00:00:00"></div>
                       </div>
-                      <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
+                      <div class="info-right"><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
                         <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
                         <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
                         <div class="box-progress box-progress-small">
@@ -671,7 +671,7 @@
                       <div class="box-count">
                         <div class="deals-countdown" data-countdown="2023/09/25 00:00:00"></div>
                       </div>
-                      <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
+                      <div class="info-right"><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
                         <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
                         <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
                         <div class="box-progress box-progress-small">
@@ -717,7 +717,7 @@
                           </div>
                         </div>
                         <div class="top-deals-right">
-                          <div class="info-right"></div><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
+                          <div class="info-right"></div><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
                             <h5>2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</h5></a>
                           <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
                           <div class="price-info">
@@ -764,7 +764,7 @@
                           </div>
                         </div>
                         <div class="top-deals-right">
-                          <div class="info-right"></div><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
+                          <div class="info-right"></div><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
                             <h5>2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</h5></a>
                           <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
                           <div class="price-info">
@@ -803,7 +803,7 @@
                       <div class="box-count">
                         <div class="deals-countdown" data-countdown="2023/09/25 00:00:00"></div>
                       </div>
-                      <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
+                      <div class="info-right"><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
                         <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
                         <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
                         <div class="box-progress box-progress-small">
@@ -831,7 +831,7 @@
                       <div class="box-count">
                         <div class="deals-countdown" data-countdown="2023/09/25 00:00:00"></div>
                       </div>
-                      <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
+                      <div class="info-right"><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
                         <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
                         <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
                         <div class="box-progress box-progress-small">
@@ -859,7 +859,7 @@
                       <div class="box-count">
                         <div class="deals-countdown" data-countdown="2023/09/25 00:00:00"></div>
                       </div>
-                      <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
+                      <div class="info-right"><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
                         <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
                         <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
                         <div class="box-progress box-progress-small">
@@ -887,7 +887,7 @@
                       <div class="box-count">
                         <div class="deals-countdown" data-countdown="2023/09/25 00:00:00"></div>
                       </div>
-                      <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
+                      <div class="info-right"><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
                         <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
                         <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
                         <div class="box-progress box-progress-small">
@@ -933,7 +933,7 @@
                           </div>
                         </div>
                         <div class="top-deals-right">
-                          <div class="info-right"></div><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
+                          <div class="info-right"></div><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
                             <h5>2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</h5></a>
                           <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
                           <div class="price-info">
@@ -980,7 +980,7 @@
                           </div>
                         </div>
                         <div class="top-deals-right">
-                          <div class="info-right"></div><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
+                          <div class="info-right"></div><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
                             <h5>2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</h5></a>
                           <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
                           <div class="price-info">
@@ -1019,7 +1019,7 @@
                       <div class="box-count">
                         <div class="deals-countdown" data-countdown="2023/09/25 00:00:00"></div>
                       </div>
-                      <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
+                      <div class="info-right"><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
                         <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
                         <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
                         <div class="box-progress box-progress-small">
@@ -1047,7 +1047,7 @@
                       <div class="box-count">
                         <div class="deals-countdown" data-countdown="2023/09/25 00:00:00"></div>
                       </div>
-                      <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
+                      <div class="info-right"><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
                         <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
                         <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
                         <div class="box-progress box-progress-small">
@@ -1075,7 +1075,7 @@
                       <div class="box-count">
                         <div class="deals-countdown" data-countdown="2023/09/25 00:00:00"></div>
                       </div>
-                      <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
+                      <div class="info-right"><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
                         <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
                         <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
                         <div class="box-progress box-progress-small">
@@ -1103,7 +1103,7 @@
                       <div class="box-count">
                         <div class="deals-countdown" data-countdown="2023/09/25 00:00:00"></div>
                       </div>
-                      <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
+                      <div class="info-right"><a class="color-brand-3 font-sm-bold" href="#">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
                         <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
                         <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2856.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
                         <div class="box-progress box-progress-small">
@@ -1127,7 +1127,7 @@
             </div>
           </div>
         </div>
-      </section>
+      </section> -->
       @if(count(products(1))>0)
       <section class="section-box pt-70">
         <div class="container">
@@ -1140,22 +1140,22 @@
             </div>
           </div>
           <div class="list-products-5">
-            @foreach(products(1) as $value)
+            @foreach(products(1,null,10) as $value)
             <div class="card-grid-style-3">
               <div class="card-grid-inner">
                 <div class="tools">
-                  <a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a>
+                  <!-- <a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a>
                   <a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a>
                   <a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a>
-                  <a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a>
+                  <a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a> -->
                 </div>
                 <div class="image-box">
                   <span class="label bg-brand-2">-12%</span>
                   <a href="{{route('product',$value->slug)}}">
-                    <img src="{{ url($value->item->featured_image) }}" alt="{{ $value->title }}">
+                    <img src="{{ $value->item->featured_image?$value->item->featured_image:'' }}" alt="{{ $value->title }}">
                   </a>
                 </div>
-                <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br>
+                <div class="info-right">
                 <a class="color-brand-3 font-sm-bold" href="{{route('product',$value->slug)}}">
                   {{ $value->title }}
                 </a>
@@ -1184,7 +1184,7 @@
             </div>
           </div>
           <div class="list-products-5">
-            @foreach(products(2) as $value)
+            @foreach(products(2,null,10) as $value)
             <div class="card-grid-style-3">
               <div class="card-grid-inner">
                 <div class="tools">
@@ -1195,12 +1195,12 @@
                 </div>
                 <div class="image-box">
                   <span class="label bg-brand-2">-12%</span>
-                  <a href="shop-single-product.html">
-                    <img src="{{ url('assets/frontend/images/page/homepage1/imgsp3.png') }}" alt="Ecom">
+                  <a href="{{route('product',$value->slug)}}">
+                    <img src="{{ $value->item->featured_image?$value->item->featured_image:'' }}" alt="{{ $value->title }}">
                   </a>
                 </div>
-                <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br>
-                <a class="color-brand-3 font-sm-bold" href="shop-single-product.html">
+                <div class="info-right">
+                <a class="color-brand-3 font-sm-bold" href="{{route('product',$value->slug)}}">
                   {{ $value->title }}
                 </a>
                   <div class="price-info">
@@ -1222,7 +1222,7 @@
               <div class="bg-4 box-bdrd-4 bg-headphone"><span class="font-md color-brand-3">Headphone</span>
                 <h4 class="font-32 color-gray-1000 mb-10 mt-5">Rockez 547</h4>
                 <p class="color-brand-1 font-sm">MUSIC EVERYWHERE<br class="d-none d-lg-block">ANYTIME</p>
-                <div class="mt-35"><a class="btn btn-brand-2 btn-arrow-right" href="shop-grid.html">Shop Now</a></div>
+                <div class="mt-35"><a class="btn btn-brand-2 btn-arrow-right" href="{{ route('page','products') }}">Shop Now</a></div>
               </div>
             </div>
             <div class="col-lg-5 col-md-6 col-sm-6 mb-20">
@@ -1234,12 +1234,13 @@
             <div class="col-lg-4 col-md-6 col-sm-6 mb-20">
               <div class="bg-5 box-bdrd-4 bg-ipad text-center"><span class="font-sm color-brand-3">New Arrivals</span>
                 <h4 class="font-xl color-gray-1000">Certified Deals On<br class="d-none d-lg-block"><span class="color-brand-1">Surface Pro</span> 2022</h4>
-                <div class="mt-15"><a class="btn btn-brand-2 btn-arrow-right" href="shop-grid.html">Shop Now</a></div>
+                <div class="mt-15"><a class="btn btn-brand-2 btn-arrow-right" href="{{ route('page','products') }}">Shop Now</a></div>
               </div>
             </div>
           </div>
         </div>
       </section>
+      
       <section class="section-box mt-50">
         <div class="container">
           <div class="row">
@@ -1252,96 +1253,34 @@
                   <div class="swiper-button-prev swiper-button-prev-group-1"></div>
                 </div>
               </div>
-              <div class="box-swiper">
-                <div class="swiper-container swiper-group-1">
-                  <div class="swiper-wrapper pt-5">
-                    <div class="swiper-slide">
-                      <div class="row">
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                          <div class="card-grid-style-2">
-                            <div class="image-box"><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp2.png') }}" alt="Ecom"></a></div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">2022 Apple iMac with Retina 5K Display 8GB RAM, 256GB SSD</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                          <div class="card-grid-style-2">
-                            <div class="image-box"><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp3.png') }}" alt="Ecom"></a></div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">Bose Sport Earbuds True Wireless Bluetooth Headphones</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                          <div class="card-grid-style-2">
-                            <div class="image-box"><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp4.png') }}" alt="Ecom"></a></div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">ASUS VivoBook 15.6&quot; 1080p PC Laptops, Intel Core i3</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                          <div class="card-grid-style-2">
-                            <div class="image-box"><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp5.png') }}" alt="Ecom"></a></div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">Apple Watch Series 7 GPS + Cellular, 41mm Midnight</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                          <div class="card-grid-style-2">
-                            <div class="image-box"><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp6.png') }}" alt="Ecom"></a></div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">Hisense 43&quot; Class 4K UHD LED XClass Smart TV HDR</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                          <div class="card-grid-style-2">
-                            <div class="image-box"><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp7.png') }}" alt="Ecom"></a></div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">Chromecast with Google TV - Streaming Entertainment</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                          <div class="card-grid-style-2">
-                            <div class="image-box"><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp2.png') }}" alt="Ecom"></a></div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">SAMSUNG Galaxy Tab A7 Lite, 8.7&quot; Tablet 32GB</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                          <div class="card-grid-style-2">
-                            <div class="image-box"><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp3.png') }}" alt="Ecom"></a></div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">Apple AirPods Pro with MagSafe Charging Case</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                          <div class="card-grid-style-2">
-                            <div class="image-box"><a href="shop-single-product.html"><img src="{{ url('assets/frontend/images/page/homepage1/imgsp4.png') }}" alt="Ecom"></a></div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-sm-bold" href="shop-single-product.html">Razer Power Up Gaming Bundle V2 - Cynosa Lite</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500">(65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
+              <div class="list-products-5">
+                @foreach(products(null,null,15) as $value)
+                  <div class="card-grid-style-3">
+                    <div class="card-grid-inner">
+                      <div class="tools">
+                        <a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a>
+                        <a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a>
+                        <a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a>
+                        <a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a>
+                      </div>
+                      <div class="image-box">
+                        <span class="label bg-brand-2">-12%</span>
+                        <a href="{{route('product',$value->slug)}}">
+                          <img src="{{ $value->item->featured_image?$value->item->featured_image:'' }}" alt="{{ $value->title }}">
+                        </a>
+                      </div>
+                      <div class="info-right">
+                      <a class="color-brand-3 font-sm-bold" href="{{route('product',$value->slug)}}">
+                        {{ $value->title }}
+                      </a>
+                        <div class="price-info">
+                          <strong class="font-lg-bold color-brand-3 price-main">₹{{ $value->getLowestPrice() }}</strong>
+                          <span class="color-gray-500 price-line">₹{{ $value->mrp }}</span>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
+                @endforeach
               </div>
             </div>
           </div>
@@ -1417,6 +1356,7 @@
           </div>
         </div>
       </section>
+
       <section class="section-box bg-gray-50 pt-50 pb-50 mt-50">
         <div class="container">
           <div class="head-main bd-gray-200">
@@ -1871,210 +1811,7 @@
           </div>
         </div>
       </section>
-      <section class="section-box mt-50">
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-3 col-md-6 col-sm-12">
-              <div class="box-slider-item">
-                <div class="head">
-                  <h5>Best seller</h5>
-                </div>
-                <div class="content-slider">
-                  <div class="box-swiper">
-                    <div class="swiper-container swiper-best-seller">
-                      <div class="swiper-wrapper pt-5">
-                        <div class="swiper-slide">
-                          <div class="card-grid-style-2 card-grid-none-border hover-up">
-                            <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product-2.html"><img src="{{ url('assets/frontend/images/page/homepage2/camera.png') }}" alt="Ecom"></a>
-                            </div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Razer</span><br><a class="color-brand-3 font-xs-bold" href="shop-single-product-2.html">Razer Power Up Gaming Bundle V2 - Cynosa Lite</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                          <div class="card-grid-style-2 card-grid-none-border hover-up">
-                            <div class="image-box"><a href="shop-single-product-2.html"><img src="{{ url('assets/frontend/images/page/homepage2/clock.png') }}" alt="Ecom"></a>
-                            </div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-xs-bold" href="shop-single-product-2.html">Apple AirPods Pro with MagSafe Charging Case</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                          <div class="card-grid-style-2 card-grid-none-border hover-up">
-                            <div class="image-box"><a href="shop-single-product-2.html"><img src="{{ url('assets/frontend/images/page/homepage2/airpod.png') }}" alt="Ecom"></a>
-                            </div>
-                            <div class="info-right"><span class="font-xs color-gray-500">SAMSUNG</span><br><a class="color-brand-3 font-xs-bold" href="shop-single-product-2.html">SAMSUNG Galaxy Tab A7 Lite, 8.7&quot; Tablet 32GB</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="swiper-slide">
-                          <div class="card-grid-style-2 card-grid-none-border hover-up">
-                            <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product-2.html"><img src="{{ url('assets/frontend/images/page/homepage2/airpod.png') }}" alt="Ecom"></a>
-                            </div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Razer</span><br><a class="color-brand-3 font-xs-bold" href="shop-single-product-2.html">Razer Power Up Gaming Bundle V2 - Cynosa Lite</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                          <div class="card-grid-style-2 card-grid-none-border hover-up">
-                            <div class="image-box"><a href="shop-single-product-2.html"><img src="{{ url('assets/frontend/images/page/homepage2/camera.png') }}" alt="Ecom"></a>
-                            </div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-xs-bold" href="shop-single-product-2.html">Apple AirPods Pro with MagSafe Charging Case</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                          <div class="card-grid-style-2 card-grid-none-border hover-up">
-                            <div class="image-box"><a href="shop-single-product-2.html"><img src="{{ url('assets/frontend/images/page/homepage2/clock.png') }}" alt="Ecom"></a>
-                            </div>
-                            <div class="info-right"><span class="font-xs color-gray-500">SAMSUNG</span><br><a class="color-brand-3 font-xs-bold" href="shop-single-product-2.html">SAMSUNG Galaxy Tab A7 Lite, 8.7&quot; Tablet 32GB</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="swiper-button-next swiper-button-next-style-2 swiper-button-next-bestseller"></div>
-                    <div class="swiper-button-prev swiper-button-prev-style-2 swiper-button-prev-bestseller"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-12">
-              <div class="box-slider-item">
-                <div class="head">
-                  <h5>Featured products</h5>
-                </div>
-                <div class="content-slider">
-                  <div class="box-swiper">
-                    <div class="swiper-container swiper-featured">
-                      <div class="swiper-wrapper pt-5">
-                        <div class="swiper-slide">
-                          <div class="card-grid-style-2 card-grid-none-border hover-up">
-                            <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product-2.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-1.png') }}" alt="Ecom"></a>
-                            </div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Lenovo</span><br><a class="color-brand-3 font-xs-bold" href="shop-single-product-2.html">Lenovo Legion 5i 15.6&quot; Laptop, Intel Core i5</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                          <div class="card-grid-style-2 card-grid-none-border hover-up">
-                            <div class="image-box"><a href="shop-single-product-2.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-2.png') }}" alt="Ecom"></a>
-                            </div>
-                            <div class="info-right"><span class="font-xs color-gray-500">LG</span><br><a class="color-brand-3 font-xs-bold" href="shop-single-product-2.html">LG 65&quot; Class 4K UHD Smart TV OLED A1 Series</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                          <div class="card-grid-style-2 card-grid-none-border hover-up">
-                            <div class="image-box"><a href="shop-single-product-2.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-3.png') }}" alt="Ecom"></a>
-                            </div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Chromecast</span><br><a class="color-brand-3 font-xs-bold" href="shop-single-product-2.html">Chromecast with Google TV - Streaming Entertainment</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="swiper-button-next swiper-button-next-style-2 swiper-button-next-featured"></div>
-                    <div class="swiper-button-prev swiper-button-prev-style-2 swiper-button-prev-featured"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-12">
-              <div class="box-slider-item">
-                <div class="head">
-                  <h5>Most viewed</h5>
-                </div>
-                <div class="content-slider">
-                  <div class="box-swiper">
-                    <div class="swiper-container swiper-mostviewed">
-                      <div class="swiper-wrapper pt-5">
-                        <div class="swiper-slide">
-                          <div class="card-grid-style-2 card-grid-none-border hover-up">
-                            <div class="image-box"><a href="shop-single-product-2.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-4.png') }}" alt="Ecom"></a>
-                            </div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-xs-bold" href="shop-single-product-2.html">2022 Apple 10.9-inch iPad Air Wi-Fi 64GB - Silver</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                          <div class="card-grid-style-2 card-grid-none-border hover-up">
-                            <div class="image-box"><a href="shop-single-product-2.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-6.png') }}" alt="Ecom"></a>
-                            </div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Hisense</span><br><a class="color-brand-3 font-xs-bold" href="shop-single-product-2.html">Hisense 43&quot; Class 4K UHD LED XClass Smart TV HDR</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                          <div class="card-grid-style-2 card-grid-none-border hover-up">
-                            <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product-2.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-7.png') }}" alt="Ecom"></a>
-                            </div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br><a class="color-brand-3 font-xs-bold" href="shop-single-product-2.html">Apple Watch Series 7 GPS + Cellular, 41mm Midnight</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="swiper-button-next swiper-button-next-style-2 swiper-button-next-mostviewed"></div>
-                    <div class="swiper-button-prev swiper-button-prev-style-2 swiper-button-prev-mostviewed"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-12">
-              <div class="box-slider-item">
-                <div class="head">
-                  <h5>Trending</h5>
-                </div>
-                <div class="content-slider">
-                  <div class="box-swiper">
-                    <div class="swiper-container swiper-trending">
-                      <div class="swiper-wrapper pt-5">
-                        <div class="swiper-slide">
-                          <div class="card-grid-style-2 card-grid-none-border hover-up">
-                            <div class="image-box"><a href="shop-single-product-2.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-8.png') }}" alt="Ecom"></a>
-                            </div>
-                            <div class="info-right"><span class="font-xs color-gray-500">ASUS</span><br><a class="color-brand-3 font-xs-bold" href="shop-single-product-2.html">ASUS VivoBook 15.6&quot; 1080p PC Laptops, Intel Core i3</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                          <div class="card-grid-style-2 card-grid-none-border hover-up">
-                            <div class="image-box"><span class="label bg-brand-2">-17%</span><a href="shop-single-product-2.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-5.png') }}" alt="Ecom"></a>
-                            </div>
-                            <div class="info-right"><span class="font-xs color-gray-500">MSI</span><br><a class="color-brand-3 font-xs-bold" href="shop-single-product-2.html">MSI Optix G272 27&quot; Full HD LED Gaming LCD Monitor</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                          <div class="card-grid-style-2 card-grid-none-border hover-up">
-                            <div class="image-box"><a href="shop-single-product-2.html"><img src="{{ url('assets/frontend/images/page/homepage2/cat-img-9.png') }}" alt="Ecom"></a>
-                            </div>
-                            <div class="info-right"><span class="font-xs color-gray-500">Ultra</span><br><a class="color-brand-3 font-xs-bold" href="shop-single-product-2.html">RCA 43&quot; Class 4K Ultra HD (2160P) HDR Roku Smart</a>
-                              <div class="rating"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
-                              <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$2556.3</strong><span class="color-gray-500 price-line">$3225.6</span></div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="swiper-button-next swiper-button-next-style-2 swiper-button-next-trending"></div>
-                    <div class="swiper-button-prev swiper-button-prev-style-2 swiper-button-prev-trending"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+
       <section class="section-box mt-50">
         <div class="container">       
           <div class="text-center mt-30"><a href="shop-single-product-3.html"><img src="{{ url('assets/frontend/images/page/homepage2/banner-ads.png') }}" alt="Ecom"></a></div>

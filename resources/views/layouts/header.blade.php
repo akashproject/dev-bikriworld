@@ -62,7 +62,7 @@
                       @endforeach
                     </ul>
                   </li>
-                  <li> <a href="/buy-refurbished-items"> Buy Gadget</a></li>
+                  <li> <a href="/products"> Buy Gadget</a></li>
                 </ul>
               </nav>
               <div class="burger-icon burger-icon-white"><span class="burger-icon-top"></span><span class="burger-icon-mid"></span><span class="burger-icon-bottom"></span></div>
