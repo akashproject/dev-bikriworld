@@ -35,14 +35,29 @@ class IndexController extends Controller
         $mobile = $request->mobile;
         $user = User::where('mobile', $mobile)->first();
 
-        // If user does not exist and name wasn't provided yet
-        if (!$user && !$request->filled('name')) {
+        // If user does not exist and either name or email wasn't provided yet
+        if (!$user && (!$request->filled('name') || !$request->filled('email'))) {
             return response()->json([
                 'success' => true,
                 'exists' => false,
                 'step' => 1,
-                'message' => 'Mobile number not registered. Please enter your Full Name.'
+                'message' => 'Mobile number not registered. Please enter your Full Name and Email Address.'
             ]);
+        }
+
+        // If user is new and email is provided, validate email format and check uniqueness
+        if (!$user && $request->filled('email')) {
+            $request->validate([
+                'email' => 'required|email',
+            ]);
+
+            $existingEmailUser = User::where('email', $request->email)->where('mobile', '!=', $mobile)->first();
+            if ($existingEmailUser && !empty($existingEmailUser->mobile)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'This email address is already associated with another mobile number.'
+                ], 422);
+            }
         }
 
         // Store OTP details in session (Default OTP is 1234)
@@ -51,6 +66,7 @@ class IndexController extends Controller
             'otp_code' => $otp,
             'otp_mobile' => $mobile,
             'otp_name' => $request->name ?? null,
+            'otp_email' => $request->email ?? null,
         ]);
 
         return response()->json([
@@ -93,16 +109,36 @@ class IndexController extends Controller
             ]);
         }
 
-        // If user doesn't exist, register with name and role Customer
+        // If user doesn't exist, register with name, email and role Customer
         $name = $request->filled('name') ? $request->name : session('otp_name', 'Customer');
-        $emailPlaceholder = $request->mobile . '@bikriworld.local';
+        $email = $request->filled('email') ? $request->email : session('otp_email');
+        if (empty($email)) {
+            $email = $request->mobile . '@bikriworld.local';
+        }
 
-        $user = User::create([
-            'name' => $name,
-            'mobile' => $request->mobile,
-            'email' => $emailPlaceholder,
-            'password' => bcrypt(Str::random(16)),
-        ]);
+        $existingUserWithEmail = User::where('email', $email)->first();
+        if ($existingUserWithEmail) {
+            if (empty($existingUserWithEmail->mobile)) {
+                $existingUserWithEmail->mobile = $request->mobile;
+                if ($name && $name !== 'Customer') {
+                    $existingUserWithEmail->name = $name;
+                }
+                $existingUserWithEmail->save();
+                $user = $existingUserWithEmail;
+            } else {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'This email address is already linked with another account.'
+                ], 422);
+            }
+        } else {
+            $user = User::create([
+                'name' => $name,
+                'mobile' => $request->mobile,
+                'email' => $email,
+                'password' => bcrypt(Str::random(16)),
+            ]);
+        }
 
         // Assign role 'Customer'
         try {

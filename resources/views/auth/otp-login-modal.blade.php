@@ -47,7 +47,16 @@
             <span class="input-icon"><i class="fi-rs-user font-lg"></i></span>
             <input class="form-control form-control-otp" id="user-name-input" name="name" type="text" placeholder="Enter your full name">
           </div>
-          <small class="text-muted mt-5 d-block font-xs"><i class="fi-rs-info"></i> Mobile number not registered. Please enter your full name to continue.</small>
+        </div>
+
+        <!-- Email Address Input (Initially Hidden, Required after Full Name if Mobile does NOT exist) -->
+        <div class="form-group mb-20 d-none" id="modal_email_group">
+          <label class="form-label font-sm font-bold color-gray-900 mb-5" for="user-email-input">Email Address *</label>
+          <div class="input-with-icon">
+            <span class="input-icon"><i class="fi-rs-envelope font-lg"></i></span>
+            <input class="form-control form-control-otp" id="user-email-input" name="email" type="email" placeholder="Enter your email address">
+          </div>
+          <small class="text-muted mt-5 d-block font-xs"><i class="fi-rs-info"></i> Mobile number not registered. Please enter your full name and email to continue.</small>
         </div>
 
         <div class="form-group mb-15">
@@ -424,7 +433,9 @@ label.error {
 
       // Reset Fields
       $('#modal_name_group').addClass('d-none');
+      $('#modal_email_group').addClass('d-none');
       $('#user-name-input').val('');
+      $('#user-email-input').val('');
       $('#user-login-input').val('');
       $('.otp-digit-field').val('').removeClass('filled error');
       $('#modal_otp_val').val('');
@@ -475,6 +486,12 @@ label.error {
               return !$('#modal_name_group').hasClass('d-none');
             },
             minlength: 2
+          },
+          email: {
+            required: function() {
+              return !$('#modal_email_group').hasClass('d-none');
+            },
+            email: true
           }
         },
         messages: {
@@ -485,6 +502,10 @@ label.error {
           name: {
             required: "Full name is required for registration.",
             minlength: "Name must be at least 2 characters."
+          },
+          email: {
+            required: "Email address is required for registration.",
+            email: "Please enter a valid email address."
           }
         }
       });
@@ -501,10 +522,30 @@ label.error {
 
       var mobileVal = $('#user-login-input').val().trim();
       var nameVal = $('#user-name-input').val().trim();
+      var emailVal = $('#user-email-input').val().trim();
 
       if (!mobileVal || mobileVal.length !== 10) {
         showAlert('Please enter a valid 10-digit mobile number.', 'danger');
         return false;
+      }
+
+      if (!$('#modal_email_group').hasClass('d-none')) {
+        if (!nameVal) {
+          showAlert('Please enter your Full Name.', 'danger');
+          $('#user-name-input').focus();
+          return false;
+        }
+        if (!emailVal) {
+          showAlert('Please enter your Email Address.', 'danger');
+          $('#user-email-input').focus();
+          return false;
+        }
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(emailVal)) {
+          showAlert('Please enter a valid Email Address.', 'danger');
+          $('#user-email-input').focus();
+          return false;
+        }
       }
 
       var $btn = $(this);
@@ -518,7 +559,8 @@ label.error {
         data: {
           _token: "{{ csrf_token() }}",
           mobile: mobileVal,
-          name: nameVal
+          name: nameVal,
+          email: emailVal
         },
         dataType: 'json',
         success: function(res) {
@@ -527,11 +569,16 @@ label.error {
           $btn.find('.btn-spinner').addClass('d-none');
 
           if (res.success) {
-            // Mobile does not exist & Name not filled yet
-            if (res.exists === false && !nameVal) {
+            // Mobile does not exist & Name/Email not filled yet
+            if (res.exists === false && (!nameVal || !emailVal)) {
               $('#modal_name_group').removeClass('d-none').hide().slideDown(200);
-              $('#user-name-input').focus();
-              showAlert('Mobile number not registered. Please enter your Full Name to continue.', 'info');
+              $('#modal_email_group').removeClass('d-none').hide().slideDown(200);
+              if (!nameVal) {
+                $('#user-name-input').focus();
+              } else {
+                $('#user-email-input').focus();
+              }
+              showAlert('Mobile number not registered. Please enter your Full Name and Email Address to continue.', 'info');
               return;
             }
 
@@ -650,6 +697,7 @@ label.error {
       var otpVal = $('#modal_otp_val').val().trim();
       var mobileVal = $('#user-login-input').val().trim();
       var nameVal = $('#user-name-input').val().trim();
+      var emailVal = $('#user-email-input').val().trim();
 
       if (otpVal.length !== 4) {
         $('.otp-digit-field').addClass('error');
@@ -672,7 +720,8 @@ label.error {
           _token: "{{ csrf_token() }}",
           mobile: mobileVal,
           otp: otpVal,
-          name: nameVal
+          name: nameVal,
+          email: emailVal
         },
         dataType: 'json',
         success: function(res) {
