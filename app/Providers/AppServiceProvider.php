@@ -32,14 +32,21 @@ class AppServiceProvider extends ServiceProvider
     {
         View::composer('*', function($view)
         {
-            $loggedInUser = Auth::user();
-            $view->with('loggedInUser', $loggedInUser);
+            try {
+                $loggedInUser = Auth::user();
+                $view->with('loggedInUser', $loggedInUser);
 
-            $media = Media::orderBy('created_at', 'desc')->get();
-            $view->with('media', $media);
+                $media = Media::orderBy('created_at', 'desc')->get();
+                $view->with('media', $media);
 
-            $this->cartItems = Cart::getEnrichedCart();
-            $view->with('cartItems', $this->cartItems);
+                $this->cartItems = Cart::getEnrichedCart();
+                $view->with('cartItems', $this->cartItems);
+            } catch (\Throwable $e) {
+                // Fallback gracefully if database is unreachable or during CLI/mail render
+                $view->with('loggedInUser', null);
+                $view->with('media', collect());
+                $view->with('cartItems', []);
+            }
         });
     }
 }

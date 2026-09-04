@@ -47,6 +47,11 @@ class OrderItem extends Model
         return $this->belongsTo(Variation::class);
     }
 
+    public function variant()
+    {
+        return $this->belongsTo(Variant::class, 'variation_id');
+    }
+
     public function scopeSuccess($query)
     {
         return $query->where('status', 'success');

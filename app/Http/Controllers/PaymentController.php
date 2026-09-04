@@ -8,7 +8,10 @@ use App\Models\OrderItem;
 use App\Models\Address;
 use App\Models\Cart;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use App\Mail\OrderInvoiceMail;
 
 class PaymentController extends Controller
 {
@@ -217,6 +220,7 @@ class PaymentController extends Controller
 
             // Update Order Items
             OrderItem::where('order_id', $order->id)->update(['status' => 'success']);
+            $this->invoice($order, $email);
 
             // Clear Cart Items from DB
             Cart::getCartItemsQuery()->delete();
@@ -258,7 +262,80 @@ class PaymentController extends Controller
      */
     public function orderSuccess($uuid)
     {
-        $order = Order::with(['orderItems.product', 'address', 'user'])->where('uuid', $uuid)->firstOrFail();
+        $order = Order::with(['orderItems.product', 'orderItems.variant', 'address', 'user'])->where('uuid', $uuid)->firstOrFail();
         return view('payment.success', compact('order'));
+    }
+
+    /**
+     * Dispatch Tax Invoice email to customer upon successful payment.
+     *
+     * @param Order $order
+     * @param string|null $fallbackEmail
+     * @return bool
+     */
+    public function invoice(Order $order, ?string $fallbackEmail = null): bool
+    {
+        try {
+            // Eager load order relationships if not already loaded
+            if ($order->exists) {
+                try {
+                    $order->loadMissing([
+                        'orderItems.product',
+                        'orderItems.variant',
+                        'address',
+                        'user',
+                        'coupon',
+                    ]);
+                } catch (\Throwable $e) {
+                    // Fallback to currently available relations
+                }
+            }
+
+            // Determine recipient email
+            $recipientEmail = $order->user->email 
+                ?? $order->address->email 
+                ?? $fallbackEmail 
+                ?? null;
+
+            if (empty($recipientEmail)) {
+                Log::warning("Order #{$order->order_id}: Customer email not found. Invoice email could not be sent.");
+                return false;
+            }
+
+            // Send Invoice Email via Laravel Mailable
+            Mail::to($recipientEmail)->send(new OrderInvoiceMail($order));
+
+            Log::info("Order #{$order->order_id}: Tax invoice email successfully sent to {$recipientEmail}.");
+            return true;
+        } catch (\Throwable $e) {
+            // Catch error and log so payment redirection is never interrupted
+            Log::error("Order #{$order->order_id}: Error sending invoice email: " . $e->getMessage(), [
+                'exception' => $e,
+            ]);
+            return false;
+        }
+    }
+
+    /**
+     * Display printable Tax Invoice in browser.
+     *
+     * @param string $uuid
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function viewInvoice(string $uuid)
+    {
+        $order = Order::with(['orderItems.product', 'orderItems.variant', 'address', 'user', 'coupon'])
+            ->where('uuid', $uuid)
+            ->firstOrFail();
+
+        $mailable = new OrderInvoiceMail($order);
+
+        return view('emails.invoice', [
+            'order' => $order,
+            'company' => $mailable->company,
+            'taxDetails' => $mailable->taxDetails,
+            'invoiceNumber' => $mailable->invoiceNumber,
+            'amountInWords' => $mailable->amountInWords,
+        ]);
     }
 }
