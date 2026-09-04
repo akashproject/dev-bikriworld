@@ -268,6 +268,7 @@ Route::post('/payment/success', [App\Http\Controllers\PaymentController::class, 
 Route::post('/payment/failure', [App\Http\Controllers\PaymentController::class, 'paymentFailure'])->name('payment.failure');
 Route::get('/order/success/{uuid}', [App\Http\Controllers\PaymentController::class, 'orderSuccess'])->name('order.success');
 Route::get('/order/invoice/{uuid}', [App\Http\Controllers\PaymentController::class, 'viewInvoice'])->name('order.invoice');
+Route::get('/order/invoice/{uuid}/download', [App\Http\Controllers\PaymentController::class, 'downloadInvoice'])->name('order.invoice.download');
 
 
 Route::get('/brand/{slug}', [App\Http\Controllers\CategoryController::class, 'view'])->name('brand');

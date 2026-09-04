@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use App\Mail\OrderInvoiceMail;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class PaymentController extends Controller
 {
@@ -320,10 +321,14 @@ class PaymentController extends Controller
      * Display printable Tax Invoice in browser.
      *
      * @param string $uuid
-     * @return \Illuminate\Contracts\View\View
+     * @return \Illuminate\Contracts\View\View|\Illuminate\Http\Response
      */
     public function viewInvoice(string $uuid)
     {
+        if (request()->has('download') && request()->get('download') == '1') {
+            return $this->downloadInvoice($uuid);
+        }
+
         $order = Order::with(['orderItems.product', 'orderItems.variant', 'address', 'user', 'coupon'])
             ->where('uuid', $uuid)
             ->firstOrFail();
@@ -336,6 +341,38 @@ class PaymentController extends Controller
             'taxDetails' => $mailable->taxDetails,
             'invoiceNumber' => $mailable->invoiceNumber,
             'amountInWords' => $mailable->amountInWords,
+            'isPdfDownload' => false,
         ]);
+    }
+
+    /**
+     * Generate and download Tax Invoice directly as a PDF file.
+     *
+     * @param string $uuid
+     * @return \Illuminate\Http\Response
+     */
+    public function downloadInvoice(string $uuid)
+    {
+        $order = Order::with(['orderItems.product', 'orderItems.variant', 'address', 'user', 'coupon'])
+            ->where('uuid', $uuid)
+            ->firstOrFail();
+
+        $mailable = new OrderInvoiceMail($order);
+
+        $pdf = Pdf::loadView('emails.invoice', [
+            'order' => $order,
+            'company' => $mailable->company,
+            'taxDetails' => $mailable->taxDetails,
+            'invoiceNumber' => $mailable->invoiceNumber,
+            'amountInWords' => $mailable->amountInWords,
+            'isPdfDownload' => true,
+        ]);
+
+        $pdf->setPaper('a4', 'portrait');
+
+        $cleanOrderId = preg_replace('/[^a-zA-Z0-9_-]/', '', $order->order_id);
+        $filename = "Tax-Invoice-{$cleanOrderId}.pdf";
+
+        return $pdf->download($filename);
     }
 }

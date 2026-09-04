@@ -54,18 +54,25 @@
             <td align="center" style="padding: 10px 12px;">
 
                 <!-- Preheader / Top Utility Bar -->
+                @if(!($isPdfDownload ?? false))
                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 680px; margin-bottom: 12px;" class="no-print">
                     <tr>
                         <td align="left" style="font-size: 12px; color: #64748b;">
                             Official E-Commerce Tax Invoice &amp; Order Confirmation
                         </td>
                         <td align="right" style="font-size: 12px; color: #64748b;">
+                            @if(Route::has('order.invoice.download'))
+                                <a href="{{ route('order.invoice.download', $order->uuid) }}" style="display: inline-block; background-color: #0284c7; color: #ffffff; padding: 5px 12px; border-radius: 5px; font-weight: 600; text-decoration: none; margin-right: 8px;">
+                                    &#128190; Save PDF Invoice
+                                </a>
+                            @endif
                             @if(Route::has('order.invoice'))
-                                <a href="{{ route('order.invoice', $order->uuid) }}" target="_blank" style="color: #2563eb; font-weight: 600; text-decoration: none;">View / Print in Browser &rarr;</a>
+                                <a href="{{ route('order.invoice', $order->uuid) }}" target="_blank" style="color: #2563eb; font-weight: 600; text-decoration: none;">View in Browser &rarr;</a>
                             @endif
                         </td>
                     </tr>
                 </table>
+                @endif
 
                 <!-- Main Invoice Card -->
                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" class="invoice-card" style="max-width: 680px; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); border: 1px solid #e2e8f0;">
@@ -395,7 +402,7 @@
                                         <div style="padding: 12px; border: 1px dashed #cbd5e1; border-radius: 8px; display: inline-block; min-width: 170px; background-color: #ffffff;">
                                             <div style="font-size: 10px; color: #94a3b8; margin-bottom: 24px;">Digitally Authenticated by:</div>
                                             <div style="font-size: 12px; font-weight: 800; color: #0f172a; text-transform: uppercase;">
-                                                {{ $company['name'] ?? 'Bikriworld' }}
+                                                {{ 'Bikriworld' }}
                                             </div>
                                             <div style="font-size: 10px; color: #64748b; font-weight: 600;">
                                                 Authorized Signatory
@@ -410,16 +417,21 @@
                     <!-- Call To Action & Footer -->
                     <tr>
                         <td style="padding: 24px 32px; text-align: center;" class="p-mobile">
+                            @if(!($isPdfDownload ?? false))
                             <div class="no-print" style="margin-bottom: 20px;">
-                                @if(Route::has('order.invoice'))
-                                    <a href="{{ route('order.invoice', $order->uuid) }}" target="_blank" style="display: inline-block; background-color: #0284c7; color: #ffffff; font-size: 13px; font-weight: 700; padding: 12px 26px; border-radius: 8px; text-decoration: none; margin-right: 8px; margin-bottom: 8px;">
-                                        &#128438; Print / Save PDF Invoice
+                                @if(Route::has('order.invoice.download'))
+                                    <a href="{{ route('order.invoice.download', $order->uuid) }}" style="display: inline-block; background-color: #0284c7; color: #ffffff; font-size: 13px; font-weight: 700; padding: 12px 24px; border-radius: 8px; text-decoration: none; margin-right: 8px; margin-bottom: 8px; box-shadow: 0 2px 5px rgba(2, 132, 199, 0.3);">
+                                        &#128190; Save PDF Invoice
                                     </a>
                                 @endif
-                                <a href="{{ config('app.url', '/') }}" target="_blank" style="display: inline-block; background-color: #f1f5f9; color: #334155; font-size: 13px; font-weight: 600; padding: 12px 22px; border-radius: 8px; text-decoration: none; border: 1px solid #cbd5e1; margin-bottom: 8px;">
+                                <a href="javascript:window.print()" style="display: inline-block; background-color: #0f172a; color: #ffffff; font-size: 13px; font-weight: 700; padding: 12px 22px; border-radius: 8px; text-decoration: none; margin-right: 8px; margin-bottom: 8px;">
+                                    &#128438; Print Invoice
+                                </a>
+                                <a href="{{ config('app.url', '/') }}" target="_blank" style="display: inline-block; background-color: #f1f5f9; color: #334155; font-size: 13px; font-weight: 600; padding: 12px 20px; border-radius: 8px; text-decoration: none; border: 1px solid #cbd5e1; margin-bottom: 8px;">
                                     Continue Shopping &rarr;
                                 </a>
                             </div>
+                            @endif
 
                             <div style="font-size: 11px; color: #94a3b8; line-height: 1.6;">
                                 Need help with this order? Contact our support team at <a href="mailto:{{ $company['email'] }}" style="color: #64748b; font-weight: 600;">{{ $company['email'] }}</a> or call <strong>{{ $company['phone'] }}</strong>.<br>
