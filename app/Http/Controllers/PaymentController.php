@@ -128,10 +128,21 @@ class PaymentController extends Controller
             ]);
         }
 
-        // PayU Gateway Parameters
-        $merchantKey = config('payu.merchant_key', 'nQFVLU');
-        $salt = config('payu.salt', '7SAHgQflu1TMasjQJxWqI8SBQtphXuqo');
-        $actionUrl = config('payu.action_url', 'https://test.payu.in/_payment');
+        // PayU Gateway Parameters (from Admin Settings with config fallback)
+        $themeMerchantKey = get_theme_setting('merchant_key');
+        $merchantKey = (!empty($themeMerchantKey) && $themeMerchantKey !== 'null') 
+            ? $themeMerchantKey 
+            : config('payu.merchant_key', 'nQFVLU');
+
+        $themeSalt = get_theme_setting('salt');
+        $salt = (!empty($themeSalt) && $themeSalt !== 'null') 
+            ? $themeSalt 
+            : config('payu.salt', '3LciQ6nTcVgG4p1RKxhBERuFaMoiGwDG');
+
+        $themeActionUrl = get_theme_setting('action_url');
+        $actionUrl = (!empty($themeActionUrl) && $themeActionUrl !== 'null') 
+            ? $themeActionUrl 
+            : config('payu.action_url', 'https://secure.payu.in/_payment');
 
         $amountFormatted = number_format($totalAmount, 2, '.', '');
         $productInfo = "Order #" . $orderTxnId;
@@ -185,8 +196,15 @@ class PaymentController extends Controller
     {
         $data = $request->all();
 
-        $merchantKey = config('payu.merchant_key', 'JPbcuh');
-        $salt = config('payu.salt', 'qB3sv123');
+        $themeMerchantKey = get_theme_setting('merchant_key');
+        $merchantKey = (!empty($themeMerchantKey) && $themeMerchantKey !== 'null') 
+            ? $themeMerchantKey 
+            : config('payu.merchant_key', 'JPbcuh');
+
+        $themeSalt = get_theme_setting('salt');
+        $salt = (!empty($themeSalt) && $themeSalt !== 'null') 
+            ? $themeSalt 
+            : config('payu.salt', 'qB3sv123');
 
         $txnid = $data['txnid'] ?? null;
         $status = $data['status'] ?? null;

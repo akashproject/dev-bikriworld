@@ -83,10 +83,10 @@ class ProductController extends Controller
                 'slug' => 'required|string',
                 'status' => 'required|string',
             ]);
-            if (!Product::create($data)) {
+            if (!$product = Product::create($data)) {
                 return redirect()->back()->withErrors(['error' => 'Product not created!']);
             }
-            return redirect()->back()->with('message', 'Product created successfully!');
+            return redirect()->route('admin-view-product',$product->uuid);
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }

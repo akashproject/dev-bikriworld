@@ -62,6 +62,19 @@
 							class="nav-link"
 							role="tab"
 							data-bs-toggle="tab"
+							data-bs-target="#payment_settings"
+							aria-controls="payment_settings"
+							aria-selected="false"
+						>
+							<i class="tf-icons bx bx-credit-card"></i> Payment Setting
+						</button>
+					</li>
+					<li class="nav-item">
+						<button
+							type="button"
+							class="nav-link"
+							role="tab"
+							data-bs-toggle="tab"
 							data-bs-target="#navs-pills-justified-seo"
 							aria-controls="navs-pills-justified-seo"
 							aria-selected="false"
@@ -294,6 +307,67 @@
 									<x-input
 										type="text"
 										name="youtube" id="youtube" placeholder="Enter YouTube Link Here" value="{{ (isset($settings['youtube']))?$settings['youtube']:'' }}"
+										autofocus
+									/>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="tab-pane fade" id="payment_settings" role="tabpanel">
+						<div class="card-body">
+							<div class="row">
+								<div class="mb-3 col-md-6">
+									<x-label for="merchant_key" class="text-left" value="{{ __('Merchant Key') }}" />
+									<x-input
+										type="text"
+										name="merchant_key"
+										id="merchant_key"
+										placeholder="Enter Merchant Key"
+										value="{{ (isset($settings['merchant_key'])) ? $settings['merchant_key'] : '' }}"
+										autofocus
+									/>
+								</div>
+								<div class="mb-3 col-md-6">
+									<x-label for="salt" class="text-left" value="{{ __('Salt') }}" />
+									<x-input
+										type="text"
+										name="salt"
+										id="salt"
+										placeholder="Enter Salt"
+										value="{{ (isset($settings['salt'])) ? $settings['salt'] : '' }}"
+										autofocus
+									/>
+								</div>
+								<div class="mb-3 col-md-6">
+									<x-label for="client_id" class="text-left" value="{{ __('Client ID') }}" />
+									<x-input
+										type="text"
+										name="client_id"
+										id="client_id"
+										placeholder="Enter Client ID"
+										value="{{ (isset($settings['client_id'])) ? $settings['client_id'] : '' }}"
+										autofocus
+									/>
+								</div>
+								<div class="mb-3 col-md-6">
+									<x-label for="client_secret" class="text-left" value="{{ __('Client Secret') }}" />
+									<x-input
+										type="text"
+										name="client_secret"
+										id="client_secret"
+										placeholder="Enter Client Secret"
+										value="{{ (isset($settings['client_secret'])) ? $settings['client_secret'] : '' }}"
+										autofocus
+									/>
+								</div>
+								<div class="mb-3 col-md-12">
+									<x-label for="action_url" class="text-left" value="{{ __('Action URL') }}" />
+									<x-input
+										type="text"
+										name="action_url"
+										id="action_url"
+										placeholder=""
+										value="{{ (isset($settings['action_url'])) ? $settings['action_url'] : '' }}"
 										autofocus
 									/>
 								</div>

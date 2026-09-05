@@ -7,12 +7,12 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'merchant_key' => env('PAYU_MERCHANT_KEY', 'nQFVLU'),
-    'salt' => env('PAYU_SALT', '7SAHgQflu1TMasjQJxWqI8SBQtphXuqo'),
-    'client_id' => '7ec43e52f500562f4975a8928f7e764b7a9b018bd394474475b7ec984110d697',
-    'client_secret' => 'ecfb01b59443049d06b0423f0c346133848d00428b7b4a7b5537fd3bdffd73c3',
-    'env' => env('PAYU_ENV', 'test'), // 'test' or 'production'
+    'merchant_key' => env('PAYU_MERCHANT_KEY', 'OjO3Fy'),
+    'salt' => env('PAYU_SALT', '3LciQ6nTcVgG4p1RKxhBERuFaMoiGwDG'),
+    'client_id' => 'abaf40e4c786ca2ad1469b45da69a3bc365ca08ad90ccc304db5ac937cea05ad',
+    'client_secret' => 'e3e9f40febace41d50bcd91ecf4132d1fbf074d2fb7a0a54d6e465bcc1710eb5',
+    'env' => env('PAYU_ENV', 'production'), // 'test' or 'production'
     'action_url' => env('PAYU_ENV', 'test') === 'production' 
-        ? 'https://secure.payu.in/_payment' 
+        ? 'https://secure.payu.in/_payment'
         : 'https://test.payu.in/_payment',
 ];
