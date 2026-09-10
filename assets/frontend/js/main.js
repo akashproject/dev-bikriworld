@@ -391,13 +391,13 @@
                     slidesPerView: 2
                 },
                 550: {
-                    slidesPerView: 2
+                    slidesPerView: 2.5
                 },
                 375: {
-                    slidesPerView: 1
+                    slidesPerView: 1.5
                 },
                 200: {
-                    slidesPerView: 1
+                    slidesPerView: 1.5
                 }
             }
         });
@@ -1140,15 +1140,15 @@ if ($(".mobile-header-wrapper-inner").length) {
 }
 
 /* Device Valuation Form Multi-Step Javascript Logic */
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     if (typeof jQuery === 'undefined') return;
     var $ = jQuery;
 
     // FAQ Accordion Toggle
-    $('.faq-item-question').on('click', function() {
+    $('.faq-item-question').on('click', function () {
         var card = $(this).closest('.faq-item-card');
         var answer = card.find('.faq-item-answer');
-        
+
         $('.faq-item-card').not(card).removeClass('active').find('.faq-item-answer').slideUp(250);
         card.toggleClass('active');
         answer.slideToggle(250);
@@ -1172,16 +1172,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Auto-open login modal if user was redirected back with an auth error
     if (!isLoggedIn && hasError) {
-        setTimeout(function() {
+        setTimeout(function () {
             handleFinalSubmit();
         }, 300);
     }
 
     // Handle Option Card selection enhancement
-    $('.option-card').on('click', function(e) {
+    $('.option-card').on('click', function (e) {
         var input = $(this).find('input');
         var type = input.attr('type');
-        
+
         if (type === 'radio') {
             // Uncheck other options of the same question
             var qName = input.attr('name');
@@ -1193,7 +1193,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Back Button Click
-    $('.btn-back').on('click', function() {
+    $('.btn-back').on('click', function () {
         if (currentStepIndex > 0) {
             currentStepIndex--;
             updateStepView(currentStepIndex);
@@ -1201,23 +1201,23 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Next / Get Exact Value Button Click
-    $('.btn-next').on('click', function() {
+    $('.btn-next').on('click', function () {
         var currentStep = $(steps[currentStepIndex]);
-        
+
         var questionIds = [];
         var answersGrouped = {};
         var isValid = true;
         var invalidQuestionName = "";
 
         // Collect and group selected options by question
-        currentStep.find('.single-question-wrapper').each(function() {
+        currentStep.find('.single-question-wrapper').each(function () {
             var qId = $(this).data('question-id');
             var qType = $(this).data('question-type');
             var qName = $(this).find('h5').text().trim();
             questionIds.push(qId);
 
             var selected = [];
-            $(this).find('input:checked').each(function() {
+            $(this).find('input:checked').each(function () {
                 selected.push($(this).val());
             });
 
@@ -1256,7 +1256,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 answers_grouped: answersGrouped
             },
             dataType: 'json',
-            success: function(response) {
+            success: function (response) {
                 nextBtn.prop('disabled', false).html(originalHtml);
                 if (response.success) {
                     // If it is the last step, submit form or handle login popup
@@ -1271,7 +1271,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     alert(response.message || 'Error saving answer. Please try again.');
                 }
             },
-            error: function(xhr, status, error) {
+            error: function (xhr, status, error) {
                 nextBtn.prop('disabled', false).html(originalHtml);
                 alert('An error occurred: ' + error);
             }
@@ -1281,7 +1281,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function updateStepView(index) {
         // Hide all steps
         steps.addClass('d-none').removeClass('active-step');
-        
+
         // Show current step
         var currentStep = $(steps[index]);
         currentStep.removeClass('d-none').addClass('active-step');
@@ -1314,7 +1314,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Hide old alert
         $('#step-error-alert').addClass('d-none');
-        
+
         // Scroll to card top smoothly
         window.scrollTo({ top: $('.questions-card').offset().top - 80, behavior: 'smooth' });
     }
@@ -1326,7 +1326,7 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
             // Set redirect destination after login
             sessionStorage.setItem('post_login_redirect', exactUrl);
-            
+
             // Trigger OTP Login Modal
             if (typeof $.magnificPopup !== 'undefined') {
                 $.magnificPopup.open({
@@ -1339,7 +1339,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     enableEscapeKey: false,
                     showCloseBtn: false,
                     callbacks: {
-                        open: function() {
+                        open: function () {
                             if (typeof resetOtpModal === 'function') resetOtpModal();
                             this.content.find('.mfp-close').hide();
                         }
@@ -1356,13 +1356,13 @@ document.addEventListener('DOMContentLoaded', function() {
     function updateSummaryWidget() {
         var container = $('#widget-conditions-list');
         if (container.length === 0) return;
-        
+
         container.empty();
 
         var selections = {};
 
         // Traverses all currently checked hidden options
-        $('input.hidden-input:checked').each(function() {
+        $('input.hidden-input:checked').each(function () {
             var wrapper = $(this).closest('.single-question-wrapper');
             var qName = wrapper.find('h5').text().trim();
             var aName = $(this).closest('.option-card').find('.option-title').text().trim();
@@ -1379,25 +1379,25 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-        keys.forEach(function(qName) {
+        keys.forEach(function (qName) {
             var answers = selections[qName];
             var itemHtml = '<div class="widget-condition-item">';
             itemHtml += '<span class="widget-condition-q">' + qName + '</span>';
-            
-            answers.forEach(function(ans) {
+
+            answers.forEach(function (ans) {
                 itemHtml += '<span class="widget-condition-ans">';
                 itemHtml += '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4" /></svg>';
                 itemHtml += ans;
                 itemHtml += '</span>';
             });
-            
+
             itemHtml += '</div>';
             container.append(itemHtml);
         });
     }
 
     // Bind change listener for inputs
-    $('input.hidden-input').on('change', function() {
+    $('input.hidden-input').on('change', function () {
         updateSummaryWidget();
     });
 

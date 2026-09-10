@@ -11787,8 +11787,10 @@ a:hover span {
   }
 
   .list-products-5 .card-grid-style-3 {
-    width: 100%;
+    width: 50%;
   }
+
+  .product-list-title {}
 
   .box-bought-together .box-product-bought .product-bought {
     padding: 5px;

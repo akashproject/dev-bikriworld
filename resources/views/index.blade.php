@@ -1128,7 +1128,7 @@
           </div>
         </div>
       </section> -->
-      @if(count(products(1))>0)
+      @if(count(products(1)) > 0)
       <section class="section-box pt-70">
         <div class="container">
           <div class="head-main">
@@ -1137,84 +1137,99 @@
                 <h3 class="mb-5">Buy Refurbished Mobiles </h3>
                 <p class="font-base color-gray-500">Special products in this month.</p>
               </div>
+              <div class="box-button-slider">
+                <div class="swiper-button-next swiper-button-next-group-5"></div>
+                <div class="swiper-button-prev swiper-button-prev-group-5"></div>
+              </div>
+              <div class="col-md-7 text-right"><a href="{{ route('refurbished-product-category','mobile') }}" >View all</a></div>
             </div>
           </div>
-          <div class="list-products-5">
-            @foreach(products(1,null,10) as $value)
-            <div class="card-grid-style-3">
-              <div class="card-grid-inner">
-                <div class="tools">
-                  <!-- <a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a>
-                  <a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a>
-                  <a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a>
-                  <a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a> -->
-                </div>
-                <div class="image-box">
-                  <span class="label bg-brand-2">-12%</span>
-                  <a href="{{route('product',$value->slug)}}">
-                    <img src="{{ $value->item->featured_image?$value->item->featured_image:'' }}" alt="{{ $value->title }}">
-                  </a>
-                </div>
-                <div class="info-right">
-                <a class="color-brand-3 font-sm-bold" href="{{route('product',$value->slug)}}">
-                  {{ $value->title }}
-                </a>
-                  <div class="price-info">
-                    <strong class="font-lg-bold color-brand-3 price-main">₹{{ $value->getLowestPrice() }}</strong>
-                    <span class="color-gray-500 price-line">₹{{ $value->mrp }}</span>
+        </div>
+        <div class="container mt-10">
+          <div class="box-swiper">
+            <div class="swiper-container swiper-group-5">
+              <div class="swiper-wrapper pt-5">
+                @foreach(products(1,null,10) as $value)
+                <div class="swiper-slide">
+                  <div class="card-grid-style-3">
+                    <div class="card-grid-inner">
+                      <div class="image-box">
+                        <a href="{{route('product',$value->slug)}}">
+                          <img src="{{ $value->item->featured_image?$value->item->featured_image:'' }}" alt="{{ $value->title }}">
+                        </a>
+                      </div>
+                      <div class="info-right">
+                      <a class="color-brand-3 font-sm-bold" href="{{route('product',$value->slug)}}">
+                        {{ substr($value->title,0,50) }}...
+                      </a>
+                        <div class="price-info">
+                          <strong class="font-lg-bold color-brand-3 price-main">₹{{ $value->getLowestPrice() }}</strong>
+                          <span class="color-gray-500 price-line">₹{{ $value->mrp }}</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
+                @endforeach
               </div>
             </div>
-            @endforeach
           </div>
         </div>
       </section>
       @endif
 
       @if(count(products(2))>0)
-      <section class="section-box pt-70">
+       <section class="section-box pt-70">
         <div class="container">
           <div class="head-main">
             <div class="row">
               <div class="col-xl-5 col-lg-5">
-                <h3 class="mb-5">Top Selling Laptop </h3>
+                <h3 class="mb-5">Buy Refurbished Laptops </h3>
                 <p class="font-base color-gray-500">Special products in this month.</p>
               </div>
+              <div class="box-button-slider">
+                <div class="swiper-button-next swiper-button-next-group-5"></div>
+                <div class="swiper-button-prev swiper-button-prev-group-5"></div>
+              </div>
+              <div class="col-md-7 text-right"><a href="{{ route('refurbished-product-category','mobile') }}" >View all</a></div>
             </div>
           </div>
-          <div class="list-products-5">
-            @foreach(products(2,null,10) as $value)
-            <div class="card-grid-style-3">
-              <div class="card-grid-inner">
-                <div class="tools">
-                  <a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a>
-                  <a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a>
-                  <a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a>
-                  <a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a>
-                </div>
-                <div class="image-box">
-                  <span class="label bg-brand-2">-12%</span>
-                  <a href="{{route('product',$value->slug)}}">
-                    <img src="{{ $value->item->featured_image?$value->item->featured_image:'' }}" alt="{{ $value->title }}">
-                  </a>
-                </div>
-                <div class="info-right">
-                <a class="color-brand-3 font-sm-bold" href="{{route('product',$value->slug)}}">
-                  {{ $value->title }}
-                </a>
-                  <div class="price-info">
-                    <strong class="font-lg-bold color-brand-3 price-main">₹{{ $value->getLowestPrice() }}</strong>
-                    <span class="color-gray-500 price-line">₹{{ $value->mrp }}</span>
+        </div>
+        <div class="container mt-10">
+          <div class="box-swiper">
+            <div class="swiper-container swiper-group-5">
+              <div class="swiper-wrapper pt-5">
+                @foreach(products(2,null,10) as $value)
+                <div class="swiper-slide">
+                  <div class="card-grid-style-3">
+                    <div class="card-grid-inner">
+                      <div class="tools">
+                      </div>
+                      <div class="image-box">
+                        <a href="{{route('product',$value->slug)}}">
+                          <img src="{{ $value->item->featured_image?$value->item->featured_image:'' }}" alt="{{ $value->title }}">
+                        </a>
+                      </div>
+                      <div class="info-right">
+                      <a class="color-brand-3 font-sm-bold" href="{{route('product',$value->slug)}}">
+                        {{ substr($value->title,0,50) }}...
+                      </a>
+                        <div class="price-info">
+                          <strong class="font-lg-bold color-brand-3 price-main">₹{{ $value->getLowestPrice() }}</strong>
+                          <span class="color-gray-500 price-line">₹{{ $value->mrp }}</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
+                @endforeach
               </div>
             </div>
-            @endforeach
           </div>
         </div>
       </section>
       @endif
+
       <section class="section-box pt-50">
         <div class="container">
           <div class="row">
@@ -1257,21 +1272,14 @@
                 @foreach(products(null,null,15) as $value)
                   <div class="card-grid-style-3">
                     <div class="card-grid-inner">
-                      <div class="tools">
-                        <a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a>
-                        <a class="btn btn-wishlist btn-tooltip mb-10" href="shop-wishlist.html" aria-label="Add To Wishlist"></a>
-                        <a class="btn btn-compare btn-tooltip mb-10" href="shop-compare.html" aria-label="Compare"></a>
-                        <a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a>
-                      </div>
                       <div class="image-box">
-                        <span class="label bg-brand-2">-12%</span>
                         <a href="{{route('product',$value->slug)}}">
                           <img src="{{ $value->item->featured_image?$value->item->featured_image:'' }}" alt="{{ $value->title }}">
                         </a>
                       </div>
                       <div class="info-right">
-                      <a class="color-brand-3 font-sm-bold" href="{{route('product',$value->slug)}}">
-                        {{ $value->title }}
+                      <a class="color-brand-3 font-sm-bold product-list-title" href="{{route('product',$value->slug)}}">
+                        {{ substr($value->title,0,50) }}...
                       </a>
                         <div class="price-info">
                           <strong class="font-lg-bold color-brand-3 price-main">₹{{ $value->getLowestPrice() }}</strong>
