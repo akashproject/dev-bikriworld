@@ -174,13 +174,24 @@ class ProductController extends Controller
             'variants' => function ($query) {
                 $query->where('status', '1');
             }
-        ])->paginate(50)->withQueryString();
+        ])->paginate(16)->withQueryString();
 
         // Calculate out-of-stock flag (true if every variation has stock <= 0 or no active variations exist)
         $products->getCollection()->transform(function ($product) {
             $product->is_out_of_stock = $product->isOutOfStock();
             return $product;
         });
+
+        if ($request->ajax() || $request->wantsJson() || $request->has('ajax')) {
+            return response()->json([
+                'success' => true,
+                'html' => view('product._items', compact('products'))->render(),
+                'hasMorePages' => $products->hasMorePages(),
+                'nextPageUrl' => $products->nextPageUrl(),
+                'currentPage' => $products->currentPage(),
+                'total' => $products->total(),
+            ]);
+        }
 
         return view('product.list', compact('products', 'category', 'availableOptions', 'stockCounts'));
     }

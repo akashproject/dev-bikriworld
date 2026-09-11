@@ -12215,7 +12215,7 @@ a:hover span {
 
 
 /* Sticky & scrollable product filters */
-#filter-form .sidebar-border {
+/* #filter-form .sidebar-border {
   position: sticky;
   top: 100px;
   max-height: calc(100vh - 120px);
@@ -12223,7 +12223,7 @@ a:hover span {
   scrollbar-width: thin;
   scrollbar-color: #fd963d #f5f5f5;
   padding-right: 10px;
-}
+} */
 
 #filter-form .sidebar-border::-webkit-scrollbar {
   width: 6px;
@@ -12913,6 +12913,7 @@ a:hover span {
 .is-out-of-stock {
   position: relative;
 }
+
 .card-grid-style-3.is-out-of-stock .image-box,
 .card-grid-style-2.is-out-of-stock .image-box,
 .item-wishlist .product-image,
@@ -12920,6 +12921,7 @@ a:hover span {
 .is-out-of-stock .product-image {
   position: relative;
 }
+
 .card-grid-style-3.is-out-of-stock .image-box img,
 .card-grid-style-2.is-out-of-stock .image-box img,
 .detail-gallery.is-out-of-stock .product-image-slider img,
@@ -12930,6 +12932,7 @@ a:hover span {
   filter: grayscale(40%);
   transition: opacity 0.3s ease, filter 0.3s ease;
 }
+
 .card-grid-style-3.is-out-of-stock:hover .image-box img,
 .card-grid-style-2.is-out-of-stock:hover .image-box img,
 .item-wishlist.is-out-of-stock:hover .product-image img,
@@ -12937,6 +12940,7 @@ a:hover span {
   opacity: 0.68;
   filter: grayscale(20%);
 }
+
 /* Corner Badge */
 .image-box .label.label-out-of-stock,
 .card-grid-style-3 .image-box .label.label-out-of-stock,
@@ -12952,6 +12956,7 @@ a:hover span {
   letter-spacing: 0.3px;
   box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
 }
+
 .detail-gallery .label.label-out-of-stock {
   position: absolute;
   top: 12px;
@@ -12960,6 +12965,7 @@ a:hover span {
   font-size: 12px;
   padding: 4px 10px;
 }
+
 .item-wishlist .product-image .label.label-out-of-stock {
   position: absolute;
   top: 3px;
@@ -12970,6 +12976,7 @@ a:hover span {
   line-height: 1.1;
   z-index: 10;
 }
+
 /* Horizontal Sash Band across Product Image */
 .product-out-of-stock-band {
   position: absolute;
@@ -12997,28 +13004,33 @@ a:hover span {
   border-bottom: 1px solid rgba(255, 255, 255, 0.28);
   backdrop-filter: blur(2px);
 }
+
 .detail-gallery .product-out-of-stock-band {
   font-size: 13px;
   padding: 10px 14px;
   letter-spacing: 2px;
 }
+
 .item-wishlist .product-image .product-out-of-stock-band {
   font-size: 7.5px;
   padding: 2px 3px;
   letter-spacing: 0.4px;
   gap: 3px;
 }
+
 .product-out-of-stock-band .band-text {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
 }
+
 .product-out-of-stock-band .band-icon {
   display: inline-block;
   vertical-align: middle;
   flex-shrink: 0;
 }
+
 /* Out of Stock status indicator in price area */
 .stock-status-pill {
   display: inline-block;
@@ -13033,6 +13045,7 @@ a:hover span {
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
+
 .item-wishlist .wishlist-price .stock-status-pill {
   display: block;
   margin-top: 5px;

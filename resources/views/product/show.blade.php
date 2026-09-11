@@ -21,21 +21,10 @@
             <div class="col-lg-5">
               <div class="gallery-image">
                 <div class="galleries">
-                  <div class="detail-gallery @if($isDefaultOutOfStock) is-out-of-stock @endif">
-                    <label class="label detail-discount-label @if($isDefaultOutOfStock) d-none @endif">-17%</label>
-                    <span class="label label-out-of-stock detail-stock-badge @if(!$isDefaultOutOfStock) d-none @endif">Out of Stock</span>
+                  <div class="detail-gallery">
                     <div class="product-image-slider">
                       <figure class="border-radius-10" style="position: relative; overflow: hidden;">
                         <img src="{{ url($image) }}" alt="product image">
-                        <div class="product-out-of-stock-band @if(!$isDefaultOutOfStock) d-none @endif">
-                          <span class="band-text">
-                            <svg class="band-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                              <circle cx="12" cy="12" r="10"></circle>
-                              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-                            </svg>
-                            Out of Stock
-                          </span>
-                        </div>
                       </figure>
                     </div>
                   </div>
@@ -840,14 +829,14 @@
                     </label>
                   </li>
                 </ul>
-                <h6 class="color-gray-900 mb-20 mt-40">Product tags</h6>
+                <!-- <h6 class="color-gray-900 mb-20 mt-40">Product tags</h6>
                 <div><a class="btn btn-border mr-5" href="#">Games</a><a class="btn btn-border mr-5"
                     href="#">Electronics</a><a class="btn btn-border mr-5" href="#">Video</a><a
                     class="btn btn-border mr-5" href="#">Cellphone</a><a class="btn btn-border mr-5"
                     href="#">Indoor</a><a class="btn btn-border mr-5" href="#">VGA Card</a><a
                     class="btn btn-border mr-5" href="#">USB</a><a class="btn btn-border mr-5" href="#">Lightning</a><a
                     class="btn btn-border mr-5" href="#">Camera</a>
-                </div>
+                </div> -->
               </div>
             </div>
           </div>

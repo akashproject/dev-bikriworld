@@ -46,6 +46,7 @@
     <script src="{{ url('assets/frontend/js/vendors/slick.js') }}"></script>
     <script src="{{ url('assets/frontend/js/main.js') }}"></script>
     <script src="{{ url('assets/frontend/js/shop.js') }}"></script>
+    @stack('scripts')
 </body>
 
 </html>

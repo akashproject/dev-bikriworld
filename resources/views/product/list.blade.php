@@ -84,81 +84,35 @@
                   </div>
                 </div>
               @else
-                <div class="row mt-20">
-                   @foreach($products as $value)
-                   <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-12">
-                      <div class="card-grid-style-3 {{ $value->is_out_of_stock ? 'is-out-of-stock' : '' }}">
-                          <div class="card-grid-inner">
-                          <div class="tools">
-                              <a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a>
-                              <a class="btn btn-wishlist btn-tooltip mb-10" href="javascript:void(0)" aria-label="Add To Wishlist" onclick="addToWishlist({{$value->id}})"></a>
-                              <a class="btn btn-compare btn-tooltip mb-10" href="javascript:void(0)" aria-label="Compare" onclick="addToCompare({{$value->id}})"></a>
-                              <a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a>
-                          </div>
-                          <div class="image-box">
-                              @if($value->is_out_of_stock)
-                                  <span class="label label-out-of-stock">Out of Stock</span>
-                                  <div class="product-out-of-stock-band">
-                                      <span class="band-text">
-                                          <svg class="band-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                              <circle cx="12" cy="12" r="10"></circle>
-                                              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-                                          </svg>
-                                          Out of Stock
-                                      </span>
-                                  </div>
-                              @else
-                                  <span class="label bg-brand-2">-12%</span>
-                              @endif
-                              <a href="{{route('product',$value->slug)}}">
-                              <img src="{{ url($value->item->featured_image ?? $value->featured_image ?? 'assets/frontend/images/page/product/img-gallery-1.jpg') }}" alt="{{ $value->title }}">
-                              </a>
-                          </div>
-                          <div class="info-right"><span class="font-xs color-gray-500">{{ $value->item->brand->name ?? 'Refurbished' }}</span><br>
-                          <a class="color-brand-3 font-sm-bold product-title" href="{{route('product',$value->slug)}}">
-                              {{ $value->title }}
-                          </a>
-                              <div class="price-info">
-                              <strong class="font-lg-bold color-brand-3 price-main">₹{{ $value->getLowestPrice() }}</strong>
-                              <span class="color-gray-500 price-line">₹{{ $value->mrp }}</span>
-                              @if($value->is_out_of_stock)
-                                  <span class="stock-status-pill">Out of Stock</span>
-                              @endif
-                              </div>
-                          </div>
-                          </div>
-                      </div>
-                  </div>
-                  @endforeach
+                <div class="row mt-20" id="product-grid-list">
+                   @include('product._items', ['products' => $products])
                 </div>
-              @endif
-              @if ($products->hasPages())
-              <nav>
-                <ul class="pagination">
-                  {{-- Previous Page Link --}}
-                  @if ($products->onFirstPage())
-                    <li class="page-item"><a class="page-link page-prev disabled" href="javascript:void(0)"></a></li>
-                  @else
-                    <li class="page-item"><a class="page-link page-prev" href="{{ $products->previousPageUrl() }}" rel="prev"></a></li>
-                  @endif
 
-                  {{-- Pagination Elements --}}
-                  @foreach ($products->getUrlRange(1, $products->lastPage()) as $page => $url)
-                    @if ($page == $products->currentPage())
-                      <li class="page-item"><a class="page-link active" href="javascript:void(0)">{{ $page }}</a></li>
-                    @else
-                      <li class="page-item"><a class="page-link" href="{{ $url }}">{{ $page }}</a></li>
-                    @endif
-                  @endforeach
+                <!-- Infinite Scroll Loading Spinner -->
+                <div id="infinite-scroll-loader" class="text-center py-30 my-20 d-none" style="width: 100%;">
+                    <div class="d-inline-flex align-items-center justify-content-center gap-2 px-25 py-12" style="background: #ffffff; border-radius: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #f1f5f9;">
+                        <span class="spinner-border spinner-border-sm" style="color: #fd963d; width: 1.25rem; height: 1.25rem;" role="status"></span>
+                        <span class="font-sm color-brand-3 font-semibold ms-2">Loading more products...</span>
+                    </div>
+                </div>
 
-                  {{-- Next Page Link --}}
-                  @if ($products->hasMorePages())
-                    <li class="page-item"><a class="page-link page-next" href="{{ $products->nextPageUrl() }}" rel="next"></a></li>
-                  @else
-                    <li class="page-item"><a class="page-link page-next disabled" href="javascript:void(0)"></a></li>
-                  @endif
-                </ul>
-              </nav>
+                <!-- Infinite Scroll Sentinel Trigger -->
+                <div id="infinite-scroll-sentinel" style="height: 2px; width: 100%;"></div>
+
+                <!-- End of Products Notice -->
+                <div id="infinite-scroll-end" class="text-center py-30 my-10 {{ $products->hasMorePages() ? 'd-none' : '' }}" style="width: 100%;">
+                    <p class="font-sm color-gray-500 mb-0">
+                        <span style="display: inline-block; width: 35px; height: 1px; background: #e2e8f0; vertical-align: middle; margin-right: 12px;"></span>
+                        Showing all {{ $products->total() }} products
+                        <span style="display: inline-block; width: 35px; height: 1px; background: #e2e8f0; vertical-align: middle; margin-left: 12px;"></span>
+                    </p>
+                </div>
+
+                <!-- Fallback / Retry Error Notice -->
+                <div id="infinite-scroll-error" class="text-center py-20 d-none" style="width: 100%;">
+                    <p class="text-danger font-sm mb-10">Couldn't load more products.</p>
+                    <button type="button" class="btn btn-buy w-auto" id="infinite-scroll-retry-btn" style="border-radius: 6px; padding: 6px 20px; font-size: 13px;">Retry</button>
+                </div>
               @endif
             </div>
             <div class="col-lg-3 order-last order-lg-first">
@@ -338,4 +292,110 @@
         </div>
       </section>
     </main>
+
+    @push('scripts')
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        let nextPageUrl = @json($products->nextPageUrl());
+        let hasMorePages = {{ $products->hasMorePages() ? 'true' : 'false' }};
+        let isLoading = false;
+
+        const productGrid = $('#product-grid-list');
+        const loader = $('#infinite-scroll-loader');
+        const endNotice = $('#infinite-scroll-end');
+        const errorNotice = $('#infinite-scroll-error');
+        const retryBtn = $('#infinite-scroll-retry-btn');
+        const sentinel = document.getElementById('infinite-scroll-sentinel');
+
+        function loadMoreProducts() {
+            if (isLoading || !hasMorePages || !nextPageUrl) {
+                return;
+            }
+
+            isLoading = true;
+            loader.removeClass('d-none');
+            errorNotice.addClass('d-none');
+
+            $.ajax({
+                url: nextPageUrl,
+                type: 'GET',
+                dataType: 'json',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                data: {
+                    ajax: 1
+                },
+                success: function(response) {
+                    if (response && response.success && response.html) {
+                        productGrid.append(response.html);
+                        hasMorePages = Boolean(response.hasMorePages);
+                        nextPageUrl = response.nextPageUrl;
+
+                        if (!hasMorePages) {
+                            endNotice.removeClass('d-none');
+                            if (observer) {
+                                observer.disconnect();
+                            }
+                        }
+                    } else {
+                        hasMorePages = false;
+                        endNotice.removeClass('d-none');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('Infinite scroll error:', error);
+                    errorNotice.removeClass('d-none');
+                },
+                complete: function() {
+                    isLoading = false;
+                    loader.addClass('d-none');
+                }
+            });
+        }
+
+        // 1. Modern IntersectionObserver for smooth auto load on scroll
+        let observer = null;
+        if ('IntersectionObserver' in window && sentinel) {
+            observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting && hasMorePages && !isLoading) {
+                        loadMoreProducts();
+                    }
+                });
+            }, {
+                root: null,
+                rootMargin: '450px 0px',
+                threshold: 0
+            });
+
+            observer.observe(sentinel);
+        }
+
+        // 2. Window scroll event fallback
+        let scrollTimer = null;
+        $(window).on('scroll', function() {
+            if (!hasMorePages || isLoading) return;
+            if (scrollTimer) return;
+
+            scrollTimer = setTimeout(function() {
+                scrollTimer = null;
+                if (sentinel) {
+                    const rect = sentinel.getBoundingClientRect();
+                    const winHeight = window.innerHeight || document.documentElement.clientHeight;
+                    if (rect.top <= winHeight + 450) {
+                        loadMoreProducts();
+                    }
+                }
+            }, 100);
+        });
+
+        // 3. Retry click handler
+        retryBtn.on('click', function() {
+            errorNotice.addClass('d-none');
+            loadMoreProducts();
+        });
+    });
+    </script>
+    @endpush
 </x-guest-layout>
