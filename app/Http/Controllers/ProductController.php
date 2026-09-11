@@ -73,17 +73,19 @@ class ProductController extends Controller
         
         // 1. Base query for active products in this category
         $productsQuery = Product::where('status', '1');
-        if ($category->id) {
+        if ($category && $category->id) {
             $productsQuery = $productsQuery->whereHas('item', function ($query) use ($category) {
                 $query->where('category_id', $category->id);
             });
         }
 
         // 2. Fetch unfiltered products to determine all available attributes and variations for this category
-        $unfilteredProducts = $productsQuery->get();
+        $unfilteredProducts = (clone $productsQuery)->with(['variants' => function ($query) {
+            $query->where('status', '1');
+        }])->get();
         $availableOptions = [];
         foreach ($unfilteredProducts as $product) {
-            foreach ($product->variants()->where('status', '1')->get() as $variant) {
+            foreach ($product->variants as $variant) {
                 if ($variant->attributes) {
                     foreach ($variant->attributes as $attrName => $varName) {
                         $availableOptions[$attrName][] = $varName;
@@ -124,8 +126,20 @@ class ProductController extends Controller
             }
         }
 
-        // 5. Paginate final filtered results
-        $products = $productsQuery->paginate(50)->withQueryString();
+        // 5. Paginate final filtered results with eager loaded relationships
+        $products = $productsQuery->with([
+            'item.brand',
+            'variants' => function ($query) {
+                $query->where('status', '1');
+            }
+        ])->paginate(50)->withQueryString();
+
+        // Calculate out-of-stock flag (true if every variation has stock <= 0 or no active variations exist)
+        $products->getCollection()->transform(function ($product) {
+            $product->is_out_of_stock = $product->isOutOfStock();
+            return $product;
+        });
+
         return view('product.list', compact('products', 'category', 'availableOptions'));
     }
 

@@ -53,7 +53,44 @@ class Product extends Model
 
     public function getLowestPrice()
     {
-        return $this->variants()->whereNotNull('price')->min('price');
+        if ($this->relationLoaded('variants')) {
+            $minPrice = $this->variants->where('status', '1')->whereNotNull('price')->min('price');
+            return $minPrice ?? 0;
+        }
+        return $this->variants()->where('status', '1')->whereNotNull('price')->min('price') ?? 0;
+    }
+
+    /**
+     * Check if every variation of the product is out of stock.
+     * Returns true if there are no active variations, or if all active variations have stock <= 0.
+     *
+     * @return bool
+     */
+    public function isOutOfStock(): bool
+    {
+        $activeVariants = $this->relationLoaded('variants')
+            ? $this->variants->filter(function ($variant) {
+                return (string) $variant->status === '1';
+            })
+            : $this->variants()->where('status', '1')->get();
+
+        if ($activeVariants->isEmpty()) {
+            return true;
+        }
+
+        return $activeVariants->every(function ($variant) {
+            return (int) ($variant->stock ?? 0) <= 0;
+        });
+    }
+
+    /**
+     * Accessor for is_out_of_stock attribute.
+     *
+     * @return bool
+     */
+    public function getIsOutOfStockAttribute(): bool
+    {
+        return $this->isOutOfStock();
     }
 
     /**
