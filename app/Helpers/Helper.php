@@ -148,7 +148,12 @@ if (! function_exists('getServicesByVisibility')) {
 
 if (! function_exists('products')) {
     function products($category_id = null,$brand_id = null,$limit=20){
-        $products = Product::where('status', '1');
+        $products = Product::where('status', '1')->with([
+            'item.brand',
+            'variants' => function ($query) {
+                $query->where('status', '1');
+            }
+        ]);
         if ($category_id) {
             $products = $products->whereHas('item', function ($query) use ($category_id) {
                 $query->where('category_id', $category_id);

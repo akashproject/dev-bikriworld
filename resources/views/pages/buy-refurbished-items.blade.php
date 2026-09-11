@@ -159,9 +159,9 @@
             <div class="list-products-5">
               @foreach(products($category->id) as $value)
               @php
-                $image = $value->item->featured_image?$value->item->featured_image:'/aassets/frontend/images/500.png';
+                $image = $value->item->featured_image ?? $value->featured_image ?? 'assets/frontend/images/500.png';
               @endphp
-              <div class="card-grid-style-3">
+              <div class="card-grid-style-3 {{ $value->is_out_of_stock ? 'is-out-of-stock' : '' }}">
                 <div class="card-grid-inner">
                   <div class="tools">
                     <a class="btn btn-trend btn-tooltip mb-10" href="#" aria-label="Trend"></a>
@@ -170,18 +170,34 @@
                     <a class="btn btn-quickview btn-tooltip" aria-label="Quick view" href="#ModalQuickview" data-bs-toggle="modal"></a>
                   </div>
                   <div class="image-box">
-                    <span class="label bg-brand-2">-12%</span>
+                    @if($value->is_out_of_stock)
+                        <span class="label label-out-of-stock">Out of Stock</span>
+                        <div class="product-out-of-stock-band">
+                            <span class="band-text">
+                                <svg class="band-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                                </svg>
+                                Out of Stock
+                            </span>
+                        </div>
+                    @else
+                        <span class="label bg-brand-2">-12%</span>
+                    @endif
                     <a href="{{route('product',$value->slug)}}">
                       <img src="{{ url($image) }}" alt="{{ $value->title }}">
                     </a>
                   </div>
-                  <div class="info-right"><span class="font-xs color-gray-500">Apple</span><br>
+                  <div class="info-right"><span class="font-xs color-gray-500">{{ $value->item->brand->name ?? 'Refurbished' }}</span><br>
                   <a class="color-brand-3 font-sm-bold product-title" href="{{route('product',$value->slug)}}">
                     {{ $value->title }}
                   </a>
                     <div class="price-info">
                       <strong class="font-lg-bold color-brand-3 price-main">₹{{ $value->getLowestPrice() }}</strong>
                       <span class="color-gray-500 price-line">₹{{ $value->mrp }}</span>
+                      @if($value->is_out_of_stock)
+                          <span class="stock-status-pill">Out of Stock</span>
+                      @endif
                     </div>
                   </div>
                 </div>

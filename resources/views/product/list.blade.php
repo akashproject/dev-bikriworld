@@ -1,87 +1,4 @@
 <x-guest-layout>
-@push('styles')
-<style>
-  /* Out of Stock Card & Band Design */
-  .card-grid-style-3.is-out-of-stock {
-    position: relative;
-  }
-  .card-grid-style-3.is-out-of-stock .image-box {
-    position: relative;
-  }
-  .card-grid-style-3.is-out-of-stock .image-box img {
-    opacity: 0.52;
-    filter: grayscale(40%);
-    transition: opacity 0.3s ease, filter 0.3s ease;
-  }
-  .card-grid-style-3.is-out-of-stock:hover .image-box img {
-    opacity: 0.68;
-    filter: grayscale(20%);
-  }
-  /* Corner Badge */
-  .card-grid-style-3 .image-box .label.label-out-of-stock {
-    background-color: #dc2626 !important;
-    color: #ffffff !important;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 4px;
-    letter-spacing: 0.3px;
-    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
-  }
-  /* Horizontal Sash Band across Product Image */
-  .product-out-of-stock-band {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 100%;
-    transform: translateY(-50%);
-    background: linear-gradient(135deg, rgba(220, 38, 38, 0.95) 0%, rgba(185, 28, 28, 0.95) 100%);
-    color: #ffffff;
-    text-align: center;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 7px 10px;
-    line-height: 1.2;
-    z-index: 10;
-    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    border-top: 1px solid rgba(255, 255, 255, 0.28);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-    backdrop-filter: blur(2px);
-  }
-  .product-out-of-stock-band .band-text {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-  }
-  .product-out-of-stock-band .band-icon {
-    display: inline-block;
-    vertical-align: middle;
-    flex-shrink: 0;
-  }
-  /* Out of Stock status indicator in price area */
-  .stock-status-pill {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    color: #dc2626;
-    background-color: #fee2e2;
-    padding: 2px 7px;
-    border-radius: 4px;
-    margin-left: 8px;
-    vertical-align: middle;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-</style>
-@endpush
     <main class="main">
       <div class="section-box">
         <div class="breadcrumbs-div">
@@ -247,8 +164,11 @@
             <div class="col-lg-3 order-last order-lg-first">
               <form id="filter-form" method="GET" action="{{ url()->current() }}">
                 <div class="sidebar-border mb-40">
-                  <div class="sidebar-head">
-                    <h6 class="color-gray-900">Products Filter</h6>
+                  <div class="sidebar-head d-flex justify-content-between align-items-center">
+                    <h6 class="color-gray-900 mb-0">Products Filter</h6>
+                    @if(request()->filled('brands') || request()->filled('stock_status') || request()->filled('stock') || !empty(array_intersect(array_keys(request()->all()), array_keys($availableOptions ?? []))))
+                      <a href="{{ url()->current() }}" class="font-xs color-brand-3 font-semibold" style="text-decoration: underline;">Clear All</a>
+                    @endif
                   </div>
                   <div class="sidebar-content">
                     <h6 class="color-gray-900 mt-20 mb-10">Brands</h6>
@@ -278,6 +198,27 @@
                         </ul>
                         @endif
                     @endforeach
+
+                    <h6 class="color-gray-900 mt-20 mb-10">Availability</h6>
+                    <ul class="list-checkbox">
+                      <li>
+                        <label class="cb-container">
+                          <input type="checkbox" name="stock_status[]" value="in_stock" {{ in_array('in_stock', (array) request()->input('stock_status', [])) || in_array('instock', (array) request()->input('stock_status', [])) ? 'checked' : '' }}><span class="text-small">In Stock</span><span class="checkmark"></span>
+                        </label>
+                        @if(isset($stockCounts['in_stock']))
+                          <span class="number-item">{{ $stockCounts['in_stock'] }}</span>
+                        @endif
+                      </li>
+                      <li>
+                        <label class="cb-container">
+                          <input type="checkbox" name="stock_status[]" value="out_of_stock" {{ in_array('out_of_stock', (array) request()->input('stock_status', [])) || in_array('outstock', (array) request()->input('stock_status', [])) ? 'checked' : '' }}><span class="text-small">Out of Stock</span><span class="checkmark"></span>
+                        </label>
+                        @if(isset($stockCounts['out_of_stock']))
+                          <span class="number-item">{{ $stockCounts['out_of_stock'] }}</span>
+                        @endif
+                      </li>
+                    </ul>
+
                     <h6 class="color-gray-900 mt-10 mb-10">Price</h6>
                     <div class="box-slider-range mt-20 mb-15">
                       <div class="row mb-20">
@@ -298,38 +239,6 @@
                       </div>
                     </div>
                     
-                    <ul class="list-checkbox">
-                      <li>
-                        <label class="cb-container">
-                          <input type="checkbox" checked="checked"><span class="text-small">Free - $100</span><span class="checkmark"></span>
-                        </label><span class="number-item">145</span>
-                      </li>
-                      <li>
-                        <label class="cb-container">
-                          <input type="checkbox"><span class="text-small">$100 - $200</span><span class="checkmark"></span>
-                        </label><span class="number-item">56</span>
-                      </li>
-                      <li>
-                        <label class="cb-container">
-                          <input type="checkbox"><span class="text-small">$200 - $400</span><span class="checkmark"></span>
-                        </label><span class="number-item">23</span>
-                      </li>
-                      <li>
-                        <label class="cb-container">
-                          <input type="checkbox"><span class="text-small">$400 - $600</span><span class="checkmark"></span>
-                        </label><span class="number-item">43</span>
-                      </li>
-                      <li>
-                        <label class="cb-container">
-                          <input type="checkbox"><span class="text-small">$600 - $800</span><span class="checkmark"></span>
-                        </label><span class="number-item">65</span>
-                      </li>
-                      <li>
-                        <label class="cb-container">
-                          <input type="checkbox"><span class="text-small">Over $1000</span><span class="checkmark"></span>
-                        </label><span class="number-item">56</span>
-                      </li>
-                    </ul>
                   </div>
                 </div>
               </form>

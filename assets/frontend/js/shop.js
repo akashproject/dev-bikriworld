@@ -419,15 +419,27 @@
                         qtyInput.val(1);
                     }
 
-                    // Stock check button visibility
+                    // Stock check button visibility & Out of Stock UI elements
                     if (maxStock > 0) {
                         submitBtn.removeClass("d-none").prop('disabled', false).text('Add to cart');
                         buyBtn.removeClass("d-none").prop('disabled', false).text('Buy now');
                         notifyBtn.addClass("d-none");
+
+                        $(".detail-gallery").removeClass("is-out-of-stock");
+                        $(".detail-discount-label").removeClass("d-none");
+                        $(".detail-stock-badge").addClass("d-none");
+                        $(".detail-gallery .product-out-of-stock-band").addClass("d-none");
+                        $(".box-product-price .stock-status-pill").addClass("d-none");
                     } else {
                         submitBtn.addClass("d-none");
                         buyBtn.addClass("d-none");
                         notifyBtn.removeClass("d-none");
+
+                        $(".detail-gallery").addClass("is-out-of-stock");
+                        $(".detail-discount-label").addClass("d-none");
+                        $(".detail-stock-badge").removeClass("d-none");
+                        $(".detail-gallery .product-out-of-stock-band").removeClass("d-none");
+                        $(".box-product-price .stock-status-pill").removeClass("d-none");
                     }
                 } else {
                     submitBtn.addClass("d-none");
@@ -437,6 +449,12 @@
                     $(".box-product-price .price-line").text("");
                     $(".product-sku-span").text("N/A");
                     form.find("input[name='variant_id']").val("");
+
+                    $(".detail-gallery").addClass("is-out-of-stock");
+                    $(".detail-discount-label").addClass("d-none");
+                    $(".detail-stock-badge").removeClass("d-none");
+                    $(".detail-gallery .product-out-of-stock-band").removeClass("d-none");
+                    $(".box-product-price .stock-status-pill").removeClass("d-none");
                 }
             },
             error: function (xhr) {
@@ -450,6 +468,12 @@
                 $(".box-product-price .price-line").text("");
                 $(".product-sku-span").text("N/A");
                 form.find("input[name='variant_id']").val("");
+
+                $(".detail-gallery").addClass("is-out-of-stock");
+                $(".detail-discount-label").addClass("d-none");
+                $(".detail-stock-badge").removeClass("d-none");
+                $(".detail-gallery .product-out-of-stock-band").removeClass("d-none");
+                $(".box-product-price .stock-status-pill").removeClass("d-none");
             }
         });
     }

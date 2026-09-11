@@ -36,12 +36,34 @@
                 @endphp
                 <div class="listCheckout">
                 @foreach ($cartItems as $key => $item)
-                  <div class="item-wishlist">
+                  @php
+                    $isItemOutOfStock = false;
+                    if (isset($item['variant']) && $item['variant']) {
+                        $isItemOutOfStock = ($item['variant']->stock <= 0 || $item['variant']->status !== '1');
+                    } elseif (isset($item['product']) && $item['product']) {
+                        $isItemOutOfStock = $item['product']->isOutOfStock();
+                    }
+                  @endphp
+                  <div class="item-wishlist @if($isItemOutOfStock) is-out-of-stock @endif">
                     <div class="wishlist-product">
                       <div class="product-wishlist">
-                        <div class="product-image"><a href="{{ route('product',$item['product']->slug) }}">
-                                <img src="{{ ( $item['variant']->featured_image )?$item['variant']->featured_image:url($item['product']->item->featured_image) }}" alt="{{$item['product']->title}}"></a>
-                              </div>
+                        <div class="product-image">
+                          @if($isItemOutOfStock)
+                            <span class="label label-out-of-stock">Out of Stock</span>
+                            <div class="product-out-of-stock-band">
+                              <span class="band-text">
+                                <svg class="band-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                  <circle cx="12" cy="12" r="10"></circle>
+                                  <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                                </svg>
+                                Out of Stock
+                              </span>
+                            </div>
+                          @endif
+                          <a href="{{ route('product',$item['product']->slug) }}">
+                            <img src="{{ ( $item['variant']->featured_image )?$item['variant']->featured_image:url($item['product']->item->featured_image) }}" alt="{{$item['product']->title}}">
+                          </a>
+                        </div>
                         <div class="product-info"><a href="{{ route('product',$item['product']->slug) }}">
                             <h6 class="color-brand-3">{{ $item['product']->title }}</h6></a>
                           <div class="rating"><img src="{{ url('/assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('/assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('/assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('/assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><img src="{{ url('/assets/frontend/images/template/icons/star.svg') }}" alt="Ecom"><span class="font-xs color-gray-500"> (65)</span></div>
@@ -53,6 +75,9 @@
                     </div>
                     <div class="wishlist-price">
                       <h4 class="color-brand-3 font-lg-bold">₹{{ number_format($item['variant']->sale_price ?? $item['variant']->price ?? $item['price'] ?? 0) }}</h4>
+                      @if($isItemOutOfStock)
+                        <span class="stock-status-pill">Out of Stock</span>
+                      @endif
                     </div>
                   </div>
                 @endforeach

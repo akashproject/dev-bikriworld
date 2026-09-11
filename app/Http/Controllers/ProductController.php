@@ -97,6 +97,19 @@ class ProductController extends Controller
             $availableOptions[$attrName] = array_values(array_unique($values));
         }
 
+        // Calculate in-stock and out-of-stock counts for this category
+        $stockCounts = [
+            'in_stock' => 0,
+            'out_of_stock' => 0,
+        ];
+        foreach ($unfilteredProducts as $product) {
+            if ($product->isOutOfStock()) {
+                $stockCounts['out_of_stock']++;
+            } else {
+                $stockCounts['in_stock']++;
+            }
+        }
+
         // 3. Filter by selected brands if checked
         if ($request->filled('brands')) {
             $brandSlugs = $request->input('brands');
@@ -126,7 +139,36 @@ class ProductController extends Controller
             }
         }
 
-        // 5. Paginate final filtered results with eager loaded relationships
+        // 5. Filter by stock status (In Stock / Out of Stock)
+        $stockInput = $request->input('stock_status') ?? $request->input('stock');
+        if (!empty($stockInput)) {
+            $stockStatuses = is_array($stockInput) ? $stockInput : [$stockInput];
+            $hasInStock = false;
+            $hasOutOfStock = false;
+
+            foreach ($stockStatuses as $status) {
+                $cleanStatus = strtolower(str_replace(['_', '-'], '', (string) $status));
+                if ($cleanStatus === 'instock') {
+                    $hasInStock = true;
+                } elseif ($cleanStatus === 'outofstock' || $cleanStatus === 'outstock') {
+                    $hasOutOfStock = true;
+                }
+            }
+
+            if ($hasInStock && !$hasOutOfStock) {
+                // Products with at least one active variant that has stock > 0
+                $productsQuery = $productsQuery->whereHas('variants', function ($query) {
+                    $query->where('status', '1')->where('stock', '>', 0);
+                });
+            } elseif ($hasOutOfStock && !$hasInStock) {
+                // Products with NO active variant that has stock > 0
+                $productsQuery = $productsQuery->whereDoesntHave('variants', function ($query) {
+                    $query->where('status', '1')->where('stock', '>', 0);
+                });
+            }
+        }
+
+        // 6. Paginate final filtered results with eager loaded relationships
         $products = $productsQuery->with([
             'item.brand',
             'variants' => function ($query) {
@@ -140,7 +182,7 @@ class ProductController extends Controller
             return $product;
         });
 
-        return view('product.list', compact('products', 'category', 'availableOptions'));
+        return view('product.list', compact('products', 'category', 'availableOptions', 'stockCounts'));
     }
 
     public function getVariant(Request $request)
