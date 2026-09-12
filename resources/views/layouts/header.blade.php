@@ -57,14 +57,13 @@
                     <a href="javascript:void(0)"> Sell Devices </a>
                     <ul class="sub-menu two-col">
                       @foreach(getCategories() as $category)
-                      <li> <a href="{{ route('sell-select-brands',$category->slug) }}"> {{ $category->name }} </a> </li>
+                      <li> <a href="{{ route('sell-category-detail',$category->slug) }}"> {{ $category->name }} </a> </li>
                       @endforeach
                     </ul>
                   </li>
-                  <li> <a href="/products"> Buy Gadget</a></li>
+                  <li> <a href="/products"> Buy Refurbished Item</a></li>
                 </ul>
               </nav>
-              <div class="burger-icon burger-icon-white"><span class="burger-icon-top"></span><span class="burger-icon-mid"></span><span class="burger-icon-bottom"></span></div>
             </div>
             <div class="header-shop">
               <div class="d-inline-block box-dropdown-cart">
@@ -78,7 +77,7 @@
                 </a>
               </div>
               @if(!Auth::user())
-              <a class="btn btn-success btn-small open-login-register-modal mr-10" href="#open-login-register-modal">Login</a>
+              <a class="btn btn-success btn-small open-login-register-modal mr-10 d-xs-none" href="#open-login-register-modal">Login</a>
               @else
               <div class="d-inline-block box-dropdown-cart">
                 <span class="font-lg icon-list icon-account">
@@ -106,91 +105,16 @@
     <div class="mobile-header-active mobile-header-wrapper-style perfect-scrollbar">
       <div class="mobile-header-wrapper-inner">
         <div class="mobile-header-content-area">
-          <div class="mobile-logo"><a class="d-flex" href="index.html"><img alt="Ecom" src="{{ url('assets/frontend/images/template/logo.svg') }}"></a></div>
+          <div class="mobile-logo"><a class="d-flex" href="{{ route('website') }}"><img alt="Ecom" src="{{ url('assets/logo.webp') }}"></a></div>
           <div class="perfect-scroll">
             <div class="mobile-menu-wrap mobile-header-border">
               <nav class="mt-15">
                 <ul class="mobile-menu font-heading">
-                  <li class="has-children"><a class="active" href="index.html">Home</a>
-                    <ul class="sub-menu">
-                      <li><a href="index.html">Homepage - 1</a></li>
-                      <li><a href="index-2.html">Homepage - 2</a></li>
-                      <li><a href="index-3.html">Homepage - 3</a></li>
-                      <li><a href="index-4.html">Homepage - 4</a></li>
-                      <li><a href="index-5.html">Homepage - 5</a></li>
-                      <li><a href="index-6.html">Homepage - 6</a></li>
-                      <li><a href="index-7.html">Homepage - 7</a></li>
-                      <li><a href="index-8.html">Homepage - 8</a></li>
-                      <li><a href="index-9.html">Homepage - 9</a></li>
-                      <li><a href="index-10.html">Homepage - 10</a></li>
-                    </ul>
-                  </li>
-                  <li class="has-children"><a href="shop-grid.html">Shop</a>
-                    <ul class="sub-menu">
-                      <li><a href="shop-grid.html">Shop Grid</a></li>
-                      <li><a href="shop-grid-2.html">Shop Grid 2</a></li>
-                      <li><a href="shop-list.html">Shop List</a></li>
-                      <li><a href="shop-list-2.html">Shop List 2</a></li>
-                      <li><a href="shop-fullwidth.html">Shop Fullwidth</a></li>
-                      <li><a href="shop-single-product.html">Single Product</a></li>
-                      <li><a href="shop-single-product-2.html">Single Product 2</a></li>
-                      <li><a href="shop-single-product-3.html">Single Product 3</a></li>
-                      <li><a href="shop-single-product-4.html">Single Product 4</a></li>
-                      <li><a href="shop-cart.html">Shop Cart</a></li>
-                      <li><a href="shop-checkout.html">Shop Checkout</a></li>
-                      <li><a href="shop-compare.html">Shop Compare</a></li>
-                      <li><a href="shop-wishlist.html">Shop Wishlist</a></li>
-                    </ul>
-                  </li>
-                  <li class="has-children"><a href="shop-vendor-list.html">Vendors</a>
-                    <ul class="sub-menu">
-                      <li><a href="shop-vendor-list.html">Vendors Listing</a></li>
-                      <li><a href="shop-vendor-single.html">Vendor Single</a></li>
-                    </ul>
-                  </li>
-                  <li class="has-children"><a href="#">Pages</a>
-                    <ul class="sub-menu">
-                      <li><a href="page-about-us.html">About Us</a></li>
-                      <li><a href="page-contact.html">Contact Us</a></li>
-                      <li><a href="page-careers.html">Careers</a></li>
-                      <li><a href="page-term.html">Term and Condition</a></li>
-                      <li><a href="page-register.html">Register</a></li>
-                      <li><a href="page-login.html">Login</a></li>
-                      <li><a href="page-404.html">Error 404</a></li>
-                    </ul>
-                  </li>
-                  <li class="has-children"><a href="blog.html">Blog</a>
-                    <ul class="sub-menu">
-                      <li><a href="blog.html">Blog Grid</a></li>
-                      <li><a href="blog-2.html">Blog Grid 2</a></li>
-                      <li><a href="blog-list.html">Blog List</a></li>
-                      <li><a href="blog-big.html">Blog Big</a></li>
-                      <li><a href="blog-single.html">Blog Single - Left sidebar</a></li>
-                      <li><a href="blog-single-2.html">Blog Single - Right sidebar</a></li>
-                      <li><a href="blog-single-3.html">Blog Single - No sidebar</a></li>
-                    </ul>
-                  </li>
-                  <li><a href="page-contact.html">Contact</a></li>
+                  <li> <a href="{{ route('page','about-us') }}"> About Us</a></li>
+                  <li> <a href="{{ route('page','franchise') }}"> Become a Partner</a></li>
+                  <li> <a href="{{ route('page','contact-us') }}"> Contact Us</a></li>
                 </ul>
               </nav>
-            </div>
-            <div class="mobile-account">
-              <div class="mobile-header-top">
-                <div class="user-account"><a href="page-account.html"><img src="{{ url('assets/frontend/images/template/ava_1.png') }}" alt="Ecom"></a>
-                  <div class="content">
-                    <h6 class="user-name">Hello<span class="text-brand"> Steven !</span></h6>
-                    <p class="font-xs text-muted">You have 3 new messages</p>
-                  </div>
-                </div>
-              </div>
-              <ul class="mobile-menu">
-                <li><a href="page-account.html">My Account</a></li>
-                <li><a href="page-account.html">Order Tracking</a></li>
-                <li><a href="page-account.html">My Orders</a></li>
-                <li><a href="page-account.html">My Wishlist</a></li>
-                <li><a href="page-account.html">Setting</a></li>
-                <li><a href="page-login.html">Sign out</a></li>
-              </ul>
             </div>
             <div class="mobile-banner">
               <div class="bg-5 block-iphone"><span class="color-brand-3 font-sm-lh32">Starting from $899</span>

@@ -150,6 +150,7 @@
                     &copy; {{ date('Y') }} Bikriworld. All rights reserved.
                 </div>
             </footer>
+            @include('layouts.mobile-bottom-nav')
         </div>
 
         @livewireScripts

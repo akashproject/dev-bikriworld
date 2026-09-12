@@ -278,6 +278,7 @@ Route::get('/buy-old-used-product', [App\Http\Controllers\CategoryController::cl
 //SELL SEFCTION
 
 //Select Brands
+Route::get('/sell-used-device/{slug}', [App\Http\Controllers\CategoryController::class, 'index'])->name('sell-category-detail');
 Route::get('/sell-used-device/{slug}/brands', [App\Http\Controllers\CategoryController::class, 'sellBrands'])->name('sell-select-brands');
 Route::get('/brands/{slug}/devices', [App\Http\Controllers\DeviceController::class, 'index'])->name('devices');
 Route::get('/devices/{slug}', [App\Http\Controllers\DeviceController::class, 'show'])->name('device');

@@ -51,3 +51,4 @@
 </footer>
 
 @include('auth.otp-login-modal')
+@include('layouts.mobile-bottom-nav')
